@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="센텀 리버뷰 PF 2,100억의 상환 가능성을 분양률·분양가 두 축과 교차표로 검증한 대주단 민감도 분석.">
+
+<style>
+  :root{color-scheme:light dark}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>센텀 리버뷰 상환 민감도</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#F4F6F8; --surface:#FFFFFF; --surface-2:#EDF0F4;
+    --ink:#13181F; --ink-2:#404B59; --ink-3:#6B7787;
+    --rule:#D6DBE3; --rule-2:#E7EBF0;
+    --accent:#1F4E7A; --accent-soft:#E3EDF6;
+    --ok:#245F44; --ok-bg:#DDEDE3; --ok-line:#8CBBA1;
+    --warn:#8A5600; --warn-bg:#F8EBD2; --warn-line:#DCB671;
+    --bad:#96271B; --bad-bg:#F7DED9; --bad-line:#D99B90;
+    --shadow:0 1px 2px rgba(19,24,31,.06), 0 8px 24px -12px rgba(19,24,31,.18);
+    --serif:"Noto Serif KR", Georgia, "Times New Roman", serif;
+    --sans:"Noto Sans KR", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1218; --surface:#171D25; --surface-2:#1F262F;
+      --ink:#E7EBF1; --ink-2:#AFB9C6; --ink-3:#7E8998;
+      --rule:#2C3540; --rule-2:#232B34;
+      --accent:#7FB2DC; --accent-soft:#1B2A38;
+      --ok:#8FD3AE; --ok-bg:#17301F; --ok-line:#3D6B4E;
+      --warn:#E7B968; --warn-bg:#33260F; --warn-line:#6E5522;
+      --bad:#EE9A8C; --bad-bg:#361A16; --bad-line:#75352C;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px -12px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E1218; --surface:#171D25; --surface-2:#1F262F;
+    --ink:#E7EBF1; --ink-2:#AFB9C6; --ink-3:#7E8998;
+    --rule:#2C3540; --rule-2:#232B34;
+    --accent:#7FB2DC; --accent-soft:#1B2A38;
+    --ok:#8FD3AE; --ok-bg:#17301F; --ok-line:#3D6B4E;
+    --warn:#E7B968; --warn-bg:#33260F; --warn-line:#6E5522;
+    --bad:#EE9A8C; --bad-bg:#361A16; --bad-line:#75352C;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px -12px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.65;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px; margin:0 auto; padding:40px 28px 88px}
+  @media (max-width:640px){ .wrap{padding:24px 16px 56px} }
+
+  /* ---------- masthead ---------- */
+  .mast{display:flex; flex-direction:column; gap:6px; padding-bottom:18px; border-bottom:2px solid var(--ink)}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+           color:var(--accent); font-weight:600}
+  h1{font-family:var(--serif); font-weight:700; font-size:clamp(26px,4.2vw,40px); line-height:1.2;
+     margin:0; text-wrap:balance; letter-spacing:-.01em}
+  .sub{color:var(--ink-2); font-size:14px; max-width:66ch; margin:0}
+  .meta{display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:10px;
+        font-family:var(--mono); font-size:11.5px; color:var(--ink-3)}
+  .meta b{color:var(--ink-2); font-weight:500}
+
+  /* ---------- verdict ---------- */
+  .verdict{margin-top:30px; background:var(--surface); border:1px solid var(--rule);
+           border-left:5px solid var(--accent); border-radius:3px; padding:22px 26px; box-shadow:var(--shadow)}
+  .verdict .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+                color:var(--ink-3); font-weight:600}
+  .verdict .line{font-family:var(--serif); font-weight:700; font-size:clamp(20px,3.2vw,29px);
+                 line-height:1.35; margin:8px 0 0; text-wrap:balance}
+  .verdict .line em{font-style:normal; color:var(--accent);
+                    border-bottom:3px solid var(--accent-soft); padding-bottom:1px}
+  .verdict p{margin:12px 0 0; color:var(--ink-2); font-size:13.5px; max-width:72ch}
+
+  /* ---------- stat band ---------- */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:1px;
+         margin-top:24px; background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+  .stat{background:var(--surface); padding:16px 18px}
+  .stat dt{font-size:11.5px; color:var(--ink-3); font-weight:500; margin:0 0 6px;
+           letter-spacing:.01em; line-height:1.4}
+  .stat dd{margin:0; font-family:var(--mono); font-weight:600; font-size:24px; line-height:1.1;
+           font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+  .stat dd small{font-family:var(--sans); font-size:12px; font-weight:500; color:var(--ink-3); margin-left:3px}
+  .stat .note{font-size:11px; color:var(--ink-3); margin-top:5px; line-height:1.4}
+  .stat.is-bad dd{color:var(--bad)} .stat.is-ok dd{color:var(--ok)} .stat.is-warn dd{color:var(--warn)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:52px}
+  .shd{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+       border-bottom:1px solid var(--ink); padding-bottom:8px; margin-bottom:6px}
+  .shd .ax{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.12em;
+           color:var(--accent); text-transform:uppercase; white-space:nowrap}
+  .shd h2{font-family:var(--serif); font-size:20px; font-weight:700; margin:0; letter-spacing:-.005em}
+  .shd .fix{font-family:var(--mono); font-size:11.5px; color:var(--ink-3); margin-left:auto}
+  .lead{color:var(--ink-2); font-size:13.5px; max-width:74ch; margin:12px 0 18px}
+
+  /* ---------- waterfall legend ---------- */
+  .fall{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:18px}
+  .fall div{background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:13px 15px 14px;
+            border-top:3px solid var(--rule)}
+  .fall .g{border-top-color:var(--ok-line)} .fall .a{border-top-color:var(--warn-line)}
+  .fall .r{border-top-color:var(--bad-line)}
+  .fall .mk{font-family:var(--mono); font-weight:600; font-size:13px; letter-spacing:.04em}
+  .fall .g .mk{color:var(--ok)} .fall .a .mk{color:var(--warn)} .fall .r .mk{color:var(--bad)}
+  .fall .ti{font-weight:700; font-size:13.5px; margin-top:2px}
+  .fall .de{font-size:12px; color:var(--ink-2); margin-top:4px; line-height:1.5}
+
+  /* ---------- tables ---------- */
+  .scroll{overflow-x:auto; border:1px solid var(--rule); border-radius:3px; background:var(--surface);
+          box-shadow:var(--shadow)}
+  table{border-collapse:collapse; width:100%; min-width:660px; font-size:13.5px}
+  caption{caption-side:bottom; text-align:left; padding:10px 14px; font-size:11.5px; color:var(--ink-3);
+          line-height:1.55; background:var(--surface-2); border-top:1px solid var(--rule-2)}
+  th,td{padding:9px 12px; text-align:right; border-bottom:1px solid var(--rule-2); white-space:nowrap}
+  thead th{background:var(--surface-2); font-size:11.5px; font-weight:700; color:var(--ink-2);
+           letter-spacing:.02em; border-bottom:1px solid var(--rule); position:sticky; top:0}
+  th:first-child,td:first-child{text-align:left}
+  tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:400}
+  tbody th{font-family:var(--mono); font-weight:600; font-variant-numeric:tabular-nums; text-align:left;
+           border-bottom:1px solid var(--rule-2)}
+  tbody tr:last-child td, tbody tr:last-child th{border-bottom:0}
+  tr.bep th, tr.bep td{background:var(--accent-soft); font-weight:700}
+  tr.bep th::after{content:"  ← 손익분기"; font-family:var(--sans); font-size:10.5px; font-weight:700;
+                   color:var(--accent); letter-spacing:0}
+  tr.plan th, tr.plan td{background:var(--surface-2)}
+  tr.plan th::after{content:"  계획"; font-family:var(--sans); font-size:10.5px; font-weight:700;
+                    color:var(--ink-3)}
+  td.neg{color:var(--bad)} td.pos{color:var(--ok)}
+  .tag{display:inline-block; font-family:var(--sans); font-size:11px; font-weight:700; padding:2px 8px;
+       border-radius:2px; border:1px solid; letter-spacing:.01em}
+  .tag.g{color:var(--ok); background:var(--ok-bg); border-color:var(--ok-line)}
+  .tag.a{color:var(--warn); background:var(--warn-bg); border-color:var(--warn-line)}
+  .tag.r{color:var(--bad); background:var(--bad-bg); border-color:var(--bad-line)}
+  td.det{font-family:var(--sans); font-size:12px; color:var(--ink-2); text-align:left; white-space:normal;
+         min-width:190px}
+
+  /* ---------- grid / heatmap ---------- */
+  .switch{display:flex; gap:0; margin:18px 0 14px; border:1px solid var(--rule); border-radius:3px;
+          overflow:hidden; width:fit-content; background:var(--surface)}
+  .switch button{font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--ink-2);
+                 background:transparent; border:0; border-right:1px solid var(--rule); padding:9px 16px;
+                 cursor:pointer; transition:background .12s, color .12s}
+  .switch button:last-child{border-right:0}
+  .switch button[aria-pressed="true"]{background:var(--accent); color:var(--paper)}
+  .switch button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+
+  table.grid{min-width:720px; font-size:13px}
+  table.grid thead th{text-align:center; font-family:var(--mono); font-weight:600}
+  table.grid tbody th{background:var(--surface-2); font-size:13px; text-align:center; width:78px;
+                      border-right:1px solid var(--rule)}
+  table.grid td{text-align:center; font-weight:500; border-right:1px solid rgba(128,128,128,.13)}
+  table.grid td:last-child{border-right:0}
+  td.c-ok{background:var(--ok-bg); color:var(--ok)}
+  td.c-wa{background:var(--warn-bg); color:var(--warn)}
+  td.c-bd{background:var(--bad-bg); color:var(--bad)}
+  td.c-ok.deep{box-shadow:inset 0 0 0 1px var(--ok-line)}
+  table.grid td .mk{display:block; font-size:10px; opacity:.7; font-family:var(--sans); font-weight:700;
+                    letter-spacing:.04em; margin-top:-2px}
+  .keys{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; font-size:12px; color:var(--ink-2)}
+  .keys span{display:inline-flex; align-items:center; gap:7px}
+  .keys i{width:14px; height:14px; border-radius:2px; border:1px solid; display:inline-block}
+  .keys .k1{background:var(--ok-bg); border-color:var(--ok-line)}
+  .keys .k2{background:var(--warn-bg); border-color:var(--warn-line)}
+  .keys .k3{background:var(--bad-bg); border-color:var(--bad-line)}
+
+  /* ---------- frontier ---------- */
+  .frontier{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; margin-top:18px;
+            background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+  .fr{background:var(--surface); padding:14px 16px}
+  .fr .k{font-family:var(--mono); font-size:12px; color:var(--ink-3); font-weight:600}
+  .fr .v{font-family:var(--mono); font-size:19px; font-weight:600; font-variant-numeric:tabular-nums;
+         margin-top:3px; letter-spacing:-.01em}
+  .fr .d{font-size:11px; color:var(--ink-3); margin-top:2px}
+  .fr.over .v{color:var(--bad)} .fr.over .d{color:var(--bad)}
+
+  /* ---------- reality check ---------- */
+  .real{margin-top:18px; border:1px solid var(--bad-line); border-left:5px solid var(--bad);
+        background:var(--surface); border-radius:3px; padding:20px 24px}
+  .real h3{font-family:var(--serif); font-size:17px; margin:0 0 4px; color:var(--bad)}
+  .real p{margin:0; font-size:13.5px; color:var(--ink-2); max-width:74ch}
+
+  /* ---------- notes ---------- */
+  .notes{margin-top:52px; padding-top:20px; border-top:1px solid var(--rule)}
+  .notes h2{font-family:var(--serif); font-size:16px; margin:0 0 10px}
+  .notes ol{margin:0; padding-left:20px; color:var(--ink-2); font-size:12.5px; line-height:1.7}
+  .notes li{margin-bottom:5px; max-width:82ch}
+  .notes code{font-family:var(--mono); font-size:11.5px; background:var(--surface-2); padding:1px 5px;
+              border-radius:2px; color:var(--ink)}
+  footer{margin-top:34px; font-family:var(--mono); font-size:11px; color:var(--ink-3); line-height:1.7}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">대주단 심사 · 민감도 분석</div>
+    <h1>센텀 리버뷰 공동주택 신축사업</h1>
+    <p class="sub">앞서 작성한 연도별 현금흐름표(총유입 4,162.8억 / 총투자비 3,842.8억 / 기말 현금 320.0억)를
+      고정비·변동비로 분해해, 분양률과 분양가 두 축으로 본PF 2,100억의 상환 가능성을 검증했습니다.</p>
+    <div class="meta">
+      <span><b>단위</b> 억원</span>
+      <span><b>분양가 기준</b> 공급면적 3.3㎡당 만원</span>
+      <span><b>본PF</b> 2,100억 · 2029-06 만기 일시상환</span>
+      <span><b>후순위</b> 380억 (유보금 300 + 대여금 80)</span>
+      <span><b>기준</b> 후순위 2029년 동시 집행(보수)</span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <div class="lbl">한 줄 결론</div>
+    <p class="line">평당 <em>2,950만원</em> / 분양률 <em>92%</em> 이상이면 상환 가능</p>
+    <p>두 축은 서로 대체됩니다. 분양가가 100만원 낮아질 때마다 필요 분양률은 약 3.2%p 올라가고,
+      <strong>평당 2,600만원 이하에서는 분양률 100%로도 상환이 불가능</strong>합니다.
+      반대로 분양률 100%를 지킬 수 있다면 평당 2,690만원까지 견딥니다.</p>
+  </div>
+
+  <dl class="stats">
+    <div class="stat is-warn">
+      <dt>손익분기 분양률<br>(계획가 2,950만원 유지)</dt>
+      <dd>91.6<small>%</small></dd>
+      <div class="note">약 34세대 미분양이면 이익 소멸</div>
+    </div>
+    <div class="stat is-warn">
+      <dt>손익분기 분양가<br>(분양률 100% 유지)</dt>
+      <dd>2,690<small>만원</small></dd>
+      <div class="note">계획가 대비 −8.8%</div>
+    </div>
+    <div class="stat is-ok">
+      <dt>계획 시나리오<br>만기 누적 DSCR</dt>
+      <dd>1.15<small>배</small></dd>
+      <div class="note">완충 320.0억 = 총투자비의 8.3%</div>
+    </div>
+    <div class="stat is-bad">
+      <dt>민락동 실거래 환산<br>(전용 3,080 → 공급)</dt>
+      <dd>2,185<small>만원</small></dd>
+      <div class="note">요청 축 하단 2,300만원보다도 낮음</div>
+    </div>
+  </dl>
+
+  <section>
+    <div class="shd">
+      <span class="ax">손실 흡수 순서</span>
+      <h2>미지급은 워터폴 역순으로 발생합니다</h2>
+    </div>
+    <p class="lead">03_금융조건의 상환 우선순위에 따라, 부족액은 아래 순서로 흡수됩니다.
+      따라서 “기말 현금 &lt; 0”이 곧 “PF 원금 미상환”은 아닙니다 —
+      후순위 380억이 먼저 소진되고, 그 뒤에야 원금이 깎입니다.</p>
+    <div class="fall">
+      <div class="g">
+        <div class="mk">○ 5순위</div>
+        <div class="ti">시행사 사업이익</div>
+        <div class="de">기말 현금 ≥ 0. 계획 시나리오에서 320.0억. 부족이 나면 가장 먼저 0이 됩니다.</div>
+      </div>
+      <div class="a">
+        <div class="mk">△ 3·4순위</div>
+        <div class="ti">후순위 380억</div>
+        <div class="de">공사비 유보액 300 + 시행사 대여금 80. 미지급으로 처리되며 <strong>PF 원금은 전액 상환</strong>됩니다.</div>
+      </div>
+      <div class="r">
+        <div class="mk">✕ 1·2순위</div>
+        <div class="ti">본PF 원금 2,100억</div>
+        <div class="de">부족액이 380억을 넘어서면 Tr-A·Tr-B 원금이 미상환됩니다. 대주단의 실질 손실 구간.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shd">
+      <span class="ax">축 1</span>
+      <h2>분양률 민감도</h2>
+      <span class="fix">분양가 고정 · 평당 2,950만원(계획)</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>분양률</th><th>총 분양수입</th><th>상환 재원</th><th>DSCR</th>
+          <th>기말 현금</th><th>미지급 발생액</th><th style="text-align:center">PF 상환</th><th style="text-align:left">미지급 내역</th>
+        </tr></thead>
+        <tbody id="t-rate"></tbody>
+        <caption>상환 재원 = 기말 현금 + 본PF 원금 2,100억(상환 직전 누적 잔액) · DSCR = 상환 재원 ÷ 2,100억 ·
+          미지급 발생액 = MAX(0, −기말 현금)</caption>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shd">
+      <span class="ax">축 2</span>
+      <h2>분양가 민감도</h2>
+      <span class="fix">분양률 고정 · 100%</span>
+    </div>
+    <p class="lead">기말 현금이 0이 되는 지점은 <strong>평당 2,690만원</strong>입니다. 100만원 격자에서는
+      2,700만원이 상환 가능한 최저 구간이며, 그 아래는 전부 후순위 침식 이후입니다.
+      근린생활시설(528평 × 3,500만원 = 184.8억)은 별도 단가이므로 이 축에서 고정했습니다.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>평당 분양가</th><th>총 분양수입</th><th>상환 재원</th><th>DSCR</th>
+          <th>기말 현금</th><th>미지급 발생액</th><th style="text-align:center">PF 상환</th><th style="text-align:left">미지급 내역</th>
+        </tr></thead>
+        <tbody id="t-price"></tbody>
+        <caption>굵게 표시한 행이 기말 현금 = 0이 되는 손익분기 분양가입니다.</caption>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shd">
+      <span class="ax">교차 표</span>
+      <h2>분양률 × 분양가</h2>
+      <span class="fix">행 = 분양률 · 열 = 평당 분양가(만원)</span>
+    </div>
+    <div class="switch" role="group" aria-label="교차표 표시 항목">
+      <button type="button" data-view="cash" aria-pressed="true">기말 현금</button>
+      <button type="button" data-view="pf" aria-pressed="false">PF 원금 미상환액</button>
+      <button type="button" data-view="dscr" aria-pressed="false">만기 누적 DSCR</button>
+    </div>
+    <div class="scroll">
+      <table class="grid">
+        <thead><tr id="g-head"><th scope="col">분양률</th></tr></thead>
+        <tbody id="g-body"></tbody>
+        <caption id="g-cap"></caption>
+      </table>
+    </div>
+    <div class="keys">
+      <span><i class="k1"></i>○ 상환 가능 — 기말 현금 ≥ 0</span>
+      <span><i class="k2"></i>△ 후순위 380억 흡수 — PF 원금은 전액 상환</span>
+      <span><i class="k3"></i>✕ PF 원금 미상환 발생</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="shd">
+      <span class="ax">경계선</span>
+      <h2>분양률별 필요 최저 분양가</h2>
+    </div>
+    <p class="lead">기말 현금 = 0을 만족하는 조합입니다. 분양률 90% 아래로 떨어지면
+      필요 분양가가 계획가를 넘어서므로, 가격을 올려 만회하는 경로는 사실상 닫힙니다.</p>
+    <div class="frontier" id="fr-a"></div>
+    <div class="shd" style="margin-top:34px">
+      <span class="ax">경계선</span>
+      <h2>분양가별 필요 최저 분양률</h2>
+    </div>
+    <div class="frontier" id="fr-b"></div>
+  </section>
+
+  <section>
+    <div class="shd">
+      <span class="ax">현실 대조</span>
+      <h2>실거래가를 이 격자에 얹으면</h2>
+    </div>
+    <p class="lead">국토부 실거래가는 전용면적 기준입니다. 이 사업의 전용률
+      70.95%(전용 8,859.8평 ÷ 공급 12,486.8평)로 환산해 같은 축에 놓았습니다.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>비교 기준</th><th>전용 기준</th><th>공급 환산</th><th>총 분양수입</th>
+          <th>기말 현금</th><th>PF 원금 미상환</th><th style="text-align:center">판정</th>
+        </tr></thead>
+        <tbody id="t-real"></tbody>
+        <caption>분양률 100%를 전제한 값입니다. 실거래 단가에 미분양까지 겹치면 부족액은 더 커집니다.</caption>
+      </table>
+    </div>
+    <div class="real">
+      <h3>민락동 실거래 수준은 요청한 민감도 축 밖에 있습니다</h3>
+      <p>사업지 소재 민락동 준공 2016년 이후 전용 84㎡대 104건 평균 3,080만원/평은 공급 환산
+        <strong>2,185만원/평</strong>입니다. 이는 요청하신 축의 하단 2,300만원보다도 115만원 낮고,
+        상환 가능 하한 2,690만원에는 505만원 미달합니다. 이 단가에서는 기말 현금 −622.1억,
+        후순위 380억 전액 소진 후 <strong>PF 원금 242.1억이 미상환</strong>됩니다.
+        미분양담보대출 500억 한도로 형식상 충당은 가능하나, 연 9.0% 이자가 붙는 차환일 뿐 부족액을 해소하지 않습니다.</p>
+    </div>
+  </section>
+
+  <div class="notes">
+    <h2>모델 전제 및 한계</h2>
+    <ol>
+      <li><b>고정·변동 분해</b> — 고정 유출 3,625.54억(토지 1,108.3 + 직접공사비 1,650.0 + 간접공사비 90.0 +
+        제세공과 中 64.3 + 판관비 中 144.64 + 대여금 상환 80.0 + 이자적립 30.2 + 금융비용 458.1),
+        고정 유입 145.2억(출자금 100.0 + 적립 환입 30.2 + 이자수입 15.0).</li>
+      <li><b>변동 항목</b> — 학교용지부담금 <code>총분양수입 × 0.8%</code>, 분양보증수수료·중도금보증료
+        <code>총분양수입 × 0.535%</code>, 분양대행수수료 <code>16.46억 × 분양률</code>(세대수 연동),
+        중도금이자후불제 <code>아파트 분양수입 × 4.05%</code>(유입·유출 동액 상쇄).
+        기준 시나리오를 대입하면 유입 4,162.8 / 유출 3,842.8 / 기말 현금 320.0억으로 원 현금흐름표를 정확히 재현합니다.</li>
+      <li><b>금융비용 458.1억 고정</b> — 미분양·분양지연에 따른 미분양담보대출(연 9.0%) 이자와
+        브릿지·본PF 연장이자는 반영하지 않았습니다. 따라서 표의 부족액은 <em>하한</em>입니다.</li>
+      <li><b>후순위 380억은 2029년 동시 집행 기준</b>(02_사업수지표 배열). 03_금융조건 워터폴대로
+        PF 상환 후로 이연하면 상환 재원이 380억 늘어 DSCR이 1.15배 → 1.33배가 됩니다.
+        두 자료의 불일치가 해소되기 전에는 이 표의 △ 구간이 확정되지 않습니다.</li>
+      <li><b>연 단위 모델</b> — 준공 2029-02 ~ 만기 2029-06의 4개월 수납 창구(잔금·근생 1,215.9억,
+        본PF 원금의 42.7%)를 시점 리스크로 반영하지 않았습니다. 월별로 보면 상환 가능 구간이 더 좁아집니다.</li>
+      <li><b>근생 고정</b> — 분양가 축은 아파트(공급 12,486.8평)에만 적용했고, 근린생활시설 184.8억은
+        평당 3,500만원 별도 기준이므로 분양률만 연동했습니다.</li>
+      <li>원자료는 문서 자체에 “교육용 합성(가상) 자료”로 명시되어 있습니다. 투자 판단의 근거로 사용할 수 없습니다.</li>
+    </ol>
+  </div>
+
+  <footer>
+    출처 · 01_사업계획서.pdf / 02_사업수지표.csv / 03_금융조건.csv / 04_분양계획표.csv<br>
+    실거래가 · 국토교통부 실거래가 공개시스템, 부산 수영구·해운대구 아파트 매매, 계약일 2025-09-08 ~ 2026-09-04
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- 모델 상수 (연도별 현금흐름표에서 분해)
+  var AS=12486.8, NEG=184.8, P0=2950, PFP=2100, SUB=380;
+  var FIX_OUT=1108.3+1650.0+90.0+64.3+144.64+80.0+30.2+458.1;  // 3625.54
+  var FIX_IN=100.0+30.2+15.0;                                   // 145.2
+  var R_SCH=0.008, R_GTE=20.7/3868.4, AGT=12.06+4.4, R_MID=0.60*0.045*1.5;
+
+  function model(s,p){
+    var ra=AS*p/10000*s, rn=NEG*s, rev=ra+rn, mid=ra*R_MID;
+    var inn=rev+FIX_IN+mid;
+    var out=FIX_OUT+rev*R_SCH+rev*R_GTE+AGT*s+mid;
+    var cash=inn-out, src=cash+PFP, sh=Math.max(0,-cash);
+    return {rev:rev, cash:cash, src:src, dscr:src/PFP, short:sh,
+            sub:Math.min(sh,SUB), pf:Math.max(0,sh-SUB),
+            cls: cash>=0 ? "ok" : (cash>=-SUB ? "wa" : "bd")};
+  }
+  function bisect(f){ var lo=f.lo, hi=f.hi, i, m;
+    for(i=0;i<160;i++){ m=(lo+hi)/2; if(f.neg(m)) lo=m; else hi=m; } return (lo+hi)/2; }
+  var bepP=function(s){ return bisect({lo:300,hi:9000,neg:function(m){return model(s,m).cash<0;}}); };
+  var bepS=function(p){ return bisect({lo:0,hi:4,neg:function(m){return model(m,p).cash<0;}}); };
+
+  var n1=function(v){ return v.toLocaleString("ko-KR",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+  var n0=function(v){ return Math.round(v).toLocaleString("ko-KR"); };
+  var TAG={ok:['g','○ 가능'], wa:['a','△ 후순위 흡수'], bd:['r','✕ 원금 미상환']};
+
+  function detail(m){
+    if(m.short===0) return '<span style="color:var(--ink-3)">—</span>';
+    var s='후순위 '+n1(m.sub)+'억';
+    if(m.pf>0) s+=' <b style="color:var(--bad)">+ PF 원금 '+n1(m.pf)+'억</b>';
+    return s;
+  }
+  function rowCells(m){
+    var t=TAG[m.cls];
+    return '<td>'+n1(m.rev)+'</td><td>'+n1(m.src)+'</td><td>'+m.dscr.toFixed(3)+'</td>'+
+      '<td class="'+(m.cash>=0?'pos':'neg')+'">'+n1(m.cash)+'</td>'+
+      '<td class="'+(m.short>0?'neg':'')+'">'+(m.short>0?n1(m.short):'—')+'</td>'+
+      '<td style="text-align:center"><span class="tag '+t[0]+'">'+t[1]+'</span></td>'+
+      '<td class="det">'+detail(m)+'</td>';
+  }
+
+  // ---- 축 1
+  var RATES=[1.00,0.95,0.90,0.85,0.80,0.75], h='';
+  RATES.forEach(function(s){
+    var m=model(s,P0);
+    h+='<tr'+(s===1?' class="plan"':'')+'><th scope="row">'+Math.round(s*100)+'%</th>'+rowCells(m)+'</tr>';
+  });
+  document.getElementById('t-rate').innerHTML=h;
+
+  // ---- 축 2 (BEP 행 삽입)
+  var PR=[3000,2950,2900,2800,2700,2600,2500,2400,2300], bp=bepP(1.0);
+  h='';
+  PR.forEach(function(p,i){
+    if(i>0 && PR[i-1]>bp && p<bp){
+      var mb=model(1.0,bp);
+      h+='<tr class="bep"><th scope="row">'+n0(bp)+'</th>'+rowCells(mb)+'</tr>';
+    }
+    var m=model(1.0,p);
+    h+='<tr'+(p===P0?' class="plan"':'')+'><th scope="row">'+n0(p)+'</th>'+rowCells(m)+'</tr>';
+  });
+  document.getElementById('t-price').innerHTML=h;
+
+  // ---- 교차표
+  var GP=[2300,2400,2500,2600,2700,2800,2900,3000], GS=[1.00,0.95,0.90,0.85,0.80,0.75];
+  var hd=document.getElementById('g-head');
+  GP.forEach(function(p){ var th=document.createElement('th'); th.scope='col';
+    th.textContent=n0(p); hd.appendChild(th); });
+  var CAP={
+    cash:'셀 값 = 기말 현금(억원). 음수는 부족액입니다. 계획 조합은 평당 2,950만원 × 분양률 100% = +320.0억.',
+    pf:'셀 값 = 본PF 원금 2,100억 중 미상환 금액(억원). 0이면 원금은 전액 상환되고 손실은 후순위 380억 이내에서 흡수됩니다.',
+    dscr:'셀 값 = 만기 누적 DSCR (상환 재원 ÷ 본PF 원금 2,100억). 1.00배가 손익분기입니다.'
+  };
+  function paint(view){
+    var body=document.getElementById('g-body'), out='';
+    GS.forEach(function(s){
+      out+='<tr><th scope="row">'+Math.round(s*100)+'%</th>';
+      GP.forEach(function(p){
+        var m=model(s,p), val, mk='';
+        if(view==='cash'){ val=n1(m.cash); }
+        else if(view==='pf'){ val=m.pf>0?n1(m.pf):'—'; }
+        else { val=m.dscr.toFixed(2); }
+        if(view!=='pf'){ mk='<span class="mk">'+TAG[m.cls][1].charAt(0)+'</span>'; }
+        else if(m.pf>0){ mk='<span class="mk">✕</span>'; }
+        out+='<td class="c-'+m.cls+(m.cls==='ok'?' deep':'')+'">'+val+mk+'</td>';
+      });
+      out+='</tr>';
+    });
+    body.innerHTML=out;
+    document.getElementById('g-cap').textContent=CAP[view];
+  }
+  paint('cash');
+  Array.prototype.forEach.call(document.querySelectorAll('.switch button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.switch button'), function(o){
+        o.setAttribute('aria-pressed', String(o===b)); });
+      paint(b.getAttribute('data-view'));
+    });
+  });
+
+  // ---- 경계선
+  var fa=document.getElementById('fr-a'), out='';
+  [1.00,0.95,0.90,0.85,0.80,0.75].forEach(function(s){
+    var p=bepP(s), over=p>P0;
+    out+='<div class="fr'+(over?' over':'')+'"><div class="k">분양률 '+Math.round(s*100)+'%</div>'+
+      '<div class="v">'+n0(p)+'</div><div class="d">계획가 대비 '+
+      (p/P0-1>=0?'+':'')+((p/P0-1)*100).toFixed(1)+'%</div></div>';
+  });
+  fa.innerHTML=out;
+
+  var fb=document.getElementById('fr-b'); out='';
+  [3000,2900,2800,2700,2600,2500,2400,2300].forEach(function(p){
+    var s=bepS(p), over=s>1;
+    out+='<div class="fr'+(over?' over':'')+'"><div class="k">평당 '+n0(p)+'만원</div>'+
+      '<div class="v">'+(s*100).toFixed(1)+'%</div><div class="d">'+
+      (over?'100% 초과 — 달성 불가':'필요 분양률')+'</div></div>';
+  });
+  fb.innerHTML=out;
+
+  // ---- 실거래 대조
+  var EFF=8859.8/AS;
+  var REAL=[
+    ['계획 분양가', 4158, 'ref'],
+    ['민락동 · 준공 2016년 이후 (n=104)', 3080, 'sub'],
+    ['해운대구 · 준공 5년 이내 (n=91)', 3225, 'ref'],
+    ['수영구 · 준공 5년 이내 (n=79)', 5044, 'note']
+  ];
+  out='';
+  REAL.forEach(function(row){
+    var ps=row[1]*EFF, m=model(1.0,ps), t=TAG[m.cls];
+    out+='<tr'+(row[2]==='sub'?' style="background:var(--bad-bg)"':'')+'>'+
+      '<td class="det" style="font-weight:'+(row[2]==='sub'?'700':'400')+'">'+row[0]+'</td>'+
+      '<td style="font-family:var(--mono)">'+n0(row[1])+'</td>'+
+      '<td style="font-family:var(--mono);font-weight:600">'+n0(ps)+'</td>'+
+      '<td style="font-family:var(--mono)">'+n1(m.rev)+'</td>'+
+      '<td style="font-family:var(--mono)" class="'+(m.cash>=0?'pos':'neg')+'">'+n1(m.cash)+'</td>'+
+      '<td style="font-family:var(--mono)" class="'+(m.pf>0?'neg':'')+'">'+(m.pf>0?n1(m.pf):'—')+'</td>'+
+      '<td style="text-align:center"><span class="tag '+t[0]+'">'+t[1]+'</span></td></tr>';
+  });
+  document.getElementById('t-real').innerHTML=out;
+})();
+</script>
+
+</body>
+</html>
