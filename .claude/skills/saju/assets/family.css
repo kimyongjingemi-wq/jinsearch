@@ -1,0 +1,58 @@
+/* Layout: 가족 구성원 카드 → 오행 흐름 → 짝별 궁합 → 올해 → 처방 */
+:root {
+  --bg: #f6f4ef; --paper: #fffdf9; --ink: #1f2328; --muted: #6a6f76; --line: #e3ded4;
+  --accent: #8a2c1d; --accent-soft: #f3e3df;
+  --wood: #3f7d4e; --fire: #c4452b; --earth: #b0832e; --metal: #7d8590; --water: #2b4f7a;
+  --good: #2f7a4b; --bad: #b23a2a;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15171a; --paper: #1d2024; --ink: #ece9e3; --muted: #a2a7ae; --line: #30343a;
+  --accent: #e0846f; --accent-soft: #3a2420;
+  --wood: #6fbf83; --fire: #ef7a5f; --earth: #d9ad5a; --metal: #b4bcc6; --water: #7aa6dc;
+  --good: #6fcf94; --bad: #f08470; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15171a; --paper: #1d2024; --ink: #ece9e3; --muted: #a2a7ae; --line: #30343a;
+  --accent: #e0846f; --accent-soft: #3a2420;
+  --wood: #6fbf83; --fire: #ef7a5f; --earth: #d9ad5a; --metal: #b4bcc6; --water: #7aa6dc;
+  --good: #6fcf94; --bad: #f08470; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 20px; }
+h1, h2 { font-family: var(--serif); text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; font-weight: 900; }
+h2 { font-size: 1.2rem; margin-bottom: 10px; }
+h3 { font-size: .85rem; margin: 0 0 4px; }
+.headline { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin: 0; }
+.roast { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 4px; margin: 0; }
+.roast b { color: var(--accent); }
+.block { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.mems { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.mem { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+.mem-han { font-family: var(--serif); font-size: 2.2rem; font-weight: 900; line-height: 1; border-top: 5px solid currentColor; padding-top: 4px; }
+.mem-body { display: grid; min-width: 0; }
+.mem-role, .mem-gz { font-size: .75rem; color: var(--muted); }
+.mem-me { font-size: .85rem; font-weight: 700; }
+.mem-gz { font-family: var(--serif); }
+.mem p { margin: 4px 0 0; font-size: .85rem; }
+.el-wood { color: var(--wood); } .el-fire { color: var(--fire); } .el-earth { color: var(--earth); }
+.el-metal { color: var(--metal); } .el-water { color: var(--water); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--serif); font-weight: 700; margin-bottom: 8px; }
+.flow span.n { border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.pair { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; min-width: 0; }
+.pair header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 1.05rem; }
+.x { color: var(--muted); }
+.pair-t { margin: 0; font-family: var(--serif); font-weight: 700; }
+.gb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gb ul { margin: 0; padding-left: 1.05em; font-size: .85rem; display: grid; gap: 4px; }
+.g { color: var(--good); } .b { color: var(--bad); }
+.tip { margin: 0; font-size: .85rem; background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.tip b { color: var(--accent); margin-right: 6px; }
+.stars { color: var(--accent); letter-spacing: 1px; white-space: nowrap; }
+.stars .off { color: var(--line); }
+.items, .advice { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.foot { font-size: .8rem; color: var(--muted); text-align: center; }
+@media (max-width: 560px) { .gb { grid-template-columns: 1fr; } h1 { font-size: 1.5rem; } .pairs { grid-template-columns: 1fr; } }
