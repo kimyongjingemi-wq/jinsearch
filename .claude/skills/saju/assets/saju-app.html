@@ -878,7 +878,7 @@ function render(r, name, aiReading) {
       <dt><span aria-hidden="true">🙂</span>나는 어떤 사람?</dt><dd><b>${r.ds}(${ko(r.ds)}) · ${esc(STEM_INFO[r.ds])}</b><span class="muted" style="display:block">태어난 날의 하늘 글자(${tm("일간")})가 ‘나’입니다.</span>${esc(DAYMASTER[r.ds])}</dd>
       <dt><span aria-hidden="true">💪</span>타고난 힘</dt><dd><b>${se}</b>${st} <span class="muted">(${tm("신강·신약", "신강·신약")} 판정)</span></dd>
       <dt><span aria-hidden="true">⚖️</span>많은 것 · 부족한 것</dt><dd><b>${EL_INFO[many][1]}(${many}) 기운이 가장 많고, ${EL_INFO[few][1]}(${few}) 기운이 가장 적어요</b>많아서: ${EL_MANY[many]}. 채우면 좋은 것: ${EL_FEW[few]}.</dd>
-      <dt><span aria-hidden="true">🍀</span>나를 돕는 것 <small>${tm("용신")}</small></dt><dd><b>${r.helpEls.length ? r.helpEls.map(e => `${EL_INFO[e][1]}(${e})`).join(" · ") : "특정 기운보다 균형"}</b>${r.helpEls.length ? `행운의 색: ${r.helpEls.map(e => LUCK_COLOR[e]).join(", ")}` : "계절·상황에 맞춰 부족한 쪽을 그때그때 채우세요."}</dd>
+      <dt><span aria-hidden="true">🍀</span>나를 돕는 것 <small>${tm("용신")}</small></dt><dd><b>${r.helpEls.length ? r.helpEls.map(e => `${EL_INFO[e][1]}(${e})`).join(" · ") : `균형형 · ${sorted.slice(3).reverse().map(e => `${EL_INFO[e][1]}(${e})`).join(" · ")} 보충`}</b>${r.helpEls.length ? `행운의 색: ${r.helpEls.map(e => LUCK_COLOR[e]).join(", ")}` : `한쪽으로 치우치지 않은 사주라, 적은 쪽인 ${sorted.slice(3).reverse().map(e => `${EL_INFO[e][1]}(${e})`).join("·")} 기운을 채우면 좋습니다. 행운의 색: ${sorted.slice(3).reverse().map(e => LUCK_COLOR[e]).join(", ")}`}</dd>
       <dt><span aria-hidden="true">📅</span>${r.ry}년 운</dt><dd><b><span class="lv-${yl.lv}">${yl.mark} ${yl.word}</span> — ${tm(yg)}(${TEN_INFO[yg][0]}·${GLOSS[yg][2]})의 해</b>${esc(YEAR_GOD[yg])}</dd>
       ${r.curDaeun ? `<dt><span aria-hidden="true">🧭</span>지금의 10년</dt><dd><b>${r.curDaeun.age}세부터 ${gzKo(r.curDaeun.s, r.curDaeun.b)} ${tm("대운")}</b>${esc(TEN_INFO[tenGod(r.ds, r.curDaeun.s)][1])} 쪽 기운이 흐르는 10년입니다. (${esc(TEN_SHORT[tenGod(r.ds, r.curDaeun.s)])} · ${esc(TEN_SHORT[tenGod(r.ds, MAIN_QI[r.curDaeun.b])])})</dd>` : ""}
     </dl></section>`;
@@ -1526,7 +1526,9 @@ function monthGz(Y, m) {
 // 그 기운(간지)이 이 사람에게 어떤지: 용신 여부 + 날 기둥과의 합·충
 function luckOf(r, s, b) {
   let sc = 0; const why = [];
-  if (r.helpEls.length) { if (r.helpEls.includes(STEM_EL[s])) { sc += 1; why.push("필요한 기운"); } if (r.helpEls.includes(BRANCH_EL[b])) { sc += .5; } }
+  // 중화(균형형)는 용신이 따로 없으므로 가장 적은 두 오행을 ‘채우면 좋은 기운’으로 본다 (다른 사주의 용신 2개와 같은 비중).
+  const help = r.helpEls.length ? r.helpEls : [...ELS].sort((x, y) => r.wt[x] - r.wt[y]).slice(0, 2);
+  if (help.includes(STEM_EL[s])) { sc += 1; why.push("필요한 기운"); } if (help.includes(BRANCH_EL[b])) { sc += .5; }
   const rel = relations([["일주", r.ds, r.db], ["그날", s, b]]).filter(x => x[2] && x[2].includes("그날"));
   for (const [k] of rel) { if (/합/.test(k)) { sc += 1; why.push(k); } else if (/충/.test(k)) { sc -= 1.5; why.push(k); } else if (/원진|형|해/.test(k)) { sc -= .5; why.push(k); } }
   const lv = sc >= 1.5 ? "good" : sc >= 0 ? "mid" : "bad";
