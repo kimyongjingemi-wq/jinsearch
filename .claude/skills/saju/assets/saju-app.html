@@ -10,21 +10,21 @@
 <style>
 /* Layout: 왼쪽(넓은 화면) 입력·조회 연혁 / 오른쪽 결과 카드. 좁은 화면은 한 줄로 쌓임 */
 :root {
-  --bg: #f6f4ef; --paper: #fffdf9; --ink: #1f2328; --muted: #676c73; --line: #e3ded4;
-  --accent: #8a2c1d; --accent-soft: #f3e3df; --field: #fff;
+  --bg: #f1f5fb; --paper: #ffffff; --ink: #14213d; --muted: #5a6a82; --line: #d8e1ee;
+  --accent: #1d4ed8; --accent-soft: #e3ecfc; --field: #fff;
   --wood: #3f7d4e; --fire: #c4452b; --earth: #a87a24; --metal: #7d8590; --water: #2b4f7a;
   --good: #2f7a4b; --mid: #94741a; --bad: #b23a2a;
   --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
   --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #15171a; --paper: #1d2024; --ink: #ece9e3; --muted: #a2a7ae; --line: #30343a;
-  --accent: #e0846f; --accent-soft: #3a2420; --field: #24272c;
+  --bg: #0e1522; --paper: #162033; --ink: #e5ecf7; --muted: #9aabc4; --line: #2a3a55;
+  --accent: #7aa7ff; --accent-soft: #1b2c4c; --field: #1b2740;
   --wood: #6fbf83; --fire: #ef7a5f; --earth: #d9ad5a; --metal: #b4bcc6; --water: #7aa6dc;
   --good: #6fcf94; --mid: #e0c060; --bad: #f08470; color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #15171a; --paper: #1d2024; --ink: #ece9e3; --muted: #a2a7ae; --line: #30343a;
-  --accent: #e0846f; --accent-soft: #3a2420; --field: #24272c;
+  --bg: #0e1522; --paper: #162033; --ink: #e5ecf7; --muted: #9aabc4; --line: #2a3a55;
+  --accent: #7aa7ff; --accent-soft: #1b2c4c; --field: #1b2740;
   --wood: #6fbf83; --fire: #ef7a5f; --earth: #d9ad5a; --metal: #b4bcc6; --water: #7aa6dc;
   --good: #6fcf94; --mid: #e0c060; --bad: #f08470; color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -100,8 +100,13 @@ body:not(.owner) .own { display: none !important; }
 .yrows { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 6px 0; font-size: .88rem; }
 .yrows dt { font-weight: 800; } .yrows dd { margin: 0; }
 .ycard { display: grid; gap: 4px; align-content: start; }
-.topnav { max-width: 1120px; margin: 0 auto 16px; position: sticky; top: 0; z-index: 10; background: var(--bg, #f6f4ef); padding-top: 4px; }
-.tabs.top button { font-size: 1.02rem; padding: 12px 20px; }
+.topnav { max-width: 1120px; margin: 0 auto 16px; position: sticky; top: 0; z-index: 10; background: var(--bg); padding-top: 4px; }
+.topnav .tabs.top { background: linear-gradient(90deg, #0f2a5c, #1d4ed8); border-radius: 12px; border: 0; padding: 0 8px; box-shadow: 0 4px 14px rgb(15 42 92 / .18); }
+.tabs.top button { font-size: 1.02rem; padding: 13px 20px; color: rgb(255 255 255 / .72); margin-bottom: 0; border-bottom-width: 3px; }
+.tabs.top button[aria-selected="true"] { color: #fff; border-bottom-color: #9cc3ff; }
+.tabs.top .lock { opacity: .8; }
+h1 { color: var(--accent); }
+.block { border-top: 3px solid var(--accent-soft); }
 body.wide .side { display: none; } body.wide .app { grid-template-columns: 1fr; }
 .tabs.sub { border-bottom-width: 1px; } .tabs.sub button { font-size: .9rem; padding: 8px 12px; }
 .ynav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
@@ -118,7 +123,7 @@ td.lv-good { background: color-mix(in srgb, var(--good) 8%, transparent); } td.l
 .mini-el span { display: flex; align-items: center; justify-content: center; color: #fff !important; }
 .mini-el .el-wood { background: var(--wood); } .mini-el .el-fire { background: var(--fire); } .mini-el .el-earth { background: var(--earth); } .mini-el .el-metal { background: var(--metal); } .mini-el .el-water { background: var(--water); }
 #pane-fam > [hidden] { display: none !important; }
-.ghost { border: 1px solid var(--line); background: var(--card, #fff); border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
+.ghost { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
 .empty { text-align: center; padding: 40px 16px; }
 .empty .big { font-family: var(--serif); font-size: 2.6rem; letter-spacing: .3em; color: var(--muted); }
 .head { display: grid; gap: 4px; }
@@ -267,8 +272,8 @@ svg.rings { width: 100%; height: auto; display: block; max-width: 620px; margin:
         <button class="primary" type="submit">사주 보기</button>
       </form>
     </section>
-    <section class="block">
-      <h2>조회 연혁 <small>최근 순</small></h2>
+    <section class="block" id="hist-box">
+      <h2>조회 연혁 <small>최근 순 · 누르면 관계가 열림</small></h2>
       <ul class="hist" id="hist"><li style="grid-template-columns:1fr"><span>아직 조회한 사주가 없습니다. 위에서 생년월일을 넣고 ‘사주 보기’를 누르면 여기에 쌓입니다.</span></li></ul>
       <p class="store-note" id="store-note">기록 저장소 연결 중…</p>
       <div class="sheet-box own"><p class="store-note" id="sheet-note">구글 시트 연결 준비 중…</p><button type="button" id="sheet-sync" class="link" hidden>지금 구글 시트와 동기화</button></div>
@@ -1236,6 +1241,7 @@ $("tab-fam").addEventListener("click", () => showTab("fam"));
 async function initOwner() {
   try { const u = await window.claude?.use?.("user"); isOwner = !!(u && await u.isOwner()); } catch { isOwner = false; }
   document.body.classList.toggle("owner", isOwner);
+  if (isOwner) { const hb = $("hist-box"), mb = $("map-box"); if (hb && mb) mb.after(hb); }
   if (isOwner) { renderHist(); if (current) renderPair(current); }
   return isOwner;
 }
