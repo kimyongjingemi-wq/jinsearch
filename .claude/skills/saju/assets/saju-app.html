@@ -1,4 +1,8 @@
-<title>사주 만세력 풀이</title>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사주 만세력 · 관계도</title>
+<meta name="claude:search" content="생년월일과 태어난 시각을 넣으면 사주팔자(만세력)를 계산해 명식·오행·십성·대운·세운을 쉬운 말로 풀어 주는 웹 앱입니다. 조회한 사람을 가족·친척·회사 동심원에 놓아 나와의 궁합(합·충·십성 관계)을 별점과 선으로 보여 줍니다. 한지 느낌의 밝은 바탕에 오행 색으로 글자를 칠한 명식표와 동심원 관계도가 있습니다. 사주풀이, 만세력, 궁합, 가족 관계도.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -64,6 +68,8 @@ button.link { border: 0; background: none; padding: 0; color: var(--muted); text
 .hist .gz { font-family: var(--serif); color: var(--ink); }
 .del { border: 0; background: none; color: var(--muted); font-size: .8rem; padding: 2px 4px; }
 .store-note { font-size: .75rem; color: var(--muted); margin: 6px 0 0; }
+.store-note a { color: var(--accent); }
+.sheet-box { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
 .main { display: grid; gap: 16px; min-width: 0; }
 .empty { text-align: center; padding: 40px 16px; }
 .empty .big { font-family: var(--serif); font-size: 2.6rem; letter-spacing: .3em; color: var(--muted); }
@@ -126,6 +132,50 @@ table.yrs { border-collapse: collapse; width: 100%; font-size: .86rem; min-width
 .stars .off { color: var(--line); }
 .ai ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .foot { font-size: .78rem; color: var(--muted); text-align: center; }
+/* 관계도 */
+.map-wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .map-wrap { grid-template-columns: 1fr; } }
+svg.rings { width: 100%; height: auto; display: block; max-width: 620px; margin: 0 auto; }
+.rings .ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.rings .ring-fill { fill: var(--bg); }
+.rings .ring-l { font: 700 18px var(--sans); fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 6px; }
+.rings .link { stroke-width: 2.5; }
+.rings .link.good { stroke: var(--good); } .rings .link.mid { stroke: var(--mid); opacity: .8; } .rings .link.bad { stroke: var(--bad); stroke-dasharray: 7 5; }
+.rings .link.none { stroke: var(--line); }
+.rings .node { cursor: pointer; outline: none; }
+.rings .node circle { fill: var(--paper); stroke: currentColor; stroke-width: 3; }
+.rings .node:focus-visible circle, .rings .node.on circle { stroke-width: 7; }
+.rings .node .h { font: 900 26px var(--serif); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.rings .node .n { font: 700 21px var(--sans); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 6px; }
+.rings .node .s { font: 500 17px var(--sans); fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 6px; }
+.rings .me-c { fill: var(--accent); } .rings .me-c.none { fill: var(--paper); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+.rings .me-t { font: 900 27px var(--serif); fill: var(--paper); text-anchor: middle; dominant-baseline: central; }
+.rings .me-t.none { fill: var(--accent); font-size: 18px; }
+.rlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 440px; overflow-y: auto; }
+.rlist button { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; text-align: left; min-height: 44px; }
+.rlist button.on { border-color: var(--accent); background: var(--accent-soft); }
+.rlist .dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid currentColor; display: grid; place-items: center; font-family: var(--serif); font-weight: 900; }
+.rlist .dot span { color: var(--ink); }
+.rlist b { display: block; font-size: .92rem; }
+.rlist small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.rgroup { font-size: .78rem; color: var(--muted); font-weight: 700; margin: 6px 0 0; }
+.map-note { font-size: .85rem; margin: 8px 0 0; }
+.assign { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.assign label { flex: 1 1 140px; }
+.assign button { min-height: 40px; }
+.pair-top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.pair-top .stars { font-size: 1.25rem; }
+.pair-g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 620px) { .pair-g { grid-template-columns: 1fr; } }
+.pair-g > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+.pair-g b { display: block; font-size: .78rem; color: var(--muted); font-weight: 500; }
+.pair-g .v { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+.pair-g p { margin: 2px 0 0; font-size: .86rem; }
+.why { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .88rem; }
+.why li.plus::before { content: "+ "; color: var(--good); font-weight: 700; }
+.why li.minus::before { content: "− "; color: var(--bad); font-weight: 700; }
+.why li.zero::before { content: "· "; color: var(--muted); }
+.tip2 { margin: 0; font-size: .9rem; background: var(--accent-soft); border-radius: 6px; padding: 8px 12px; }
 @media (prefers-reduced-motion: no-preference) { .fade { animation: f .25s ease-out; } @keyframes f { from { opacity: .4 } to { opacity: 1 } } }
 </style>
 
@@ -135,7 +185,11 @@ table.yrs { border-collapse: collapse; width: 100%; font-size: .86rem; min-width
       <h1>사주 만세력</h1>
       <p class="muted" style="margin-bottom:10px">생년월일시를 넣으면 사주팔자(四柱八字)를 계산하고 쉬운 말로 풀어 드립니다.</p>
       <form id="f" novalidate>
-        <label for="nm">이름 또는 메모 <span class="muted">(선택)</span><input id="nm" maxlength="30" placeholder="예: 아빠, 큰아들"></label>
+        <label for="nm">이름 또는 메모 <span class="muted">(선택)</span><input id="nm" maxlength="30" placeholder="예: 홍길동, 큰아들"></label>
+        <div class="row">
+          <label for="circ">나와의 관계<select id="circ"><option value="me">나(본인)</option><option value="family">가족</option><option value="relative">친척</option><option value="work">회사</option><option value="other">지인·기타</option></select></label>
+          <label for="rel">세부 관계 <span class="muted">(선택)</span><input id="rel" maxlength="12" placeholder="예: 아들, 사촌, 팀장"></label>
+        </div>
         <div class="seg" role="radiogroup" aria-label="달력">
           <label><input type="radio" name="cal" id="cal-s" value="solar" checked>양력</label>
           <label><input type="radio" name="cal" id="cal-l" value="lunar">음력</label>
@@ -164,15 +218,23 @@ table.yrs { border-collapse: collapse; width: 100%; font-size: .86rem; min-width
       <h2>조회 연혁 <small>최근 순</small></h2>
       <ul class="hist" id="hist"><li style="grid-template-columns:1fr"><span>아직 조회한 사주가 없습니다. 위에서 생년월일을 넣고 ‘사주 보기’를 누르면 여기에 쌓입니다.</span></li></ul>
       <p class="store-note" id="store-note">기록 저장소 연결 중…</p>
+      <div class="sheet-box"><p class="store-note" id="sheet-note">구글 시트 연결 준비 중…</p><button type="button" id="sheet-sync" class="link" hidden>지금 구글 시트와 동기화</button></div>
     </section>
   </aside>
 
-  <main class="main" id="out">
+  <main class="main">
+    <section class="block" id="map-box">
+      <h2>나와의 관계도 <small>가운데가 나 · 안쪽부터 가족 · 친척 · 회사</small></h2>
+      <p class="muted">조회 기록을 불러오는 중…</p>
+    </section>
+    <div id="pair"></div>
+    <div class="main" id="out">
     <section class="block empty">
       <div class="big">四柱八字</div>
       <p>왼쪽에 생년월일과 태어난 시각을 넣고 <b>사주 보기</b>를 누르세요.</p>
       <p class="muted">계산은 절기(節氣) 시각·출생지 경도·한국 표준시와 서머타임 이력을 반영합니다.</p>
     </section>
+    </div>
   </main>
 </div>
 
@@ -219,8 +281,8 @@ const REL_INFO = { "천간합": "하늘 글자끼리 끌어당겨 묶임 (협력
   "반합": "두 글자가 반쯤 팀을 이룸", "방합": "같은 계절 세 글자가 모여 기운이 강해짐", "충": "정면으로 부딪힘 (변동·이동·갈등)", "형": "서로 상처를 냄 (마찰·시비)", "자형": "같은 글자끼리 스스로 상처 (자책·고집)",
   "삼형": "세 글자가 얽힌 강한 형", "파": "깨지고 틀어짐", "해": "은근히 방해함", "원진": "이유 없이 서운하고 미운 관계" };
 const CITIES = [["서울",126.978],["부산",129.075],["대구",128.601],["인천",126.705],["광주",126.852],["대전",127.385],["울산",129.311],["세종",127.289],
-  ["수원",127.029],["성남",127.137],["고양",126.832],["용인",127.178],["춘천",127.730],["원주",127.920],["강릉",128.876],["청주",127.489],["충주",127.926],["천안",127.152],
-  ["전주",127.148],["군산",126.737],["목포",126.392],["여수",127.662],["순천",127.487],["포항",129.343],["경주",129.225],["안동",128.729],["구미",128.344],
+  ["수원",127.029],["성남",127.137],["고양",126.832],["용인",127.178],["의정부",127.034],["동두천",127.061],["파주",126.780],["남양주",127.216],["안양",126.951],["부천",126.783],["평택",127.112],["춘천",127.730],["원주",127.920],["강릉",128.876],["청주",127.489],["충주",127.926],["천안",127.152],["아산",127.002],["공주",127.119],["논산",127.099],["서산",126.450],
+  ["전주",127.148],["익산",126.958],["군산",126.737],["정읍",126.856],["남원",127.390],["목포",126.392],["여수",127.662],["순천",127.487],["포항",129.343],["경주",129.225],["안동",128.729],["구미",128.344],
   ["창원",128.681],["진주",128.108],["김해",128.889],["제주",126.531],["서귀포",126.560]];
 const KR_STD = [["1908-04-01","1911-12-31",510],["1912-01-01","1954-03-20",540],["1954-03-21","1961-08-09",510],["1961-08-10","2999-12-31",540]];
 const KR_DST = [["1948-06-01","1948-09-12"],["1949-04-03","1949-09-10"],["1950-04-01","1950-09-09"],["1951-05-06","1951-09-08"],["1955-05-05","1955-09-08"],
@@ -466,7 +528,6 @@ function render(r, name, aiReading) {
     <p class="muted" style="margin-top:8px">표준시 UTC+${(r.std / 60).toFixed(1)}h${r.dst ? " · 서머타임 +1시간" : ""} · 경도 ${r.lon}° → 평균태양시 ${fmt(r.lmt)} / 진태양시 ${fmt(r.tst)} (균시차 ${r.e.toFixed(1)}분) · 직전 절입 ${esc(r.pj[0])} ${fmt(r.pj[1])}, 다음 절입 ${esc(r.nj[0])} ${fmt(r.nj[1])} (북경시 기준 계산)</p></section>
   <p class="foot">사주는 전통 해석 체계에 따른 참고용입니다. 건강·투자·진로 같은 실제 결정은 전문가와 상의하세요.</p>`;
   const btn = $("ai-btn"); if (btn) btn.addEventListener("click", () => askClaude(r, name));
-  out.scrollIntoView?.({ block: "start", behavior: "smooth" });
 }
 
 // ---------------------------------------------------------------- Claude 풀이 (sample)
@@ -519,19 +580,164 @@ async function askClaude(r, name) {
   }
 }
 
+// ---------------------------------------------------------------- 관계도
+const CIRCLES = [["family", "가족"], ["relative", "친척"], ["work", "회사"], ["other", "지인·기타"]];
+const CIRC_NAME = { me: "나(본인)", family: "가족", relative: "친척", work: "회사", other: "지인·기타" };
+const RADIUS = { family: 118, relative: 198, work: 278, other: 350 };
+const PAIR_TIP = {
+  "비겁": "대등한 동료·경쟁 관계입니다. 역할과 몫을 먼저 나누면 든든한 편이 되고, 안 나누면 주도권 다툼이 납니다.",
+  "식상": "내가 베풀고 챙겨 주는 관계입니다. 내 기운이 빠지지 않게 도와줄 선을 미리 정해 두세요.",
+  "재성": "내가 이끌고 관리하는 관계입니다. 결과는 잘 나오지만 통제하려 들면 반발이 생깁니다.",
+  "관성": "나를 긴장시키고 다잡는 관계입니다. 규칙과 약속을 분명히 하면 성장의 자극이 됩니다.",
+  "인성": "나를 돕고 받쳐 주는 관계입니다. 고마움을 말로 표현하면 오래가는 인연입니다." };
+const D_W = { "천간합": 1, "육합": .5, "천간충": -1, "충": -1, "형": -.5, "자형": -.25, "파": -.25, "해": -.5, "원진": -.5 };
+const calcCache = new Map();
+function calc(h) {
+  const k = h.id + JSON.stringify(h.input);
+  if (!calcCache.has(k)) { let r = null; try { r = compute(h.input); } catch {} calcCache.set(k, r); }
+  return calcCache.get(k);
+}
+const topEl = r => [...ELS].sort((x, y) => r.wt[y] - r.wt[x])[0];
+function pairOf(a, b) {
+  const pl = [...a.pillars.map(([l, s, br]) => ["나 " + l, s, br]), ...b.pillars.map(([l, s, br]) => ["상대 " + l, s, br])];
+  const rels = relations(pl).filter(r => r[2].startsWith("나 ") && r[2].includes("–상대 "));
+  const dayKey = "나 일주–상대 일주";
+  const dd = rels.filter(r => r[2] === dayKey), others = rels.filter(r => r[2] !== dayKey);
+  let score = 3; const why = [];
+  const aTop = topEl(a), bTop = topEl(b);
+  if (a.helpEls.includes(bTop)) { score += .75; why.push([1, `상대에게 많은 ${bTop}(${EL_INFO[bTop][1]})이 나에게 필요한 기운`]); }
+  if (b.helpEls.includes(aTop)) { score += .75; why.push([1, `나에게 많은 ${aTop}(${EL_INFO[aTop][1]})이 상대에게 필요한 기운`]); }
+  if (!a.helpEls.includes(bTop) && !b.helpEls.includes(aTop)) why.push([0, "서로 부족한 기운을 직접 채워 주는 구조는 아님"]);
+  for (const [k, v] of dd) { const d = D_W[k] || 0; if (d) { score += d; why.push([d > 0 ? 1 : -1, `날 기둥끼리 ${k} ${v} — ${REL_INFO[k] || ""}`]); } }
+  const n = ks => others.filter(r => ks.includes(r[0])).length;
+  const good = n(["천간합", "육합"]), bad = n(["충", "천간충", "원진"]);
+  if (good) { score += Math.min(.5, good * .25); why.push([1, `다른 기둥끼리 합 ${good}곳`]); }
+  if (bad) { score -= Math.min(.75, bad * .25); why.push([-1, `다른 기둥끼리 충·원진 ${bad}곳`]); }
+  const stars = Math.max(1, Math.min(5, Math.round(score)));
+  return { rels, dd, stars, why, theyToMe: tenGod(a.ds, b.ds), meToThem: tenGod(b.ds, a.ds), tone: stars >= 4 ? "good" : stars === 3 ? "mid" : "bad" };
+}
+const meItem = () => histItems.find(h => h.circle === "me") || null;
+function relLabel(h) { return h.circle === "me" ? "나(본인)" : (CIRC_NAME[h.circle] || "관계 미지정") + (h.rel ? ` · ${h.rel}` : ""); }
+function renderMap() {
+  const box = $("map-box"); if (!box) return;
+  const me = meItem(), meR = me ? calc(me) : null;
+  const groups = {}; CIRCLES.forEach(([k]) => groups[k] = []); const loose = [];
+  for (const h of histItems) { if (h.circle === "me") continue; (groups[h.circle] || loose).push(h); }
+  const rings = CIRCLES.filter(([k]) => k !== "other" || groups.other.length);
+  const half0 = RADIUS[rings[rings.length - 1][0]] + 74;
+  const sc = Math.min(2, Math.max(1, (half0 * 2) / Math.max(320, Math.min(box.clientWidth - 32, 620)) * 0.62));
+  const rad = key => RADIUS[key] * (1 + (sc - 1) * 0.45);
+  const half = rad(rings[rings.length - 1][0]) + 74 * sc;
+  const pairs = new Map();
+  if (meR) for (const h of histItems) if (h.circle !== "me") { const r = calc(h); if (r) pairs.set(h.id, pairOf(meR, r)); }
+  let rs = "", links = "", nodes = "";
+  [...rings].reverse().forEach(([k, nm]) => { rs += `<circle class="ring" r="${rad(k)}"/>`; });
+  rings.forEach(([k, nm], ri) => {
+    const list = groups[k], R = rad(k);
+    rs += `<text class="ring-l" x="0" y="${-R + 6 * sc}" style="font-size:${18 * sc}px">${nm}</text>`;
+    list.forEach((h, i) => {
+      const ang = (-90 + 28 + ri * 23 + i * 360 / list.length) * Math.PI / 180, x = R * Math.cos(ang), y = R * Math.sin(ang);
+      const r = calc(h), p = pairs.get(h.id);
+      if (!r) return;
+      links += `<line class="link ${p ? p.tone : "none"}" x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+      const sub = (h.rel && h.rel !== h.name ? h.rel : nm) + (p ? ` ★${p.stars}` : "");
+      nodes += `<g class="node el-${elCls(STEM_EL[r.ds])}${current && current.id === h.id ? " on" : ""}" data-id="${esc(h.id)}" tabindex="0" role="button" aria-label="${esc((h.name || "이름 없음") + ", " + sub)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+        <circle r="${27 * sc}"/><text class="h" style="font-size:${26 * sc}px">${r.ds}</text><text class="n" y="${(y < -R * 0.3 ? -58 : 49) * sc}" style="font-size:${21 * sc}px">${esc((h.name || "이름 없음").slice(0, 9))}</text><text class="s" y="${(y < -R * 0.3 ? -37 : 70) * sc}" style="font-size:${17 * sc}px">${esc(sub)}</text></g>`;
+    });
+  });
+  const center = meR ? `<circle class="me-c" r="${42 * sc}"/><text class="me-t" y="${-9 * sc}" style="font-size:${27 * sc}px">나</text><text class="me-t" y="${17 * sc}" style="font-size:${19 * sc}px">${meR.ds}${ko(meR.ds)}</text>`
+    : `<circle class="me-c none" r="${42 * sc}"/><text class="me-t none" style="font-size:${18 * sc}px">나?</text>`;
+  const svg = `<svg class="rings" viewBox="${-half} ${-half} ${half * 2} ${half * 2}" role="img" aria-label="나를 가운데 둔 가족·친척·회사 동심원 관계도">${rs}${links}${center}${nodes}</svg>`;
+  let side = "";
+  for (const [k, nm] of [...CIRCLES, ["loose", "관계 미지정"]]) {
+    const list = k === "loose" ? loose : groups[k]; if (!list.length) continue;
+    const sorted = [...list].sort((x, y) => (pairs.get(y.id)?.stars || 0) - (pairs.get(x.id)?.stars || 0));
+    side += `<p class="rgroup">${nm} ${list.length}명</p>` + sorted.map(h => { const r = calc(h), p = pairs.get(h.id); if (!r) return "";
+      return `<li><button type="button" class="${current && current.id === h.id ? "on" : ""}" data-id="${esc(h.id)}"><span class="dot el-${elCls(STEM_EL[r.ds])}"><span>${r.ds}</span></span>
+        <span><b>${esc(h.name || "이름 없음")}${h.rel && h.rel !== h.name ? ` <small style="display:inline">${esc(h.rel)}</small>` : ""}</b><small>${p ? `상대는 나에게 ${p.theyToMe}(${TEN_INFO[p.theyToMe][0]}) · ${GROUP_INFO[GROUP[p.theyToMe]][1]}` : (k === "loose" ? "눌러서 관계를 지정하세요" : "‘나’를 지정하면 궁합이 표시됩니다")}</small></span>
+        ${p ? stars(p.stars) : ""}</button></li>`; }).join("");
+  }
+  const note = !histItems.length ? "아직 조회 기록이 없습니다. 왼쪽에서 먼저 <b>나(본인)</b> 사주를 넣고, 이어서 가족·친척·회사 사람을 넣으면 여기에 자리 잡습니다."
+    : !me ? "가운데가 비어 있습니다. 기록 중 본인 사주를 열어 <b>나(본인)</b>로 지정하면 모두와의 궁합이 선과 별점으로 표시됩니다."
+    : "선 색: <b style=\"color:var(--good)\">초록</b> 잘 맞음(★4~5) · <b style=\"color:var(--mid)\">노랑</b> 보통(★3) · <b style=\"color:var(--bad)\">빨강 점선</b> 부딪힘 많음(★1~2). 사람을 누르면 사주와 나와의 관계가 아래에 열립니다.";
+  box.innerHTML = `<h2>나와의 관계도 <small>가운데가 나 · 안쪽부터 가족 · 친척 · 회사</small></h2>
+    <div class="map-wrap"><div>${svg}<p class="map-note">${note}</p></div>${side ? `<ul class="rlist">${side}</ul>` : ""}</div>`;
+  box.querySelectorAll("[data-id]").forEach(el => {
+    const go = () => { const h = histItems.find(x => x.id === el.dataset.id); if (h) openHist(h); };
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+}
+function renderPair(h) {
+  const box = $("pair"); if (!box) return;
+  if (!h) { box.innerHTML = ""; return; }
+  const me = meItem(), meR = me ? calc(me) : null, r = calc(h);
+  const opts = Object.entries(CIRC_NAME).map(([k, v]) => `<option value="${k}"${h.circle === k ? " selected" : ""}>${v}</option>`).join("");
+  const assign = `<div class="assign"><label for="circ2">${esc(h.name || "이 사람")}은(는) 나의<select id="circ2"><option value=""${h.circle ? "" : " selected"}>관계 미지정</option>${opts}</select></label>
+    <label for="rel2">세부 관계<input id="rel2" maxlength="12" value="${esc(h.rel || "")}" placeholder="예: 아들, 사촌, 팀장"></label><button type="button" id="save2">관계 저장</button></div>`;
+  let body = "";
+  if (h.circle === "me") body = `<p class="muted" style="margin:0">이 사주가 관계도 가운데의 ‘나’입니다. 다른 사람을 열면 나와의 궁합이 여기에 나옵니다.</p>`;
+  else if (!meR) body = `<p class="muted" style="margin:0">아직 ‘나(본인)’가 지정되지 않았습니다. 본인 사주를 열어 나(본인)로 저장하면 이 사람과의 궁합이 나옵니다.</p>`;
+  else if (r) {
+    const p = pairOf(meR, r);
+    const relHtml = p.rels.length ? p.rels.map(([k, v, t]) => `<li><span class="k">${esc(k)}</span><span>${esc(v)} <span class="muted">(${esc(t.replace(/나 /g, "나의 ").replace(/상대 /g, "상대의 "))})</span>${t === "나 일주–상대 일주" ? " <b>← 가장 중요</b>" : ""}</span></li>`).join("")
+      : `<li><span class="k">없음</span><span>두 사주 사이에 크게 당기거나 부딪히는 글자가 없습니다 — 무난하지만 끈끈함도 약한 관계.</span></li>`;
+    body = `<div class="pair-top"><h3 style="margin:0;font-family:var(--serif)">나 × ${esc(h.name || "상대")}</h3>${stars(p.stars)}</div>
+      <div class="pair-g">
+        <div><b>상대는 나에게</b><span class="v">${p.theyToMe}(${TEN_INFO[p.theyToMe][0]})</span><p>${esc(TEN_INFO[p.theyToMe][1])} — 상대 일간 ${r.ds}(${STEM_INFO[r.ds]})가 나 ${meR.ds}(${STEM_INFO[meR.ds]})에게 주는 의미</p></div>
+        <div><b>나는 상대에게</b><span class="v">${p.meToThem}(${TEN_INFO[p.meToThem][0]})</span><p>${esc(TEN_INFO[p.meToThem][1])}</p></div>
+      </div>
+      <p class="tip2"><b>관계 요령</b> ${PAIR_TIP[GROUP[p.theyToMe]]}</p>
+      <div><b style="font-size:.85rem">별점 근거 (간이 계산)</b><ul class="why">${p.why.map(([s, t]) => `<li class="${s > 0 ? "plus" : s < 0 ? "minus" : "zero"}">${esc(t)}</li>`).join("")}</ul></div>
+      <div><b style="font-size:.85rem">두 사주 사이의 합·충</b><ul class="rels" style="margin-top:4px">${relHtml}</ul></div>
+      <div id="pair-ai">${sampleApi ? `<button type="button" id="pair-ai-btn">Claude 궁합 풀이 받기</button><p class="err" id="pair-err" hidden></p>` : ""}</div>
+      <p class="muted" style="margin:0">별점은 용신 교환·날 기둥 합충·다른 기둥 합충으로 낸 참고용 간이 점수입니다.</p>`;
+  }
+  box.innerHTML = `<section class="block fade" style="display:grid;gap:12px"><h2 style="margin:0">나와의 관계 <small>${esc(relLabel(h))}</small></h2>${assign}${body}</section>`;
+  $("save2").addEventListener("click", () => setCircle(h, $("circ2").value, $("rel2").value.trim()));
+  const ab = $("pair-ai-btn"); if (ab) ab.addEventListener("click", () => askPair(meR, r, h));
+}
+async function setCircle(h, circle, rel) {
+  if (circle === "me") for (const x of histItems) if (x.circle === "me" && x.id !== h.id) { x.circle = null; await saveHistory(x, true); }
+  h.circle = circle || null; h.rel = rel || "";
+  histItems = histItems.map(x => x.id === h.id ? h : x);
+  current = h; await saveHistory(h, true); renderPair(h);
+}
+async function askPair(a, b, h) {
+  const btn = $("pair-ai-btn"), err = $("pair-err"); btn.disabled = true; btn.textContent = "풀이 쓰는 중…"; err.hidden = true;
+  const p = pairOf(a, b);
+  const prompt = `너는 정통 명리학에 밝은 궁합 풀이가다. 아래는 스크립트로 정확히 계산한 두 사람의 사주다(간지를 바꾸지 말 것). 관계: 상대는 나의 ${relLabel(h)}.
+쉬운 한국어로, 한자 용어는 처음 나올 때 '정인(正印·도와주는 사람)'처럼 뜻을 붙여라. 원국 근거만 쓰고, 누구에게나 맞는 말·확정 예언 금지. 관계 종류(가족/친척/회사)에 맞춰 조언하라.
+반드시 JSON 하나만: {"headline":"한 줄 요약","good":["잘 맞는 점 2~3개"],"bad":["부딪히는 점 2~3개"],"tip":"관계 요령 2문장"}
+나: ${JSON.stringify(summaryFor(a))}
+상대: ${JSON.stringify(summaryFor(b))}
+두 사람 사이 합충: ${JSON.stringify(p.rels.map(x => x.join(" ")))} / 상대는 나에게 ${p.theyToMe}, 나는 상대에게 ${p.meToThem}`;
+  try {
+    const x = await sampleApi.json(prompt, { modelTier: "default" });
+    const li = arr => (Array.isArray(arr) ? arr : []).map(s => `<li>${esc(s)}</li>`).join("");
+    $("pair-ai").innerHTML = `<div class="ai"><p class="headline">${esc(x.headline)}</p><div class="pair-g"><div><b>잘 맞는 점</b><ul class="items" style="margin:4px 0 0;padding-left:1.1em">${li(x.good)}</ul></div><div><b>부딪히는 점</b><ul class="items" style="margin:4px 0 0;padding-left:1.1em">${li(x.bad)}</ul></div></div><p class="tip2"><b>요령</b> ${esc(x.tip)}</p><p class="muted" style="margin:0">AI가 쓴 참고용 풀이입니다.</p></div>`;
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Claude 궁합 풀이 받기"; err.hidden = false;
+    err.textContent = e && e.code === "not_granted" ? "Claude 풀이 사용이 허용되지 않았습니다." : e && e.code === "rate_limited" ? "요청이 잠시 많습니다. 1분쯤 뒤에 다시 눌러 주세요." : "풀이를 받지 못했습니다. 잠시 후 다시 눌러 주세요.";
+  }
+}
+
 // ---------------------------------------------------------------- 조회 연혁 (db: 본인만 보는 개인 기록 / 실패 시 이 브라우저)
 let db = null, histCol = null, histItems = [], usingLocal = false;
 const LS = "saju-history-v1";
 const lsGet = () => { try { return JSON.parse(localStorage.getItem(LS) || "[]"); } catch { return []; } };
 const lsSet = v => { try { localStorage.setItem(LS, JSON.stringify(v)); } catch {} };
+let circTouched = false;
 function renderHist() {
+  if (!circTouched) $("circ").value = histItems.some(h => h.circle === "me") ? "family" : "me";
+  renderMap();
   const ul = $("hist"); ul.textContent = "";
   if (!histItems.length) { const li = document.createElement("li"); li.style.gridTemplateColumns = "1fr";
     const s = document.createElement("span"); s.textContent = "아직 조회한 사주가 없습니다. 위에서 생년월일을 넣고 ‘사주 보기’를 누르면 여기에 쌓입니다."; li.append(s); ul.append(li); return; }
   for (const h of histItems) {
     const li = document.createElement("li"); if (current && current.id === h.id) li.className = "on";
     const b = document.createElement("button"); b.type = "button"; b.className = "open";
-    const t = document.createElement("b"); t.textContent = h.name || "이름 없음";
+    const t = document.createElement("b"); t.textContent = (h.name || "이름 없음") + " · " + relLabel(h);
     const g = document.createElement("span"); g.className = "gz"; g.textContent = h.gz || "";
     const m = document.createElement("span");
     const when = new Date(h.at); m.textContent = `${h.input.cal === "lunar" ? "음" : "양"} ${h.input.date} ${h.input.notime ? "시각미상" : h.input.time} · ${h.input.gender === "M" ? "남" : "여"} · 조회 ${when.getFullYear()}.${when.getMonth() + 1}.${when.getDate()} ${pad(when.getHours())}:${pad(when.getMinutes())}${h.ai ? " · 풀이 있음" : ""}`;
@@ -546,15 +752,16 @@ function setForm(i) {
   $("dt").value = i.date; $("tm").value = i.time || ""; $("notime").checked = !!i.notime; $("gd").value = i.gender; $("pl").value = i.place || "서울";
   $("ry").value = i.refYear || new Date().getFullYear(); $("lon").value = i.lon ?? ""; $("tz").value = i.tz ?? ""; $("st").value = i.st || "mean"; $("zi").value = i.zi || "ya";
 }
-function openHist(h) { setForm({ ...h.input, name: h.name }); current = h; try { render(compute(h.input), h.name, h.ai); } catch (e) { showErr(e.message); } renderHist(); }
+function openHist(h, quiet) { setForm({ ...h.input, name: h.name }); if (h.circle) { $("circ").value = h.circle; circTouched = true; } $("rel").value = h.rel || ""; current = h;
+  try { render(compute(h.input), h.name, h.ai); } catch (e) { showErr(e.message); } renderHist(); renderPair(h); if (!quiet) $("pair").scrollIntoView?.({ block: "start", behavior: "smooth" }); }
 async function saveHistory(h, update) {
   if (!update) { histItems = [h, ...histItems.filter(x => x.id !== h.id)].slice(0, 200); }
-  renderHist();
+  renderHist(); schedulePush();
   if (histCol) { try { const { id, ...data } = h; await histCol.doc(id).set(data); } catch (e) { $("store-note").textContent = "기록 저장에 실패했습니다. 이 브라우저에만 임시 저장합니다."; usingLocal = true; lsSet(histItems); } }
   else lsSet(histItems);
 }
 async function removeHist(h) {
-  histItems = histItems.filter(x => x.id !== h.id); renderHist();
+  histItems = histItems.filter(x => x.id !== h.id); renderHist(); schedulePush();
   if (histCol) { try { await histCol.doc(h.id).delete(); } catch {} } else lsSet(histItems);
 }
 async function initStore() {
@@ -564,7 +771,7 @@ async function initStore() {
   try {
     const [d, u] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]);
     const uid = d && u ? await u.id() : null;
-    if (!d || !uid) { clearTimeout(timer); note.textContent = "로그인하지 않은 화면이라 이 브라우저에만 기록을 저장합니다."; return; }
+    if (!d || !uid) { clearTimeout(timer); note.textContent = "로그인하지 않은 화면이라 이 브라우저에만 기록을 저장합니다."; initSheet(); return; }
     db = d; histCol = db.collection("data/users/" + uid + "/history");
     let first = true;
     histCol.orderBy("at", "desc").limit(200).onSnapshot(snap => {
@@ -576,9 +783,95 @@ async function initStore() {
         if (local.length) { remote.push(...local); remote.sort((a, b) => b.at - a.at); lsSet([]); } }
       histItems = remote; renderHist();
       note.textContent = "조회 기록은 내 계정에 비공개로 저장되어 다른 사람에게 보이지 않습니다.";
-    }, () => { clearTimeout(timer); note.textContent = "기록 저장소에 연결하지 못해 이 브라우저에 저장합니다."; histCol = null; });
-  } catch { clearTimeout(timer); note.textContent = "이 브라우저에만 기록을 저장합니다."; }
+      if (!snap.metadata?.fromCache) initSheet(); else setTimeout(initSheet, 4000);
+    }, () => { clearTimeout(timer); note.textContent = "기록 저장소에 연결하지 못해 이 브라우저에 저장합니다."; histCol = null; initSheet(); });
+  } catch { clearTimeout(timer); note.textContent = "이 브라우저에만 기록을 저장합니다."; initSheet(); }
 }
+
+// ---------------------------------------------------------------- 구글 시트 DB (1. 프로젝트 › 14. 사주만들기 › 사주 조회 DB)
+const SHEET = { server: "Google Sheets", id: "1XsFhvdfeyjzhDHnXwEjJHN4W_gqQalNKO6uzsdFFhsg", tab: "조회기록" };
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET.id}/edit`;
+let mcpApi = null, sheetReady = false, pushTimer = null, pushing = false, pushAgain = false;
+const sheetNote = (msg, btn) => {
+  const n = $("sheet-note"); n.textContent = "";
+  const a = document.createElement("a"); a.href = SHEET_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "구글 시트 ‘사주 조회 DB’";
+  n.append(a, document.createTextNode(" — " + msg));
+  $("sheet-sync").hidden = !btn;
+};
+const localStamp = ms => { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+function rowOf(h, meR) {
+  const i = h.input, r = calc(h), p = meR && r && h.circle !== "me" ? pairOf(meR, r) : null;
+  return [h.id, localStamp(h.at), h.name || "", CIRC_NAME[h.circle] || "", h.rel || "", i.cal === "lunar" ? "음력" : "양력", i.leap ? "윤달" : "",
+    i.date, i.notime ? "" : (i.time || ""), i.notime ? "예" : "", i.gender === "F" ? "여" : "남", i.place || "", i.lon ?? "", i.tz ?? "",
+    i.st === "true" ? "진태양시" : "평균태양시", i.zi === "jo" ? "조자시" : "야자시", i.refYear || "", h.gz || (r ? r.pillars.map(([, s, b]) => s + b).join(" ") : ""),
+    r ? `${r.ds}(${ko(r.ds)})` : "", p ? p.stars : "", p ? `${p.theyToMe}(${TEN_INFO[p.theyToMe][0]})` : ""];
+}
+function fromRow(row) {
+  const c = k => row[k] == null ? "" : String(row[k]).trim();
+  const id = c(0), dm = c(7).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); if (!id || !dm) return null;
+  const tm = c(8).match(/(\d{1,2}):(\d{2})/);
+  const at = Date.parse(c(1).replace(" ", "T"));
+  const circle = Object.keys(CIRC_NAME).find(k => CIRC_NAME[k] === c(3)) || null;
+  const place = CITIES.some(x => x[0] === c(11)) ? c(11) : (c(12) ? "기타" : "서울");
+  return { id, name: c(2), circle, rel: c(4), at: isNaN(at) ? Date.now() : at, gz: c(17), ai: null,
+    input: { cal: c(5) === "음력" ? "lunar" : "solar", leap: c(6) === "윤달", date: `${dm[1]}-${pad(+dm[2])}-${pad(+dm[3])}`,
+      time: tm ? `${pad(+tm[1])}:${tm[2]}` : "", notime: c(9) === "예" || !tm, gender: c(10) === "여" ? "F" : "M", place,
+      refYear: +c(16) || new Date().getFullYear(), lon: c(12), tz: c(13), st: c(14) === "진태양시" ? "true" : "mean", zi: c(15) === "조자시" ? "jo" : "ya" } };
+}
+function sheetErr(e, what) {
+  const code = e && e.code;
+  if (code === "server_not_connected" || code === "server_not_found") return sheetNote(`Google Sheets 커넥터가 없습니다. claude.ai 설정 → 커넥터에서 추가하면 ${what}됩니다.`, false);
+  if (code === "needs_reauth") return sheetNote("Google Sheets 연결이 만료됐습니다. claude.ai 설정 → 커넥터에서 다시 연결해 주세요.", true);
+  if (code === "selection_required") return sheetNote("Google Sheets 커넥터가 여러 개입니다. 안내 창에서 하나를 골라 주세요.", true);
+  if (code === "not_in_manifest" || code === "approval_required" || code === "consent_required") return sheetNote(`이 페이지의 구글 시트 사용이 아직 허용되지 않았습니다. 아래 버튼을 누르면 허용을 묻습니다.`, true);
+  if (code === "blocked_by_policy") return sheetNote("조직 정책으로 구글 시트 연결이 막혀 있습니다.", false);
+  if (code === "tool_error") return sheetNote(`시트가 요청을 거절했습니다 (${String(e.message || "").slice(0, 80)}). 시트가 지워졌거나 권한이 없을 수 있습니다.`, true);
+  sheetNote(`${what}하지 못했습니다. 잠시 후 아래 버튼으로 다시 시도해 주세요.`, true);
+}
+async function sheetPull() {
+  sheetNote("불러오는 중…", false);
+  try {
+    const res = await mcpApi.callTool(SHEET.server, "get_values", { spreadsheetId: SHEET.id, range: `${SHEET.tab}!A2:U` }, { cache: false });
+    const pl = res.payload || {}, vals = Array.isArray(pl.values) ? pl.values : Array.isArray(pl.content?.values) ? pl.content.values : [];
+    let added = 0, changed = 0;
+    for (const row of vals) {
+      const s = fromRow(row); if (!s) continue;
+      const loc = histItems.find(x => x.id === s.id);
+      if (!loc) { histItems.push(s); added++; await saveHistory(s, true); }
+      else if (loc.name !== s.name || (loc.circle || null) !== s.circle || (loc.rel || "") !== s.rel) {
+        Object.assign(loc, { name: s.name, circle: s.circle, rel: s.rel }); changed++; await saveHistory(loc, true); }
+    }
+    if (histItems.filter(x => x.circle === "me").length > 1) { const mes = histItems.filter(x => x.circle === "me").sort((a, b) => a.at - b.at); mes.slice(1).forEach(x => x.circle = null); }
+    histItems.sort((a, b) => b.at - a.at); renderHist();
+    if (!current && meItem()) openHist(meItem(), true);
+    sheetReady = true;
+    sheetNote(`${vals.length}건 확인${added ? ` · ${added}건 불러옴` : ""}${changed ? ` · ${changed}건 관계 반영` : ""}. 새 조회와 관계 변경은 자동 저장됩니다.`, false);
+    schedulePush(300);
+  } catch (e) { sheetErr(e, "불러오기"); }
+}
+function schedulePush(ms = 1500) { if (!sheetReady || !mcpApi) return; clearTimeout(pushTimer); pushTimer = setTimeout(sheetPush, ms); }
+async function sheetPush() {
+  if (pushing) { pushAgain = true; return; }
+  pushing = true;
+  try {
+    const me = meItem(), meR = me ? calc(me) : null;
+    const rows = [...histItems].sort((a, b) => a.at - b.at).map(h => rowOf(h, meR));
+    if (rows.length) await mcpApi.callTool(SHEET.server, "update_values", { spreadsheetId: SHEET.id, range: `${SHEET.tab}!A2:U${rows.length + 1}`, values: rows });
+    await mcpApi.callTool(SHEET.server, "batch_clear_values", { spreadsheetId: SHEET.id, ranges: [`${SHEET.tab}!A${rows.length + 2}:U2000`] });
+    sheetNote(`${rows.length}건 저장됨 · ${localStamp(Date.now())}`, false);
+  } catch (e) { sheetErr(e, "저장"); }
+  pushing = false;
+  if (pushAgain) { pushAgain = false; schedulePush(500); }
+}
+let sheetStarted = false;
+async function initSheet() {
+  if (sheetStarted) return; sheetStarted = true;
+  try { mcpApi = await window.claude?.use?.("mcp"); } catch { mcpApi = null; }
+  if (!mcpApi) { sheetNote("claude.ai에서 이 페이지를 열었을 때만 연결됩니다. 지금은 이 화면의 기록만 씁니다.", false); return; }
+  sheetPull();
+}
+{ let lastW = 0; const mapRO = new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (Math.abs(w - lastW) > 40) { lastW = w; renderMap(); } }); mapRO.observe($("map-box")); }
+$("sheet-sync").addEventListener("click", () => { if (sheetReady) sheetPush(); else sheetPull(); });
 
 // ---------------------------------------------------------------- 폼
 function showErr(msg) { const e = $("err"); e.textContent = msg; e.hidden = !msg; }
@@ -587,6 +880,7 @@ const etc = document.createElement("option"); etc.value = "기타"; etc.textCont
 sel.value = "전주"; $("ry").value = new Date().getFullYear();
 document.querySelectorAll('input[name="cal"]').forEach(r => r.addEventListener("change", () => { $("leap-wrap").hidden = !$("cal-l").checked; }));
 $("notime").addEventListener("change", () => { $("tm").disabled = $("notime").checked; });
+$("circ").addEventListener("change", () => { circTouched = true; });
 $("f").addEventListener("submit", ev => {
   ev.preventDefault(); showErr("");
   const input = { cal: $("cal-l").checked ? "lunar" : "solar", leap: $("cal-l").checked && $("leap").checked, date: $("dt").value, time: $("tm").value,
@@ -597,8 +891,12 @@ $("f").addEventListener("submit", ev => {
   if (input.place === "기타" && input.lon === "") return showErr("출생지가 ‘기타’이면 고급 설정에서 경도를 입력해 주세요.");
   let r; try { r = compute(input); } catch (e) { return showErr(e.message); }
   const name = $("nm").value.trim();
-  current = { id: "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, input, gz: r.pillars.map(([, s, b]) => s + b).join(" "), at: Date.now(), ai: null };
-  render(r, name, null); saveHistory(current, false);
+  const circle = $("circ").value, rel = $("rel").value.trim();
+  current = { id: "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, input, gz: r.pillars.map(([, s, b]) => s + b).join(" "), at: Date.now(), ai: null, circle, rel };
+  if (circle === "me") for (const x of histItems) if (x.circle === "me") { x.circle = null; saveHistory(x, true); }
+  render(r, name, null); saveHistory(current, false); renderPair(current);
+  if (circle === "me") { $("circ").value = "family"; circTouched = false; }
+  $("pair").scrollIntoView?.({ block: "start", behavior: "smooth" });
 });
 
 // 시작: 예시 결과로 화면 채우기(기록에는 저장하지 않음)
@@ -612,3 +910,5 @@ function boot() {
 initStore();
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

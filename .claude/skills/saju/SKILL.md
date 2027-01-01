@@ -115,14 +115,25 @@ python3 .claude/skills/saju/scripts/manse.py \
    - 가족 신년운세는 pairs를 비우고 `year.items`에 사람별 ★와 한 줄을 넣는다.
 6. 게시는 4절과 같다 (icon: `team`).
 
-## 5-2. 만세력 앱
+## 5-2. 만세력 앱 (웹) · 관계도 · 구글 시트 DB
 
-- `assets/saju-app.html`은 입력 폼, 명식, 오행, 십성, 합충, 신살, 대운, 세운, 조회 연혁, Claude 쉬운 풀이를 갖춘 단일 페이지 앱이다.
-  - 계산은 `lunar-javascript`를 쓰며, manse.py와 같은 규칙의 JS 포팅이다.
-- 사용자가 "앱으로", "입력하면 나오게", "조회 기록"을 원하면 이 파일을 게시한다.
-  - 게시 전 `mcp__claude-artifacts__describe_capabilities`로 db·user·sample 사용 규칙을 확인한다.
-  - 조회 연혁은 `data/users/<uid>/history`(본인만)에 저장하고, 실패하면 localStorage에 저장한다.
-- 이미 게시한 앱은 같은 slug로 republish한다.
+- `assets/saju-app.html`: 단일 페이지 웹 앱. 게시된 주소는 https://claude.ai/artifact/UfeqrGgySGgux7VBiVzW96 (slug `e00c5403-e095-4f47-8fd4-84e62db34eb1`). 고칠 때는 같은 slug로 republish해서 조회 기록을 유지한다.
+  - 기능: 입력 폼, 명식·오행·십성·합충·신살·대운·세운, 조회 연혁, Claude 쉬운 풀이.
+  - 계산은 `lunar-javascript`로 manse.py와 같은 규칙을 JS로 옮긴 것이다.
+- **관계도**: 조회한 사람마다 '나와의 관계'(나(본인)·가족·친척·회사·지인)와 세부 관계(아들, 팀장 등)를 저장한다.
+  - 가운데 '나'를 두고 가족 → 친척 → 회사 순의 동심원에 배치한다.
+  - 선 색은 궁합 별점이다: 초록 ★4–5, 노랑 ★3, 빨강 점선 ★1–2.
+  - 사람을 누르면 '나와의 관계' 패널이 열린다. 상대가 나에게 무슨 십성인지, 별점 근거, 두 사주 사이 합·충, Claude 궁합 풀이를 보여 준다.
+  - 간이 별점은 3점에서 시작해 다음을 더하고 뺀다: 용신 교환 ±0.75, 날 기둥 합·충, 다른 기둥 합·충.
+- **저장소**:
+  - 1차 저장: `db`의 `data/users/<uid>/history` (본인만 볼 수 있음).
+  - 구글 시트 미러: Google Drive `1. 프로젝트 › 14. 사주만들기 › 사주 조회 DB`, 시트 `조회기록` (id `1XsFhvdfeyjzhDHnXwEjJHN4W_gqQalNKO6uzsdFFhsg`).
+  - 앱을 열면 시트를 읽어, 시트에만 있는 행을 가져온다. 시트에서 이름·관계를 고쳤으면 그 내용을 반영한다.
+  - 조회·관계 변경·삭제가 생길 때마다 시트 전체를 다시 쓴다.
+  - 커넥터 선언: `mcp: {servers:[{server:"Google Sheets", tools:["get_values","update_values","batch_clear_values"]}]}`. 그 밖에 db·user·sample 사용.
+  - 시트 열(A–U): id, 조회일시, 이름, 관계, 세부관계, 달력, 윤달, 생년월일, 시각, 시각미상, 성별, 출생지, 경도, 표준시오프셋, 시주기준, 자시학파, 운세기준연도, 사주(간지), 일간, 나와의궁합(★), 상대는나에게.
+- 채팅에서 새 사람의 사주를 봐 주면, 사용자가 원할 경우 같은 형식의 행을 시트에 추가한다 (`Google Sheets` 커넥터의 append_values). 다음에 앱을 열면 관계도에 나타난다.
+- Drive 폴더에는 백업용으로 앱 파일 사본(`사주만들기 앱 (saju-app).html`)도 있다.
 
 ## 6. 상세 ROAST 모드
 
