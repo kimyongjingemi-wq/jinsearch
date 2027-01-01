@@ -325,6 +325,40 @@ ul.sinsal li { padding: 6px 10px; background: var(--bg); border-radius: 6px; }
   .easy-l dt { font-size: .95rem; }
   details.more > summary { flex-wrap: wrap; } details.more > summary small { flex-basis: 100%; order: 3; }
 }
+
+/* 가족 탭: 휴대폰 */
+.ypick { display: none; }
+details.ymore { margin-top: 6px; }
+details.ymore > summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: .9rem; padding: 8px 12px; background: var(--accent-soft); border-radius: 8px; list-style: none; }
+details.ymore > summary::before { content: "▾ "; } details.ymore[open] > summary::before { content: "▴ "; }
+details.ymore > summary small { color: var(--muted); font-weight: 500; }
+details.ymore[open] > summary small { display: none; }
+@media (max-width: 640px) {
+  .tabs.sub { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+  .tabs.sub button { padding: 8px 2px; font-size: .84rem; text-align: center; }
+  .tabs.sub .lg { display: none; }
+  #pane-fam h2 small { display: block; margin-top: 2px; }
+  #year-box .ypick { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 50px; z-index: 8; background: var(--bg); padding: 6px 0; }
+  .ypick button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 99px; padding: 6px 4px; font: inherit; font-size: .84rem; font-weight: 700; min-height: 40px; cursor: pointer; }
+  .ypick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ypick .pk-h { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font-family: var(--serif); font-size: .8rem; background: var(--paper); color: var(--ink); }
+  #year-box .ycards { display: block; }
+  #year-box .ycard:not(.sel) { display: none; }
+  #year-box .ycard.sel { animation: fadein .25s ease; }
+  table.ysum, table.ysum tbody, table.ysum tr, table.ysum th, table.ysum td { display: block; border: 0; }
+  table.ysum thead { display: none; }
+  table.ysum tr { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; background: var(--paper); }
+  table.ysum th, table.ysum th:first-child { text-align: left; font-size: .98rem; padding: 0 0 4px; position: static; box-shadow: none; background: none; max-width: none !important; }
+  table.ysum td { display: grid; grid-template-columns: 68px 1fr; text-align: left; padding: 2px 0; font-size: .88rem; background: none !important; }
+  table.ysum td::before { content: attr(data-l); color: var(--muted); font-size: .78rem; }
+  table.ysum td.t-good { color: var(--good); } table.ysum td.t-bad { color: var(--bad); }
+  .ytogether .scroll-x { overflow: visible; }
+  .fmx th small { display: none; }
+  .fmx:not(.ysum) th, .fmx:not(.ysum) td { padding: 8px 3px; font-size: .8rem; }
+  .cmx td small { display: none; } .cmx td b { font-size: .95rem; }
+  .fmx:not(.ysum) th:first-child { max-width: 64px; white-space: normal; word-break: keep-all; }
+}
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 </style>
 
     <nav class="topnav own" aria-label="메뉴"><div class="tabs top" role="tablist">
@@ -378,10 +412,10 @@ ul.sinsal li { padding: 6px 10px; background: var(--bg); border-radius: 6px; }
   <main class="main">
     <div class="tabpane main own" id="pane-fam" role="tabpanel" hidden>
       <div class="tabs sub" role="tablist">
-        <button type="button" role="tab" id="sub-year" data-sub="year" aria-selected="true">가. 연도별 운세</button>
-        <button type="button" role="tab" id="sub-month" data-sub="month" aria-selected="false">나. 월별 운세</button>
-        <button type="button" role="tab" id="sub-day" data-sub="day" aria-selected="false">다. 일별 운세</button>
-        <button type="button" role="tab" id="sub-chart" data-sub="chart" aria-selected="false">라. 개별 사주</button>
+        <button type="button" role="tab" id="sub-year" data-sub="year" aria-selected="true">가. 연도별<span class="lg"> 운세</span></button>
+        <button type="button" role="tab" id="sub-month" data-sub="month" aria-selected="false">나. 월별<span class="lg"> 운세</span></button>
+        <button type="button" role="tab" id="sub-day" data-sub="day" aria-selected="false">다. 일별<span class="lg"> 운세</span></button>
+        <button type="button" role="tab" id="sub-chart" data-sub="chart" aria-selected="false">라. 개별<span class="lg"> 사주</span></button>
       </div>
       <div class="main" id="fam-year"><div class="main" id="year-box"></div></div>
       <div class="main" id="fam-month" hidden></div>
@@ -1175,7 +1209,7 @@ function renderFamily() {
   const cell = (i, j) => { if (i === j) return `<td class="self">—</td>`; const c = cs.find(x => (x.A === fam[i] && x.B === fam[j]) || (x.A === fam[j] && x.B === fam[i]));
     return c ? `<td class="t-${c.p.tone}"><b>★${c.p.stars}</b><small>${esc(c.type.replace(" 궁합", ""))}</small></td>` : "<td>·</td>"; };
   const head = fam.map(h => { const r = calc(h); return `<th>${esc(who(h))}<small>${r ? r.ds + "(" + ko(r.ds) + ")" : ""}</small></th>`; }).join("");
-  const table = `<div class="scroll-x"><table class="fmx"><thead><tr><th></th>${head}</tr></thead><tbody>${fam.map((h, i) => `<tr><th>${esc(who(h))}</th>${fam.map((_, j) => cell(i, j)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const table = `<div class="scroll-x"><table class="fmx cmx"><thead><tr><th></th>${head}</tr></thead><tbody>${fam.map((h, i) => `<tr><th>${esc(who(h))}</th>${fam.map((_, j) => cell(i, j)).join("")}</tr>`).join("")}</tbody></table></div>`;
   const cards = cs.map(c => {
     const g1 = c.p.theyToMe, g2 = c.p.meToThem;
     const rel = c.p.rels.filter(r => r[2] === "나 일주–상대 일주").map(([k, v]) => `${k} ${v}`).join(", ");
@@ -1212,35 +1246,39 @@ const YEAR_NOTES = {};
 const FAMILY_NOTES = {};
 function yearOf(h, Y) { return calc({ id: h.id + "@" + Y, input: { ...h.input, refYear: Y } }); }
 const gzOf = r => r.pillars.map(([, s, b]) => s + b).join(" ");
+const rowsHtml = (rows, n) => { const dl = rs => `<dl class="yrows">${rs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+  return rows.length <= n + 1 ? dl(rows) : dl(rows.slice(0, n)) + `<details class="ymore"><summary>더 읽기 <small>${rows.slice(n).map(r => esc(r[0])).join(" · ")}</small></summary>${dl(rows.slice(n))}</details>`; };
+let famPick = 0;
 function renderYear() {
   const box = $("year-box"); if (!box || !isOwner) return;
   const Y = famY, fam = famList();
   const i60 = ((Y - 4) % 60 + 60) % 60, ys = STEMS[i60 % 10], yb = BRANCHES[i60 % 12];
   if (!fam.length) { box.innerHTML = `<section class="block"><h2>${Y} 가족 신년운세</h2><p class="muted">나(본인)와 가족(관계: 가족)을 넣으면 각자의 올해 운세와 가족 운세가 여기에 나옵니다.</p></section>`; return; }
   const members = fam.map(h => { const r = yearOf(h, Y); if (!r) return null; const sy = r.seun.find(x => x.yy === Y); return { h, r, sy, gz: gzOf(r) }; }).filter(Boolean);
-  const card = ({ h, r, sy, gz }) => {
+  if (famPick >= members.length) famPick = 0;
+  const card = ({ h, r, sy, gz }, ci) => {
     const g1 = tenGod(r.ds, sy.s), g2 = tenGod(r.ds, MAIN_QI[sy.b]);
     const need = [STEM_EL[sy.s], BRANCH_EL[sy.b]].filter(e => r.helpEls.includes(e));
     const rels = sy.rel.filter(x => !/귀문/.test(x[0])).map(([k, v, t]) => `${k} ${v}${t ? ` (${t.replace("세운", "올해")})` : ""}`);
     const note = YEAR_NOTES[Y]?.[gz];
     const rows = note ? note.rows : [["하늘 기운 " + g1, YEAR_GOD[g1]], ["땅 기운 " + g2, YEAR_GOD[g2]]];
-    return `<article class="block ycard">
+    return `<article class="block ycard${ci === famPick ? " sel" : ""}" data-ci="${ci}">
       <div class="pair-top"><h3>${esc(who(h))} <small>${esc(h.circle === "me" ? "나" : h.rel || "가족")} · ${r.ds}(${ko(r.ds)}) ${esc(STEM_INFO[r.ds])}</small></h3></div>
       ${note ? `<p class="ykey">“${esc(note.key)}”</p>` : ""}
       <div class="ychips"><span>올해 하늘 ${sy.s}(${ko(sy.s)}) → <b>${g1}(${TEN_INFO[g1][0]})</b></span><span>올해 땅 ${sy.b}(${ko(sy.b)}) → <b>${g2}(${TEN_INFO[g2][0]})</b></span>
         ${r.curDaeun ? `<span>지금 대운 ${gzKo(r.curDaeun.s, r.curDaeun.b)}</span>` : ""}${!r.helpEls.length ? `<span>중화(中和) 사주 — 올해 기운을 고르게 받음</span>` : `<span class="${need.length ? "ok" : ""}">${need.length ? "필요한 기운(" + need.map(e => e + "·" + EL_INFO[e][1]).join(", ") + ")이 들어옴" : "필요한 기운(" + r.helpEls.map(e => e + "·" + EL_INFO[e][1]).join(", ") + ")은 올해 적음"}</span>`}</div>
-      <dl class="yrows">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      ${rowsHtml(rows, 2)}
       <p class="muted fsmall">올해와 원국 사이: ${esc(rels.join(" · ") || "크게 묶이거나 부딪히는 글자 없음")}</p>
     </article>`; };
   const key = members.map(m => m.gz).join("|"), fn = FAMILY_NOTES[Y]?.[key];
   const sumRows = members.map(({ h, r, sy }) => { const g1 = tenGod(r.ds, sy.s), g2 = tenGod(r.ds, MAIN_QI[sy.b]);
     const clash = sy.rel.some(x => /충/.test(x[0]) && /일주/.test(x[2])), hap = sy.rel.some(x => /합/.test(x[0]));
-    return `<tr><th>${esc(who(h))}</th><td>${g1}·${g2}</td><td>${esc(GROUP_INFO[GROUP[g1]][1])}</td><td>${clash ? "날 기둥 충 — 변동 주의" : hap ? "올해와 합 — 잘 묶임" : "무난"}</td></tr>`; }).join("");
+    return `<tr><th>${esc(who(h))}</th><td data-l="올해 기운">${g1}·${g2}</td><td data-l="키워드">${esc(GROUP_INFO[GROUP[g1]][1])}</td><td data-l="관계" class="${clash ? "t-bad" : hap ? "t-good" : ""}">${clash ? "날 기둥 충 — 변동 주의" : hap ? "올해와 합 — 잘 묶임" : "무난"}</td></tr>`; }).join("");
   const together = `<section class="block ytogether">
     <h2>함께 본 가족 운세 <small>${Y} ${ys}${yb}(${ko(ys)}${ko(yb)})년</small></h2>
     ${fn ? `<p class="ykey">“${esc(fn.key)}”</p>` : ""}
     <div class="scroll-x"><table class="fmx ysum"><thead><tr><th></th><th>올해 기운</th><th>키워드</th><th>올해와의 관계</th></tr></thead><tbody>${sumRows}</tbody></table></div>
-    ${fn ? `<dl class="yrows">${fn.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : `<p class="muted">가족 구성이 바뀌어 함께 본 풀이는 아래 버튼으로 받아 보세요.</p>`}
+    ${fn ? rowsHtml(fn.rows, 2) : `<p class="muted">가족 구성이 바뀌어 함께 본 풀이는 아래 버튼으로 받아 보세요.</p>`}
     <div id="fam-ai">${sampleApi ? `<button type="button" id="fam-ai-btn">Claude에게 우리 가족 ${Y}년 운세 더 자세히 받기</button><p class="err" id="fam-err" hidden></p>` : ""}</div>
   </section>`;
   const five = [0, 1, 2, 3, 4].map(k => Y + k);
@@ -1248,8 +1286,17 @@ function renderYear() {
   const fiveT = `<section class="block"><h2>앞으로 5년 한눈에 <small>◎ 좋음 · ○ 보통 · △ 조심 · 👆 칸을 누르면 풀이</small></h2><div class="scroll-x"><table class="fmx"><thead><tr><th></th>${five.map(yy => `<th>${yy}<small>${gzKo(...yearGz(yy))}</small></th>`).join("")}</tr></thead><tbody>${fiveRows}</tbody></table></div></section>`;
   box.innerHTML = `<section class="block"><h2>${Y} 가족 연도별 운세 <small>${ys}${yb}(${ko(ys)}${ko(yb)})년 · 각자와 함께</small></h2>${yearNav()}
     <p class="muted">올해 간지 ${gzKo(ys, yb)}가 각자의 일간(日干)에게 어떤 십성(十星)인지, 원국과 어떻게 묶이고 부딪히는지로 본 운세입니다. 확정 예언이 아니라 한 해를 준비하는 참고로 읽어 주세요.</p></section>
-    ${together}<div class="ycards">${members.map(card).join("")}</div>${fiveT}`;
+    ${together}
+    <div class="ypick" role="group" aria-label="가족 선택">${members.map((m, i) => `<button type="button" data-ci="${i}" aria-pressed="${i === famPick}"><span class="pk-h el-${elCls(STEM_EL[m.r.ds])}">${m.r.ds}</span>${esc(who(m.h))}</button>`).join("")}</div>
+    <div class="ycards">${members.map(card).join("")}</div>${fiveT}`;
   bindYearNav(box, renderYear);
+  box.querySelectorAll(".ypick button").forEach(b => b.addEventListener("click", () => { famPick = +b.dataset.ci;
+    box.querySelectorAll(".ypick button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    box.querySelectorAll(".ycard").forEach(c => c.classList.toggle("sel", +c.dataset.ci === famPick)); }));
+  { let x0 = null; const yc = box.querySelector(".ycards");
+    yc.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; e.stopPropagation(); }, { passive: true });
+    yc.addEventListener("touchend", e => { e.stopPropagation(); if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 60 && isPhone()) { const n = members.length, i = (famPick + (dx < 0 ? 1 : -1) + n) % n; box.querySelector(`.ypick button[data-ci="${i}"]`).click(); } }, { passive: true }); }
   const b = $("fam-ai-btn"); if (b) b.addEventListener("click", () => askFamily(members, Y));
 }
 async function askFamily(members, Y) {
@@ -1331,7 +1378,7 @@ function renderDay() {
   const [s0, b0] = dayPillar(Y, M, D);
   const detail = ms.map(({ h, r }) => { const l = luckOf(r, s0, b0); return `<li><b>${esc(who(h))}</b> <span class="lv-${l.lv}">${l.mark} ${l.word}</span> — ${l.g1}(${TEN_INFO[l.g1][0]}): ${esc(DAY_GOD[l.g1])}</li>`; }).join("");
   box.innerHTML = famHeader("일별 운세", "고른 날부터 7일") +
-    `<div class="ynav"><label for="fam-date" style="display:flex;gap:8px;align-items:center">날짜<input id="fam-date" type="date" value="${base}"></label><button type="button" class="link" id="fam-today">오늘</button></div>
+    `<div class="ynav"><label for="fam-date" style="display:flex;gap:8px;align-items:center;white-space:nowrap">날짜<input id="fam-date" type="date" value="${base}"></label><button type="button" class="link" id="fam-today">오늘</button></div>
     <div class="dayhead"><b>${M}월 ${D}일 ${gzKo(s0, b0)}일</b><ul class="fgods" style="margin-top:6px">${detail}</ul></div>
     <div class="scroll-x"><table class="fmx mtab"><thead><tr><th>날짜</th><th>일진</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     <p class="muted fsmall">일진(日辰)이 각자 일간에게 주는 십성과 날 기둥과의 합·충으로 본 간이 판정입니다. 하루 운은 가볍게 참고만 하세요. 👆 칸을 누르면 자세한 풀이가 열립니다.</p></section>`;
