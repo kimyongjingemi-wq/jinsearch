@@ -77,6 +77,29 @@ body:not(.owner) .own { display: none !important; }
 .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .tabs .lock { font-size: .72rem; font-weight: 500; margin-left: 4px; }
 .tabpane[hidden] { display: none !important; }
+.tabs { flex-wrap: wrap; }
+.fmx { border-collapse: collapse; width: 100%; font-size: .85rem; margin: 10px 0 4px; }
+.fmx th, .fmx td { border: 1px solid var(--line); padding: 8px 6px; text-align: center; vertical-align: middle; }
+.fmx th small, .fmx td small { display: block; font-weight: 400; color: var(--muted); font-size: .72rem; }
+.fmx td.self { color: var(--muted); }
+.fmx td.t-good b { color: var(--good); } .fmx td.t-mid b { color: var(--mid); } .fmx td.t-bad b { color: var(--bad); }
+.ysum td { text-align: left; }
+.fcards, .ycards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+.fcard { border: 1px solid var(--line); border-left: 4px solid var(--mid); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; }
+.fcard.t-good { border-left-color: var(--good); } .fcard.t-bad { border-left-color: var(--bad); }
+.fcard h3, .ycard h3 { margin: 0; font-family: var(--serif); font-size: 1.05rem; }
+.ycard h3 small { font-family: inherit; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.ftype { margin: 0; font-weight: 800; color: var(--accent); }
+.fflow, .fnote { margin: 0; font-size: .85rem; }
+.fgods { margin: 0; padding-left: 1.1em; font-size: .85rem; display: grid; gap: 2px; }
+.fsmall { font-size: .75rem; margin: 0; }
+.ykey { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 1.05rem; color: var(--accent); }
+.ychips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.ychips span { font-size: .78rem; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; }
+.ychips span.ok { border-color: var(--good); color: var(--good); }
+.yrows { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 6px 0; font-size: .88rem; }
+.yrows dt { font-weight: 800; } .yrows dd { margin: 0; }
+.ycard { display: grid; gap: 4px; align-content: start; }
 .ghost { border: 1px solid var(--line); background: var(--card, #fff); border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
 .empty { text-align: center; padding: 40px 16px; }
 .empty .big { font-family: var(--serif); font-size: 2.6rem; letter-spacing: .3em; color: var(--muted); }
@@ -232,7 +255,8 @@ svg.rings { width: 100%; height: auto; display: block; max-width: 620px; margin:
   <main class="main">
     <div class="tabs own" role="tablist">
       <button type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="pane-read">사주 풀이</button>
-      <button type="button" role="tab" id="tab-map" aria-selected="false" aria-controls="pane-map">나와의 관계도<span class="lock">🔒 나만 보기</span></button>
+      <button type="button" role="tab" id="tab-map" aria-selected="false" aria-controls="pane-map">나와의 관계도<span class="lock">🔒</span></button>
+      <button type="button" role="tab" id="tab-year" aria-selected="false" aria-controls="pane-year">가족 신년운세<span class="lock">🔒</span></button>
     </div>
     <div class="tabpane main own" id="pane-map" role="tabpanel" hidden>
     <section class="block" id="map-box">
@@ -240,8 +264,11 @@ svg.rings { width: 100%; height: auto; display: block; max-width: 620px; margin:
       <p class="muted">조회 기록을 불러오는 중…</p>
     </section>
     <div id="pair"></div>
+    <section class="block" id="fam-box"></section>
     <p class="map-note">이 탭은 이 페이지의 주인(나)에게만 보입니다. 링크를 받은 다른 사람에게는 ‘사주 풀이’만 나오고, 각자의 조회 기록도 서로 보이지 않습니다.</p>
     </div>
+    <div class="tabpane main own" id="pane-year" role="tabpanel" hidden><div class="main" id="year-box"></div>
+    <p class="map-note">🔒 이 탭은 이 페이지의 주인(나)에게만 보입니다.</p></div>
     <div class="tabpane main" id="pane-read" role="tabpanel">
     <div class="main" id="out">
     <section class="block empty">
@@ -678,6 +705,7 @@ function renderMap() {
     : "선 색: <b style=\"color:var(--good)\">초록</b> 잘 맞음(★4~5) · <b style=\"color:var(--mid)\">노랑</b> 보통(★3) · <b style=\"color:var(--bad)\">빨강 점선</b> 부딪힘 많음(★1~2). 사람을 누르면 사주와 나와의 관계가 아래에 열립니다.";
   box.innerHTML = `<h2>나와의 관계도 <small>가운데가 나 · 안쪽부터 가족 · 친척 · 회사</small></h2>
     <div class="map-wrap"><div>${svg}<p class="map-note">${note}</p></div>${side ? `<ul class="rlist">${side}</ul>` : ""}</div>`;
+  if (isOwner) { renderFamily(); if (!$("pane-year").hidden) renderYear(); }
   box.querySelectorAll("[data-id]").forEach(el => {
     const go = () => { const h = histItems.find(x => x.id === el.dataset.id); if (h) openHist(h); };
     el.addEventListener("click", go);
@@ -781,7 +809,7 @@ async function saveHistory(h, update) {
   else lsSet(histItems);
 }
 async function removeHist(h) {
-  histItems = histItems.filter(x => x.id !== h.id); renderHist(); schedulePush();
+  histItems = histItems.filter(x => x.id !== h.id); renderHist(); clearPending = true; schedulePush();
   if (histCol) { try { await histCol.doc(h.id).delete(); } catch {} } else lsSet(histItems);
 }
 async function initStore() {
@@ -845,14 +873,31 @@ function sheetErr(e, what) {
   if (code === "selection_required") return sheetNote("Google Sheets 커넥터가 여러 개입니다. 안내 창에서 하나를 골라 주세요.", true);
   if (code === "not_in_manifest" || code === "approval_required" || code === "consent_required") return sheetNote(`이 페이지의 구글 시트 사용이 아직 허용되지 않았습니다. 아래 버튼을 누르면 허용을 묻습니다.`, true);
   if (code === "blocked_by_policy") return sheetNote("조직 정책으로 구글 시트 연결이 막혀 있습니다.", false);
+  if (code === "bad_shape") return sheetNote("시트 응답을 읽지 못해 동기화를 멈췄습니다. 시트 내용은 건드리지 않았습니다.", true);
   if (code === "tool_error") return sheetNote(`시트가 요청을 거절했습니다 (${String(e.message || "").slice(0, 80)}). 시트가 지워졌거나 권한이 없을 수 있습니다.`, true);
   sheetNote(`${what}하지 못했습니다. 잠시 후 아래 버튼으로 다시 시도해 주세요.`, true);
 }
+// 시트 응답에서 values 배열 찾기. 모양을 모르면 null — 그때는 동기화를 멈추고 시트를 건드리지 않는다.
+function sheetValues(res) {
+  const pick = o => {
+    if (typeof o === "string") { try { o = JSON.parse(o); } catch { return null; } }
+    if (!o || typeof o !== "object") return null;
+    if (Array.isArray(o.values)) return o.values;
+    if (o.content && typeof o.content === "object" && !Array.isArray(o.content)) { const v = pick(o.content); if (v) return v; }
+    if (typeof o.range === "string" && !("values" in o)) return [];
+    return null; };
+  let v = pick(res?.payload); if (v) return v;
+  v = pick(res?.structuredContent); if (v) return v;
+  for (const c of res?.content || []) if (c && c.type === "text") { v = pick(c.text); if (v) return v; }
+  return null;
+}
+let clearPending = false, sheetKnownRows = 0;
 async function sheetPull() {
   sheetNote("불러오는 중…", false);
   try {
     const res = await mcpApi.callTool(SHEET.server, "get_values", { spreadsheetId: SHEET.id, range: `${SHEET.tab}!A2:U` }, { cache: false });
-    const pl = res.payload || {}, vals = Array.isArray(pl.values) ? pl.values : Array.isArray(pl.content?.values) ? pl.content.values : [];
+    const vals = sheetValues(res);
+    if (!vals) throw { code: "bad_shape" };
     let added = 0, changed = 0;
     for (const row of vals) {
       const s = fromRow(row); if (!s) continue;
@@ -864,6 +909,7 @@ async function sheetPull() {
     if (histItems.filter(x => x.circle === "me").length > 1) { const mes = histItems.filter(x => x.circle === "me").sort((a, b) => a.at - b.at); mes.slice(1).forEach(x => x.circle = null); }
     histItems.sort((a, b) => b.at - a.at); renderHist();
     if (!current && meItem()) openHist(meItem(), true);
+    sheetKnownRows = vals.length;
     sheetReady = true;
     sheetNote(`${vals.length}건 확인${added ? ` · ${added}건 불러옴` : ""}${changed ? ` · ${changed}건 관계 반영` : ""}. 새 조회와 관계 변경은 자동 저장됩니다.`, false);
     schedulePush(300);
@@ -877,7 +923,11 @@ async function sheetPush() {
     const me = meItem(), meR = me ? calc(me) : null;
     const rows = [...histItems].sort((a, b) => a.at - b.at).map(h => rowOf(h, meR));
     if (rows.length) await mcpApi.callTool(SHEET.server, "update_values", { spreadsheetId: SHEET.id, range: `${SHEET.tab}!A2:U${rows.length + 1}`, values: rows });
-    await mcpApi.callTool(SHEET.server, "batch_clear_values", { spreadsheetId: SHEET.id, ranges: [`${SHEET.tab}!A${rows.length + 2}:U2000`] });
+    // 남는 줄 지우기는 이 화면에서 기록을 삭제했을 때만 (불러오기 실패로 시트가 비워지는 일을 막음)
+    let cleared = false;
+    if (clearPending && rows.length < sheetKnownRows) {
+      await mcpApi.callTool(SHEET.server, "batch_clear_values", { spreadsheetId: SHEET.id, ranges: [`${SHEET.tab}!A${rows.length + 2}:U${sheetKnownRows + 1}`] }); cleared = true; }
+    clearPending = false; sheetKnownRows = cleared ? rows.length : Math.max(sheetKnownRows, rows.length);
     sheetNote(`${rows.length}건 저장됨 · ${localStamp(Date.now())}`, false);
   } catch (e) { sheetErr(e, "저장"); }
   pushing = false;
@@ -921,16 +971,136 @@ $("f").addEventListener("submit", ev => {
   showTab("read"); $("out").scrollIntoView?.({ block: "start", behavior: "smooth" });
 });
 
+// ---------------------------------------------------------------- 가족 상성·궁합 (주인 전용)
+const famList = () => { const me = meItem(); const fam = histItems.filter(h => h.circle === "family").sort((a, b) => a.at - b.at); return me ? [me, ...fam] : fam; };
+const who = h => h.name || h.rel || "이름 없음";
+function compatOf(A, B) {
+  const rA = calc(A), rB = calc(B); if (!rA || !rB) return null;
+  const p = pairOf(rA, rB), a = who(A), b = who(B);
+  const ea = STEM_EL[rA.ds], eb = STEM_EL[rB.ds], d = (ELS.indexOf(eb) - ELS.indexOf(ea) + 5) % 5;
+  const el = x => `${x}(${EL_INFO[x][0]})`;
+  const flow = [`둘 다 ${el(ea)} — 같은 기운(比和·비화)`, `${a} ${el(ea)}이 ${b} ${el(eb)}을 살려 줌 (상생 ${ea}生${eb})`, `${a} ${el(ea)}이 ${b} ${el(eb)}을 누름 (상극 ${ea}剋${eb})`,
+    `${b} ${el(eb)}이 ${a} ${el(ea)}을 누름 (상극 ${eb}剋${ea})`, `${b} ${el(eb)}이 ${a} ${el(ea)}을 살려 줌 (상생 ${eb}生${ea})`][d];
+  const has = k => p.dd.some(r => r[0] === k);
+  let type, tone;
+  if (has("천간합")) [type, tone] = ["끌어당기는 인연 궁합", "날 기둥 하늘 글자가 합(合)으로 묶여 서로 끌리고 챙기는 마음이 큽니다."];
+  else if (has("충") || has("천간충")) [type, tone] = ["부딪히며 단련되는 궁합", "날 기둥이 충(沖)으로 맞서 생각·속도 차이가 자주 드러납니다. 다투기보다 대화 규칙(말 끊지 않기·결론은 다음 날)을 정하면 서로를 단단하게 키워 줍니다."];
+  else if (has("원진")) [type, tone] = ["정은 깊지만 서운함이 쌓이기 쉬운 궁합", "날 기둥 땅 글자가 원진(怨嗔·이유 없이 서운해지는 관계)입니다. 작은 섭섭함을 그날 바로 말로 풀어 주면 정이 깊어집니다."];
+  else if (has("육합")) [type, tone] = ["마음이 잘 붙는 궁합", "날 기둥 땅 글자가 육합(六合)으로 짝을 이뤄 함께 있으면 편안합니다."];
+  else [type, tone] = [["어깨를 나란히 하는 동료 궁합", "한쪽이 키워 주는 상생 궁합", "한쪽이 다잡아 주는 긴장 궁합", "한쪽이 다잡아 주는 긴장 궁합", "한쪽이 키워 주는 상생 궁합"][d], ""];
+  const tip = [`같은 기운이라 서로를 잘 알지만 고집도 닮았습니다. 역할을 나누면 든든한 한 팀이 됩니다.`,
+    `${a}이(가) ${b}에게 힘을 주는 관계입니다. ${a}은(는) 지치지 않게 선을 정하고, ${b}은(는) 고마움을 말로 표현하면 오래 갑니다.`,
+    `${a}이(가) ${b}을(를) 이끌고 바로잡는 관계입니다. ${a}이(가) 통제보다 믿고 맡기면 ${b}이(가) 잘 자랍니다.`,
+    `${b}이(가) ${a}을(를) 이끌고 바로잡는 관계입니다. ${b}이(가) 통제보다 믿고 맡기면 ${a}이(가) 잘 자랍니다.`,
+    `${b}이(가) ${a}에게 힘을 주는 관계입니다. ${b}은(는) 지치지 않게 선을 정하고, ${a}은(는) 고마움을 말로 표현하면 오래 갑니다.`][d];
+  return { A, B, rA, rB, p, a, b, flow, type, tone, tip };
+}
+function renderFamily() {
+  const box = $("fam-box"); if (!box) return;
+  const fam = famList();
+  if (fam.length < 2) { box.innerHTML = `<h2>가족 상성·궁합 <small>가족끼리 서로</small></h2><p class="muted">나(본인)와 가족을 2명 이상 넣으면 가족끼리의 상성과 궁합이 여기에 나옵니다.</p>`; return; }
+  const cs = []; for (let i = 0; i < fam.length; i++) for (let j = i + 1; j < fam.length; j++) { const c = compatOf(fam[i], fam[j]); if (c) cs.push(c); }
+  const cell = (i, j) => { if (i === j) return `<td class="self">—</td>`; const c = cs.find(x => (x.A === fam[i] && x.B === fam[j]) || (x.A === fam[j] && x.B === fam[i]));
+    return c ? `<td class="t-${c.p.tone}"><b>★${c.p.stars}</b><small>${esc(c.type.replace(" 궁합", ""))}</small></td>` : "<td>·</td>"; };
+  const head = fam.map(h => { const r = calc(h); return `<th>${esc(who(h))}<small>${r ? r.ds + "(" + ko(r.ds) + ")" : ""}</small></th>`; }).join("");
+  const table = `<div class="scroll-x"><table class="fmx"><thead><tr><th></th>${head}</tr></thead><tbody>${fam.map((h, i) => `<tr><th>${esc(who(h))}</th>${fam.map((_, j) => cell(i, j)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const cards = cs.map(c => {
+    const g1 = c.p.theyToMe, g2 = c.p.meToThem;
+    const rel = c.p.rels.filter(r => r[2] === "나 일주–상대 일주").map(([k, v]) => `${k} ${v}`).join(", ");
+    return `<article class="fcard t-${c.p.tone}">
+      <div class="pair-top"><h3>${esc(c.a)} × ${esc(c.b)}</h3>${stars(c.p.stars)}</div>
+      <p class="ftype">${esc(c.type)}</p>
+      <p class="fflow">상성 · ${esc(c.flow)}</p>
+      <ul class="fgods"><li><b>${esc(c.b)}</b>은(는) ${esc(c.a)}에게 <b>${g1}(${TEN_INFO[g1][0]})</b> — ${esc(TEN_INFO[g1][1])}</li>
+        <li><b>${esc(c.a)}</b>은(는) ${esc(c.b)}에게 <b>${g2}(${TEN_INFO[g2][0]})</b> — ${esc(TEN_INFO[g2][1])}</li></ul>
+      ${c.tone ? `<p class="fnote">${esc(c.tone)}</p>` : ""}
+      <p class="tip2"><b>요령</b> ${esc(c.tip)}</p>
+      <p class="muted fsmall">날 기둥 관계: ${esc(rel || "크게 당기거나 부딪히는 글자 없음")} · 두 사주 전체 합·충 ${c.p.rels.length}곳</p>
+    </article>`; }).join("");
+  box.innerHTML = `<h2>가족 상성·궁합 <small>가족끼리 서로 · 일간(日干) 기준</small></h2>
+    <p class="muted">상성(相性)은 두 사람 일간의 오행이 서로 살리는지(상생)·누르는지(상극)이고, 궁합 유형은 날 기둥(日柱)끼리의 합·충과 상성을 함께 본 것입니다.</p>
+    ${table}<div class="fcards">${cards}</div>
+    <p class="muted fsmall">별점은 참고용 간이 점수입니다. 가족 사이의 낮은 별점은 ‘맞지 않음’이 아니라 ‘서로 다른 점이 많아 대화가 더 필요함’으로 읽어 주세요.</p>`;
+}
+
+// ---------------------------------------------------------------- 가족 신년운세 (주인 전용)
+const YEAR_GOD = {
+  "비견": "나와 같은 기운이 들어와 자신감·독립심이 커집니다. 동료·경쟁자가 늘어 협업과 몫 나누기가 과제입니다.",
+  "겁재": "경쟁과 지출이 늘기 쉬운 기운입니다. 동업·보증·큰 지출은 한 번 더 따져 보세요.",
+  "식신": "재능·표현·즐거움의 기운입니다. 하고 싶은 일을 꾸준히 하면 결과가 붙습니다.",
+  "상관": "말·아이디어가 튀는 기운입니다. 창의적 성과가 나지만 윗사람과의 말다툼을 조심하세요.",
+  "편재": "활동·거래·유동 재물의 기운입니다. 기회가 많지만 벌인 만큼 관리가 필요합니다.",
+  "정재": "고정 수입·살림·성실한 결실의 기운입니다. 계획한 만큼 차곡차곡 쌓입니다.",
+  "편관": "압박·도전·권한의 기운입니다. 어려운 일을 맡게 되지만 해내면 자리가 올라갑니다.",
+  "정관": "직장·명예·규칙의 기운입니다. 인정받고 역할이 분명해집니다.",
+  "편인": "특수한 공부·아이디어·문서의 기운입니다. 자격·연구·기획에 좋고 생각이 많아질 수 있습니다.",
+  "정인": "도움·문서·배움의 기운입니다. 윗사람·부모의 지원과 계약·자격 운이 따릅니다." };
+// 특정 가족용 풀이 문구는 개인정보라 저장소에는 넣지 않는다. 게시본에만 { 연도: { "년주 월주 일주 시주": {key, rows} } } 형태로 채운다.
+const YEAR_NOTES = {};
+const FAMILY_NOTES = {};
+function yearOf(h, Y) { return calc({ id: h.id + "@" + Y, input: { ...h.input, refYear: Y } }); }
+const gzOf = r => r.pillars.map(([, s, b]) => s + b).join(" ");
+function renderYear() {
+  const box = $("year-box"); if (!box || !isOwner) return;
+  const Y = new Date().getFullYear(), fam = famList();
+  const i60 = ((Y - 4) % 60 + 60) % 60, ys = STEMS[i60 % 10], yb = BRANCHES[i60 % 12];
+  if (!fam.length) { box.innerHTML = `<section class="block"><h2>${Y} 가족 신년운세</h2><p class="muted">나(본인)와 가족(관계: 가족)을 넣으면 각자의 올해 운세와 가족 운세가 여기에 나옵니다.</p></section>`; return; }
+  const members = fam.map(h => { const r = yearOf(h, Y); if (!r) return null; const sy = r.seun.find(x => x.yy === Y); return { h, r, sy, gz: gzOf(r) }; }).filter(Boolean);
+  const card = ({ h, r, sy, gz }) => {
+    const g1 = tenGod(r.ds, sy.s), g2 = tenGod(r.ds, MAIN_QI[sy.b]);
+    const need = [STEM_EL[sy.s], BRANCH_EL[sy.b]].filter(e => r.helpEls.includes(e));
+    const rels = sy.rel.filter(x => !/귀문/.test(x[0])).map(([k, v, t]) => `${k} ${v}${t ? ` (${t.replace("세운", "올해")})` : ""}`);
+    const note = YEAR_NOTES[Y]?.[gz];
+    const rows = note ? note.rows : [["하늘 기운 " + g1, YEAR_GOD[g1]], ["땅 기운 " + g2, YEAR_GOD[g2]]];
+    return `<article class="block ycard">
+      <div class="pair-top"><h3>${esc(who(h))} <small>${esc(h.circle === "me" ? "나" : h.rel || "가족")} · ${r.ds}(${ko(r.ds)}) ${esc(STEM_INFO[r.ds])}</small></h3></div>
+      ${note ? `<p class="ykey">“${esc(note.key)}”</p>` : ""}
+      <div class="ychips"><span>올해 하늘 ${sy.s}(${ko(sy.s)}) → <b>${g1}(${TEN_INFO[g1][0]})</b></span><span>올해 땅 ${sy.b}(${ko(sy.b)}) → <b>${g2}(${TEN_INFO[g2][0]})</b></span>
+        ${r.curDaeun ? `<span>지금 대운 ${gzKo(r.curDaeun.s, r.curDaeun.b)}</span>` : ""}${!r.helpEls.length ? `<span>중화(中和) 사주 — 올해 기운을 고르게 받음</span>` : `<span class="${need.length ? "ok" : ""}">${need.length ? "필요한 기운(" + need.map(e => e + "·" + EL_INFO[e][1]).join(", ") + ")이 들어옴" : "필요한 기운(" + r.helpEls.map(e => e + "·" + EL_INFO[e][1]).join(", ") + ")은 올해 적음"}</span>`}</div>
+      <dl class="yrows">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <p class="muted fsmall">올해와 원국 사이: ${esc(rels.join(" · ") || "크게 묶이거나 부딪히는 글자 없음")}</p>
+    </article>`; };
+  const key = members.map(m => m.gz).join("|"), fn = FAMILY_NOTES[Y]?.[key];
+  const sumRows = members.map(({ h, r, sy }) => { const g1 = tenGod(r.ds, sy.s), g2 = tenGod(r.ds, MAIN_QI[sy.b]);
+    const clash = sy.rel.some(x => /충/.test(x[0]) && /일주/.test(x[2])), hap = sy.rel.some(x => /합/.test(x[0]));
+    return `<tr><th>${esc(who(h))}</th><td>${g1}·${g2}</td><td>${esc(GROUP_INFO[GROUP[g1]][1])}</td><td>${clash ? "날 기둥 충 — 변동 주의" : hap ? "올해와 합 — 잘 묶임" : "무난"}</td></tr>`; }).join("");
+  const together = `<section class="block ytogether">
+    <h2>함께 본 가족 운세 <small>${Y} ${ys}${yb}(${ko(ys)}${ko(yb)})년</small></h2>
+    ${fn ? `<p class="ykey">“${esc(fn.key)}”</p>` : ""}
+    <div class="scroll-x"><table class="fmx ysum"><thead><tr><th></th><th>올해 기운</th><th>키워드</th><th>올해와의 관계</th></tr></thead><tbody>${sumRows}</tbody></table></div>
+    ${fn ? `<dl class="yrows">${fn.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : `<p class="muted">가족 구성이 바뀌어 함께 본 풀이는 아래 버튼으로 받아 보세요.</p>`}
+    <div id="fam-ai">${sampleApi ? `<button type="button" id="fam-ai-btn">Claude에게 우리 가족 ${Y}년 운세 더 자세히 받기</button><p class="err" id="fam-err" hidden></p>` : ""}</div>
+  </section>`;
+  box.innerHTML = `<section class="block"><h2>${Y} 가족 신년운세 <small>${ys}${yb}(${ko(ys)}${ko(yb)})년 · 각자와 함께</small></h2>
+    <p class="muted">올해 간지 ${gzKo(ys, yb)}가 각자의 일간(日干)에게 어떤 십성(十星)인지, 원국과 어떻게 묶이고 부딪히는지로 본 운세입니다. 확정 예언이 아니라 한 해를 준비하는 참고로 읽어 주세요.</p></section>
+    ${together}<div class="ycards">${members.map(card).join("")}</div>`;
+  const b = $("fam-ai-btn"); if (b) b.addEventListener("click", () => askFamily(members, Y));
+}
+async function askFamily(members, Y) {
+  const btn = $("fam-ai-btn"), err = $("fam-err"); btn.disabled = true; btn.textContent = "풀이 쓰는 중…"; err.hidden = true;
+  const prompt = `너는 정통 명리학에 밝은 풀이가다. 아래는 스크립트로 정확히 계산한 한 가족의 사주와 ${Y}년 세운이다(간지를 바꾸지 말 것). 쉬운 한국어로, 한자 용어는 처음에 뜻을 붙여라. 원국·세운 근거만 쓰고 확정 예언 금지.
+반드시 JSON 하나만: {"headline":"가족 한 줄","each":[{"name":"이름","text":"2~3문장"}],"together":"가족이 함께 챙길 것 3문장","months":"조심할 달과 좋은 달 1~2문장"}
+${members.map(({ h, r, sy }) => `${who(h)}(${h.circle === "me" ? "본인" : h.rel || "가족"}): ${JSON.stringify(summaryFor(r))} / 세운 ${sy.s}${sy.b}: 천간 ${tenGod(r.ds, sy.s)}, 지지 ${tenGod(r.ds, MAIN_QI[sy.b])}, 원국과 ${JSON.stringify(sy.rel.map(x => x.join(" ")))}`).join("\n")}`;
+  try {
+    const x = await sampleApi.json(prompt, { modelTier: "default" });
+    $("fam-ai").innerHTML = `<div class="ai"><p class="headline">${esc(x.headline)}</p><dl class="yrows">${(Array.isArray(x.each) ? x.each : []).map(e => `<dt>${esc(e.name)}</dt><dd>${esc(e.text)}</dd>`).join("")}<dt>함께</dt><dd>${esc(x.together)}</dd><dt>시기</dt><dd>${esc(x.months)}</dd></dl><p class="muted" style="margin:0">AI가 쓴 참고용 풀이입니다.</p></div>`;
+  } catch (e) {
+    btn.disabled = false; btn.textContent = `Claude에게 우리 가족 ${Y}년 운세 더 자세히 받기`; err.hidden = false;
+    err.textContent = e && e.code === "rate_limited" ? "요청이 잠시 많습니다. 1분쯤 뒤에 다시 눌러 주세요." : "풀이를 받지 못했습니다. 잠시 후 다시 눌러 주세요.";
+  }
+}
+
 // ---------------------------------------------------------------- 탭 · 주인 전용
 let isOwner = false;
 function showTab(which) {
-  if (which === "map" && !isOwner) which = "read";
-  $("tab-read").setAttribute("aria-selected", which === "read"); $("tab-map").setAttribute("aria-selected", which === "map");
-  $("pane-read").hidden = which !== "read"; $("pane-map").hidden = which !== "map";
+  if (which !== "read" && !isOwner) which = "read";
+  for (const k of ["read", "map", "year"]) { $("tab-" + k).setAttribute("aria-selected", which === k); $("pane-" + k).hidden = which !== k; }
   if (which === "map") renderMap();
+  if (which === "year") renderYear();
 }
 $("tab-read").addEventListener("click", () => showTab("read"));
 $("tab-map").addEventListener("click", () => showTab("map"));
+$("tab-year").addEventListener("click", () => showTab("year"));
 async function initOwner() {
   try { const u = await window.claude?.use?.("user"); isOwner = !!(u && await u.isOwner()); } catch { isOwner = false; }
   document.body.classList.toggle("owner", isOwner);
