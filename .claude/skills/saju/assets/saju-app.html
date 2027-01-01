@@ -100,6 +100,9 @@ body:not(.owner) .own { display: none !important; }
 .yrows { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 6px 0; font-size: .88rem; }
 .yrows dt { font-weight: 800; } .yrows dd { margin: 0; }
 .ycard { display: grid; gap: 4px; align-content: start; }
+.topnav { max-width: 1120px; margin: 0 auto 16px; position: sticky; top: 0; z-index: 10; background: var(--bg, #f6f4ef); padding-top: 4px; }
+.tabs.top button { font-size: 1.02rem; padding: 12px 20px; }
+body.wide .side { display: none; } body.wide .app { grid-template-columns: 1fr; }
 .tabs.sub { border-bottom-width: 1px; } .tabs.sub button { font-size: .9rem; padding: 8px 12px; }
 .ynav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
 .ynav b { font-family: var(--serif); font-size: 1.05rem; }
@@ -224,6 +227,11 @@ svg.rings { width: 100%; height: auto; display: block; max-width: 620px; margin:
 @media (prefers-reduced-motion: no-preference) { .fade { animation: f .25s ease-out; } @keyframes f { from { opacity: .4 } to { opacity: 1 } } }
 </style>
 
+    <nav class="topnav own" aria-label="메뉴"><div class="tabs top" role="tablist">
+      <button type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="pane-read">1. 사주풀이</button>
+      <button type="button" role="tab" id="tab-fam" aria-selected="false" aria-controls="pane-fam">2. 가족<span class="lock">🔒</span></button>
+      <button type="button" role="tab" id="tab-map" aria-selected="false" aria-controls="pane-map">3. 관계도<span class="lock">🔒</span></button>
+    </div></nav>
 <div class="app">
   <aside class="side">
     <section class="block">
@@ -268,11 +276,6 @@ svg.rings { width: 100%; height: auto; display: block; max-width: 620px; margin:
   </aside>
 
   <main class="main">
-    <div class="tabs own" role="tablist">
-      <button type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="pane-read">1. 사주풀이</button>
-      <button type="button" role="tab" id="tab-fam" aria-selected="false" aria-controls="pane-fam">2. 가족<span class="lock">🔒</span></button>
-      <button type="button" role="tab" id="tab-map" aria-selected="false" aria-controls="pane-map">3. 관계도<span class="lock">🔒</span></button>
-    </div>
     <div class="tabpane main own" id="pane-fam" role="tabpanel" hidden>
       <div class="tabs sub" role="tablist">
         <button type="button" role="tab" id="sub-year" data-sub="year" aria-selected="true">가. 연도별 운세</button>
@@ -1221,6 +1224,8 @@ document.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click",
 let isOwner = false;
 function showTab(which) {
   if (which !== "read" && !isOwner) which = "read";
+  document.body.classList.toggle("wide", which !== "read");
+  window.scrollTo?.({ top: 0 });
   for (const k of ["read", "fam", "map"]) { $("tab-" + k).setAttribute("aria-selected", which === k); $("pane-" + k).hidden = which !== k; }
   if (which === "map") renderMap();
   if (which === "fam") renderFam();
