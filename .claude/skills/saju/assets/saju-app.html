@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f2a5c">
 <title>사주 만세력 · 관계도</title>
 <meta name="claude:search" content="생년월일과 태어난 시각을 넣으면 사주팔자(만세력)를 계산해 명식·오행·십성·대운·세운을 쉬운 말로 풀어 주는 웹 앱입니다. 조회한 사람을 가족·친척·회사 동심원에 놓아 나와의 궁합(합·충·십성 관계)을 별점과 선으로 보여 줍니다. 한지 느낌의 밝은 바탕에 오행 색으로 글자를 칠한 명식표와 동심원 관계도가 있습니다. 사주풀이, 만세력, 궁합, 가족 관계도.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -17,16 +19,7 @@
   --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
   --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e1522; --paper: #162033; --ink: #e5ecf7; --muted: #9aabc4; --line: #2a3a55;
-  --accent: #7aa7ff; --accent-soft: #1b2c4c; --field: #1b2740;
-  --wood: #6fbf83; --fire: #ef7a5f; --earth: #d9ad5a; --metal: #b4bcc6; --water: #7aa6dc;
-  --good: #6fcf94; --mid: #e0c060; --bad: #f08470; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0e1522; --paper: #162033; --ink: #e5ecf7; --muted: #9aabc4; --line: #2a3a55;
-  --accent: #7aa7ff; --accent-soft: #1b2c4c; --field: #1b2740;
-  --wood: #6fbf83; --fire: #ef7a5f; --earth: #d9ad5a; --metal: #b4bcc6; --water: #7aa6dc;
-  --good: #6fcf94; --mid: #e0c060; --bad: #f08470; color-scheme: dark; }
+:root { color-scheme: light; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.65;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
@@ -230,12 +223,55 @@ svg.rings { width: 100%; height: auto; display: block; max-width: 620px; margin:
 .why li.zero::before { content: "· "; color: var(--muted); }
 .tip2 { margin: 0; font-size: .9rem; background: var(--accent-soft); border-radius: 6px; padding: 8px 12px; }
 @media (prefers-reduced-motion: no-preference) { .fade { animation: f .25s ease-out; } @keyframes f { from { opacity: .4 } to { opacity: 1 } } }
+
+/* 탭 아이콘 · 누를 수 있는 칸 · 아래 창 */
+.tabs.top button { display: inline-flex; align-items: center; gap: 6px; }
+.tabs.top .ic { font-size: 1.05em; }
+td.tap { cursor: pointer; transition: background .15s, transform .1s; }
+td.tap:hover { background: var(--accent-soft) !important; }
+td.tap:active { transform: scale(.97); }
+#sheet { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+#sheet .sh-bg { position: absolute; inset: 0; background: rgb(15 42 92 / .35); opacity: 0; transition: opacity .2s; }
+#sheet .sh-card { position: absolute; left: 50%; bottom: 0; width: min(560px, 100%); max-height: 82vh; overflow: auto; transform: translate(-50%, 105%); transition: transform .25s ease;
+  background: var(--paper); border-radius: 18px 18px 0 0; padding: 6px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgb(15 42 92 / .25); border-top: 4px solid var(--accent); }
+#sheet.open { pointer-events: auto; } #sheet.open .sh-bg { opacity: 1; } #sheet.open .sh-card { transform: translate(-50%, 0); }
+.sh-grip { width: 44px; height: 5px; border-radius: 99px; background: var(--line); margin: 6px auto 8px; cursor: pointer; }
+.sh-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sh-head h3 { margin: 0; font-family: var(--serif); color: var(--accent); }
+.sh-x { border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 99px; width: 34px; height: 34px; font-size: 1rem; cursor: pointer; }
+.sh-gz { font-family: var(--serif); font-size: 1.3rem; font-weight: 800; margin: 8px 0; }
+body.sheet-open { overflow: hidden; }
+@media (max-width: 640px) {
+  body { padding-inline: 12px; padding-top: 12px; }
+  body.owner { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .topnav { position: fixed; top: auto; bottom: 0; left: 0; right: 0; margin: 0; padding: 0; background: transparent; z-index: 60; }
+  .topnav .tabs.top { border-radius: 18px 18px 0 0; padding: 0 0 env(safe-area-inset-bottom); justify-content: space-around; flex-wrap: nowrap; box-shadow: 0 -4px 18px rgb(15 42 92 / .25); }
+  .tabs.top button { flex: 1; flex-direction: column; gap: 0; padding: 9px 2px 10px; font-size: .78rem; border-bottom: 0; border-top: 3px solid transparent; margin: 0; }
+  .tabs.top button[aria-selected="true"] { border-top-color: #9cc3ff; background: rgb(255 255 255 / .08); }
+  .tabs.top .ic { font-size: 1.35rem; line-height: 1.2; } .tabs.top .lock { display: none; }
+  .tabs.sub { position: sticky; top: 0; z-index: 9; background: var(--bg); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; padding-top: 4px; }
+  .tabs.sub { border-bottom: 0; padding-bottom: 6px; }
+  .tabs.sub button { white-space: nowrap; flex: none; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); margin: 0; font-size: .85rem; min-height: 38px; }
+  .tabs.sub button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .mtab td small, .fmx td.tap small { display: none; }
+  .mtab td.tap .w { display: none; } .mtab td.tap b { font-size: 1.15rem; } .mtab td.tap { text-align: center; }
+  .mtab td b, .mtab th, .fmx th { white-space: nowrap; }
+  .mtab th small { display: block; }
+  .mtab td, .mtab th { font-size: .78rem; padding: 8px 4px; }
+  .fmx th:first-child { position: sticky; left: 0; background: var(--paper); z-index: 1; box-shadow: 2px 0 0 var(--line); }
+  .fmx th, .fmx td { padding: 7px 5px; }
+  .fcards, .ycards { grid-template-columns: 1fr; }
+  .ynav { gap: 6px; } .ynav .ghost { padding: 7px 10px; }
+  .block { padding: 14px 12px; border-radius: 12px; }
+  .yrows { grid-template-columns: 1fr; gap: 2px; } .yrows dt { margin-top: 6px; color: var(--accent); }
+  button, select, input { min-height: 42px; }
+}
 </style>
 
     <nav class="topnav own" aria-label="메뉴"><div class="tabs top" role="tablist">
-      <button type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="pane-read">1. 사주풀이</button>
-      <button type="button" role="tab" id="tab-fam" aria-selected="false" aria-controls="pane-fam">2. 가족<span class="lock">🔒</span></button>
-      <button type="button" role="tab" id="tab-map" aria-selected="false" aria-controls="pane-map">3. 관계도<span class="lock">🔒</span></button>
+      <button type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="pane-read"><span class="ic" aria-hidden="true">☯</span><span class="tl">1. 사주풀이</span></button>
+      <button type="button" role="tab" id="tab-fam" aria-selected="false" aria-controls="pane-fam"><span class="ic" aria-hidden="true">👪</span><span class="tl">2. 가족</span><span class="lock">🔒</span></button>
+      <button type="button" role="tab" id="tab-map" aria-selected="false" aria-controls="pane-map"><span class="ic" aria-hidden="true">◎</span><span class="tl">3. 관계도</span><span class="lock">🔒</span></button>
     </div></nav>
 <div class="app">
   <aside class="side">
@@ -1108,8 +1144,8 @@ function renderYear() {
     <div id="fam-ai">${sampleApi ? `<button type="button" id="fam-ai-btn">Claude에게 우리 가족 ${Y}년 운세 더 자세히 받기</button><p class="err" id="fam-err" hidden></p>` : ""}</div>
   </section>`;
   const five = [0, 1, 2, 3, 4].map(k => Y + k);
-  const fiveRows = fam.map(h => { const r = yearOf(h, Y); if (!r) return ""; return `<tr><th>${esc(who(h))}</th>${five.map(yy => { const [s, b] = yearGz(yy); const l = luckOf(r, s, b); return `<td class="lv-${l.lv}"><b>${l.mark}</b><small>${l.g1}·${l.g2}</small></td>`; }).join("")}</tr>`; }).join("");
-  const fiveT = `<section class="block"><h2>앞으로 5년 한눈에 <small>◎ 좋음 · ○ 보통 · △ 조심</small></h2><div class="scroll-x"><table class="fmx"><thead><tr><th></th>${five.map(yy => `<th>${yy}<small>${gzKo(...yearGz(yy))}</small></th>`).join("")}</tr></thead><tbody>${fiveRows}</tbody></table></div></section>`;
+  const fiveRows = fam.map(h => { const r = yearOf(h, Y); if (!r) return ""; return `<tr><th>${esc(who(h))}</th>${five.map(yy => { const [s, b] = yearGz(yy); const l = luckOf(r, s, b); return `<td class="lv-${l.lv} tap" tabindex="0" role="button" data-id="${esc(h.id)}" data-s="${s}" data-b="${b}" data-t="${yy}년" data-k="year"><b>${l.mark}</b><small>${l.g1}·${l.g2}</small></td>`; }).join("")}</tr>`; }).join("");
+  const fiveT = `<section class="block"><h2>앞으로 5년 한눈에 <small>◎ 좋음 · ○ 보통 · △ 조심 · 👆 칸을 누르면 풀이</small></h2><div class="scroll-x"><table class="fmx"><thead><tr><th></th>${five.map(yy => `<th>${yy}<small>${gzKo(...yearGz(yy))}</small></th>`).join("")}</tr></thead><tbody>${fiveRows}</tbody></table></div></section>`;
   box.innerHTML = `<section class="block"><h2>${Y} 가족 연도별 운세 <small>${ys}${yb}(${ko(ys)}${ko(yb)})년 · 각자와 함께</small></h2>${yearNav()}
     <p class="muted">올해 간지 ${gzKo(ys, yb)}가 각자의 일간(日干)에게 어떤 십성(十星)인지, 원국과 어떻게 묶이고 부딪히는지로 본 운세입니다. 확정 예언이 아니라 한 해를 준비하는 참고로 읽어 주세요.</p></section>
     ${together}<div class="ycards">${members.map(card).join("")}</div>${fiveT}`;
@@ -1171,13 +1207,13 @@ function renderMonth() {
     const [s, b, jie] = monthGz(famY, m);
     const ls = ms.map(({ r }) => luckOf(r, s, b));
     if (ls.filter(l => l.lv === "bad").length >= 2) caution.push(m);
-    rows.push(`<tr class="${m === curM ? "now" : ""}"><th>${m}월<small>${esc(jie)}</small></th><td class="gzc">${gzKo(s, b)}</td>${ls.map(l => `<td class="lv-${l.lv}"><b>${l.mark} ${l.word}</b><small>${l.g1}·${l.g2}${l.why.length ? " · " + esc(l.why.join(",")) : ""}</small></td>`).join("")}</tr>`);
+    rows.push(`<tr class="${m === curM ? "now" : ""}"><th>${m}월<small>${esc(jie)}</small></th><td class="gzc">${gzKo(s, b)}</td>${ls.map((l, j) => `<td class="lv-${l.lv} tap" tabindex="0" role="button" data-id="${esc(ms[j].h.id)}" data-s="${s}" data-b="${b}" data-t="${famY}년 ${m}월" data-k="month"><b>${l.mark}<span class="w"> ${l.word}</span></b><small>${l.g1}·${l.g2}${l.why.length ? " · " + esc(l.why.join(",")) : ""}</small></td>`).join("")}</tr>`);
   }
   const head = ms.map(({ h, r }) => `<th>${esc(who(h))}<small>${r.ds}(${ko(r.ds)})</small></th>`).join("");
   const mi = curM || 1, [cs, cb] = monthGz(famY, mi);
   const detail = ms.map(({ h, r }) => { const l = luckOf(r, cs, cb); return `<li><b>${esc(who(h))}</b> <span class="lv-${l.lv}">${l.mark} ${l.word}</span> — 하늘 ${l.g1}: ${esc(DAY_GOD[l.g1])}</li>`; }).join("");
   box.innerHTML = famHeader("월별 운세", "절기(節氣) 기준 달 · 양력 표기") + yearNav() +
-    `<p class="muted">달의 간지가 각자 일간에게 어떤 십성인지, 날 기둥과 합(◎쪽)·충(△쪽)이 되는지, 필요한 기운인지로 매긴 간이 판정입니다. 사주의 달은 절기에 바뀌어 양력 달과 며칠 어긋납니다(각 달 아래 절기 날짜).</p>
+    `<p class="muted">달의 간지가 각자 일간에게 어떤 십성인지, 날 기둥과 합(◎쪽)·충(△쪽)이 되는지, 필요한 기운인지로 매긴 간이 판정입니다. 사주의 달은 절기에 바뀌어 양력 달과 며칠 어긋납니다(각 달 아래 절기 날짜). <b>👆 칸을 누르면 자세한 풀이가 열립니다.</b> ◎ 좋음 · ○ 보통 · △ 조심</p>
     <div class="scroll-x"><table class="fmx mtab"><thead><tr><th>달</th><th>간지</th>${head}</tr></thead><tbody>${rows.join("")}</tbody></table></div>
     ${caution.length ? `<p class="tip2"><b>가족이 함께 조심할 달</b> ${caution.map(m => m + "월").join(", ")} — 두 사람 이상이 △입니다. 큰 결정·무리한 일정은 피하세요.</p>` : `<p class="tip2"><b>가족 전체</b> 두 사람 이상이 함께 △인 달이 없는 해입니다.</p>`}
     <div><b>${mi}월 ${gzKo(cs, cb)} 한 줄씩</b><ul class="fgods" style="margin-top:6px">${detail}</ul></div></section>`;
@@ -1191,14 +1227,14 @@ function renderDay() {
   const days = []; for (let k = 0; k < 7; k++) { const d = new Date(Y, M - 1, D + k); days.push([d.getFullYear(), d.getMonth() + 1, d.getDate(), "일월화수목금토"[d.getDay()]]); }
   const head = ms.map(({ h, r }) => `<th>${esc(who(h))}<small>${r.ds}(${ko(r.ds)})</small></th>`).join("");
   const rows = days.map(([y, m, d, w], k) => { const [s, b] = dayPillar(y, m, d); const ls = ms.map(({ r }) => luckOf(r, s, b));
-    return `<tr class="${k === 0 ? "now" : ""}"><th>${m}/${d} (${w})</th><td class="gzc">${gzKo(s, b)}</td>${ls.map(l => `<td class="lv-${l.lv}"><b>${l.mark} ${l.word}</b><small>${l.g1}${l.why.length ? " · " + esc(l.why.join(",")) : ""}</small></td>`).join("")}</tr>`; }).join("");
+    return `<tr class="${k === 0 ? "now" : ""}"><th>${m}/${d} (${w})</th><td class="gzc">${gzKo(s, b)}</td>${ls.map((l, j) => `<td class="lv-${l.lv} tap" tabindex="0" role="button" data-id="${esc(ms[j].h.id)}" data-s="${s}" data-b="${b}" data-t="${m}월 ${d}일 (${w})" data-k="day"><b>${l.mark}<span class="w"> ${l.word}</span></b><small>${l.g1}${l.why.length ? " · " + esc(l.why.join(",")) : ""}</small></td>`).join("")}</tr>`; }).join("");
   const [s0, b0] = dayPillar(Y, M, D);
   const detail = ms.map(({ h, r }) => { const l = luckOf(r, s0, b0); return `<li><b>${esc(who(h))}</b> <span class="lv-${l.lv}">${l.mark} ${l.word}</span> — ${l.g1}(${TEN_INFO[l.g1][0]}): ${esc(DAY_GOD[l.g1])}</li>`; }).join("");
   box.innerHTML = famHeader("일별 운세", "고른 날부터 7일") +
     `<div class="ynav"><label for="fam-date" style="display:flex;gap:8px;align-items:center">날짜<input id="fam-date" type="date" value="${base}"></label><button type="button" class="link" id="fam-today">오늘</button></div>
     <div class="dayhead"><b>${M}월 ${D}일 ${gzKo(s0, b0)}일</b><ul class="fgods" style="margin-top:6px">${detail}</ul></div>
     <div class="scroll-x"><table class="fmx mtab"><thead><tr><th>날짜</th><th>일진</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="muted fsmall">일진(日辰)이 각자 일간에게 주는 십성과 날 기둥과의 합·충으로 본 간이 판정입니다. 하루 운은 가볍게 참고만 하세요.</p></section>`;
+    <p class="muted fsmall">일진(日辰)이 각자 일간에게 주는 십성과 날 기둥과의 합·충으로 본 간이 판정입니다. 하루 운은 가볍게 참고만 하세요. 👆 칸을 누르면 자세한 풀이가 열립니다.</p></section>`;
   $("fam-date").addEventListener("change", e => { famDay = e.target.value || null; renderDay(); });
   $("fam-today").addEventListener("click", () => { famDay = null; renderDay(); });
 }
@@ -1224,6 +1260,38 @@ function renderFam() {
   if (famSub === "year") renderYear(); else if (famSub === "month") renderMonth(); else if (famSub === "day") renderDay(); else { renderCharts(); renderFamily(); }
 }
 document.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click", () => { famSub = b.dataset.sub; renderFam(); }));
+
+
+// ---------------------------------------------------------------- 상호작용: 칸을 누르면 아래에서 올라오는 풀이 창, 가족 탭 좌우 밀기
+function openSheet(title, html) {
+  let sh = $("sheet");
+  if (!sh) { sh = document.createElement("div"); sh.id = "sheet"; sh.innerHTML = `<div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sh-grip" data-close></div><div class="sh-head"><h3 id="sh-t"></h3><button type="button" class="sh-x" data-close aria-label="닫기">✕</button></div><div class="sh-body"></div></div>`;
+    document.body.append(sh); sh.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); }); }
+  sh.querySelector("#sh-t").textContent = title; sh.querySelector(".sh-body").innerHTML = html;
+  sh.classList.add("open"); document.body.classList.add("sheet-open"); sh.querySelector(".sh-x").focus();
+}
+function closeSheet() { const sh = $("sheet"); if (sh) sh.classList.remove("open"); document.body.classList.remove("sheet-open"); }
+const WHY_TXT = k => k === "필요한 기운" ? "이 사람에게 부족해서 도움이 되는 오행이 들어옵니다." : /합/.test(k) ? `날 기둥(나 자신)과 ${k}(合) — 잘 맞물려 일이 순하게 풀립니다.` : /충/.test(k) ? `날 기둥과 ${k}(沖) — 변동·부딪힘이 생기기 쉬우니 서두르지 마세요.` : `날 기둥과 ${k} — 작은 서운함·엇갈림을 조심하세요.`;
+function cellDetail(td) {
+  const h = histItems.find(x => x.id === td.dataset.id), r = h && calc(h); if (!r) return;
+  const s = td.dataset.s, b = td.dataset.b, l = luckOf(r, s, b), k = td.dataset.k;
+  const txt = g => k === "day" ? DAY_GOD[g] : YEAR_GOD[g];
+  openSheet(`${who(h)} · ${td.dataset.t}`, `
+    <p class="sh-gz">${gzKo(s, b)} <span class="lv-${l.lv}">${l.mark} ${l.word}</span></p>
+    <dl class="yrows"><dt>하늘 ${s}(${ko(s)})</dt><dd><b>${l.g1}(${TEN_INFO[l.g1][0]})</b> — ${esc(txt(l.g1))}</dd>
+      <dt>땅 ${b}(${ko(b)})</dt><dd><b>${l.g2}(${TEN_INFO[l.g2][0]})</b> — ${esc(txt(l.g2))}</dd></dl>
+    <ul class="why">${l.why.length ? l.why.map(w => `<li class="${/충|원진|형|해/.test(w) ? "minus" : "plus"}">${esc(WHY_TXT(w))}</li>`).join("") : `<li class="zero">크게 당기거나 부딪히는 것이 없는 무난한 ${k === "day" ? "날" : k === "month" ? "달" : "해"}입니다.</li>`}</ul>
+    <p class="muted fsmall">${esc(who(h))}의 일간 ${r.ds}(${ko(r.ds)}·${esc(STEM_INFO[r.ds])}) 기준 간이 판정입니다.</p>
+    <button type="button" class="ghost" data-open-read="${esc(h.id)}" style="width:100%">${esc(who(h))} 사주 전체 보기 →</button>`);
+  const ob = $("sheet").querySelector("[data-open-read]"); ob.addEventListener("click", () => { closeSheet(); showTab("read"); openHist(h); });
+}
+$("pane-fam").addEventListener("click", e => { const td = e.target.closest("td.tap"); if (td) cellDetail(td); });
+$("pane-fam").addEventListener("keydown", e => { const td = e.target.closest("td.tap"); if (td && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); cellDetail(td); } });
+{ const SUBS = ["year", "month", "day", "chart"]; let x0 = null, y0 = 0;
+  $("pane-fam").addEventListener("touchstart", e => { if (e.target.closest(".scroll-x, input, select")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  $("pane-fam").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 45) { const i = SUBS.indexOf(famSub) + (dx < 0 ? 1 : -1); if (i >= 0 && i < SUBS.length) { famSub = SUBS[i]; renderFam(); $("sub-" + famSub).scrollIntoView?.({ inline: "center", block: "nearest" }); } } }, { passive: true }); }
 
 // ---------------------------------------------------------------- 탭 · 주인 전용
 let isOwner = false;
