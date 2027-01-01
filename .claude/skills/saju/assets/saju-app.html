@@ -266,6 +266,65 @@ body.sheet-open { overflow: hidden; }
   .yrows { grid-template-columns: 1fr; gap: 2px; } .yrows dt { margin-top: 6px; color: var(--accent); }
   button, select, input { min-height: 42px; }
 }
+
+/* 관계도: 묶음 칩 · 범례 · 휴대폰 */
+.mchips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+.mchips button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 99px; padding: 6px 14px; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; min-height: 36px; }
+.mchips button small { color: var(--muted); font-weight: 500; }
+.mchips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; } .mchips button[aria-pressed="true"] small { color: #dbe7ff; }
+.rings .node.dim, .rings .link.dim { opacity: .15; }
+.rings .node .hit { fill: transparent; stroke: none; }
+.rings .node:active circle:not(.hit) { transform: scale(.92); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 4px; }
+.legend i.lg { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 5px; }
+.legend i.lg.good { border-color: var(--good); } .legend i.lg.mid { border-color: var(--mid); } .legend i.lg.bad { border-color: var(--bad); border-top-style: dashed; }
+.map-note .muted { display: block; }
+.sh-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.sh-btns button { min-height: 46px; }
+@media (max-width: 640px) {
+  #map-box h2 small { display: block; margin-top: 2px; }
+  #map-box .svgbox { margin: 0 -8px; background: radial-gradient(circle, var(--accent-soft) 0, transparent 70%); border-radius: 12px; }
+  .rings .ring { stroke-width: 2; }
+  .rings .link { stroke-width: 3.5; }
+  .rlist { max-height: none; overflow: visible; gap: 8px; }
+  .rlist button { padding: 10px 12px; border-radius: 12px; }
+  .rlist .dot { width: 36px; height: 36px; font-size: 1.05rem; }
+  .rgroup { font-size: .85rem; color: var(--accent); margin-top: 10px; }
+  .mchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+  .mchips button { flex: none; }
+  .pair-g { grid-template-columns: 1fr; }
+  .assign { grid-template-columns: 1fr; }
+}
+
+/* 사주풀이: 한눈에 보기 · 읽기 쉬운 정렬 */
+#out { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+#out .block h2 { margin-bottom: 10px; }
+.easy { border-top: 4px solid var(--accent); }
+.easy-l { display: grid; grid-template-columns: max-content 1fr; gap: 12px 16px; margin: 0; }
+.easy-l dt { font-weight: 700; color: var(--accent); white-space: nowrap; display: flex; gap: 8px; align-items: baseline; }
+.easy-l dd { margin: 0; line-height: 1.7; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.easy-l dd:last-child { border-bottom: 0; padding-bottom: 0; }
+.easy-l dd b { display: block; font-size: 1.02rem; color: var(--ink); margin-bottom: 2px; }
+table.yrs.easy-y { width: 100%; min-width: 0; }
+.yrs.easy-y td { vertical-align: middle; padding: 9px 8px; }
+.yrs.easy-y td.y { width: 1%; } .yrs.easy-y td.y small { display: block; font-weight: 500; font-family: var(--serif); color: var(--muted); }
+.yrs.easy-y td.lvc { width: 1%; text-align: center; white-space: nowrap; } .yrs.easy-y td.lvc b { display: block; font-size: 1.2rem; line-height: 1.1; } .yrs.easy-y td.lvc small { font-size: .72rem; }
+.yrs.easy-y .gname { font-weight: 700; } .yrs.easy-y .relsm { display: block; font-size: .75rem; color: var(--muted); margin-top: 2px; }
+.fsmall { font-size: .8rem; margin: 8px 0 0; }
+details.more { padding: 0; overflow: hidden; }
+details.more > summary { cursor: pointer; padding: 16px; font-weight: 700; font-size: 1.02rem; color: var(--accent); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+details.more > summary::after { content: "펼치기 ▾"; font-size: .8rem; font-weight: 600; background: var(--accent-soft); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+details.more[open] > summary::after { content: "접기 ▴"; }
+details.more > summary small { color: var(--muted); font-weight: 500; }
+details.more > :not(summary) { margin: 0 14px 14px; }
+ul.sinsal { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .9rem; }
+ul.sinsal li { padding: 6px 10px; background: var(--bg); border-radius: 6px; }
+@media (max-width: 640px) {
+  .easy-l { grid-template-columns: 1fr; gap: 4px; }
+  .easy-l dd { padding: 0 0 12px 26px; margin-bottom: 8px; }
+  .easy-l dt { font-size: .95rem; }
+  details.more > summary { flex-wrap: wrap; } details.more > summary small { flex-basis: 100%; order: 3; }
+}
 </style>
 
     <nav class="topnav own" aria-label="메뉴"><div class="tabs top" role="tablist">
@@ -600,9 +659,25 @@ function render(r, name, aiReading) {
   if (r.daeun) { du = `<section class="block"><h2>대운(大運) <small>10년마다 바뀌는 인생의 계절</small></h2>
     <p class="muted" style="margin-bottom:8px">${r.daeun.fwd ? "순행(順行)" : "역행(逆行)"} · 절입까지 ${r.daeun.days.toFixed(1)}일 ÷ 3 = 대운수 ${r.daeun.su} (만세력마다 ±1년 차이 가능)</p>
     <div class="scroll-x"><ol class="du-list">${r.daeun.steps.slice(0, 9).map(st => `<li class="du${r.curDaeun === st ? " now" : ""}"><span class="du-age">${st.age}세~ (${st.year})</span><span class="du-gz">${gzKo(st.s, st.b)}</span><span class="du-g">${tenGod(r.ds, st.s)}·${tenGod(r.ds, MAIN_QI[st.b])}</span></li>`).join("")}</ol></div></section>`; }
-  const seunRows = r.seun.map(sy => `<tr class="${sy.yy === r.ry ? "cur" : ""}"><td class="y">${sy.yy}</td><td class="gz">${gzKo(sy.s, sy.b)}</td>
-    <td>${tenGod(r.ds, sy.s)} · ${tenGod(r.ds, MAIN_QI[sy.b])}<br><span class="muted">${esc(TEN_INFO[tenGod(r.ds, sy.s)][1])}</span></td>
-    <td>${sy.rel.length ? sy.rel.map(x => esc(`${x[0]} ${x[1]}`)).join("<br>") : '<span class="muted">특별한 작용 없음</span>'}</td></tr>`).join("");
+  const seunRows = r.seun.map(sy => { const l = luckOf(r, sy.s, sy.b), g = tenGod(r.ds, sy.s);
+    return `<tr class="${sy.yy === r.ry ? "cur" : ""}"><td class="y">${sy.yy}<small>${gzKo(sy.s, sy.b)}</small></td>
+    <td class="lv-${l.lv} lvc"><b>${l.mark}</b><small>${l.word}</small></td>
+    <td><b class="gname">${g}</b> <span class="muted">${esc(TEN_INFO[g][1])}</span>${sy.rel.length ? `<small class="relsm">${sy.rel.slice(0, 3).map(x => esc(x[0])).join(" · ")}</small>` : ""}</td></tr>`; }).join("");
+  // 한눈에 보기 (쉬운 말)
+  const STR_EASY = { "신강(身强) 쪽": ["기운이 센 편", "스스로 밀어붙이는 힘이 강합니다. 힘을 나누고 쓰는 일(일·표현·베풂)이 운을 엽니다."],
+    "신약(身弱) 쪽": ["기운이 여린 편", "혼자보다 사람·공부·준비의 도움을 받을 때 잘 풀립니다."], "중화(中和) 근처": ["균형 잡힌 편", "한쪽으로 크게 치우치지 않아 때에 맞춰 유연하게 움직이면 됩니다."] };
+  const LUCK_COLOR = { "木": "초록", "火": "빨강", "土": "노랑·베이지", "金": "흰색·은색", "水": "검정·남색" };
+  const yl = luckOf(r, r.seun.find(x => x.yy === r.ry).s, r.seun.find(x => x.yy === r.ry).b), yg = yl.g1;
+  const [se, st] = STR_EASY[r.strength] || ["", ""];
+  const easy = `<section class="block easy fade"><h2>한눈에 보기 <small>어려운 말 없이</small></h2>
+    <dl class="easy-l">
+      <dt><span aria-hidden="true">🙂</span>나는 어떤 사람?</dt><dd><b>${r.ds}(${ko(r.ds)}) · ${esc(STEM_INFO[r.ds])}</b>${esc(DAYMASTER[r.ds])}</dd>
+      <dt><span aria-hidden="true">💪</span>타고난 힘</dt><dd><b>${se}</b>${st}</dd>
+      <dt><span aria-hidden="true">⚖️</span>많은 것 · 부족한 것</dt><dd><b>${EL_INFO[many][1]}(${many}) 기운이 가장 많고, ${EL_INFO[few][1]}(${few}) 기운이 가장 적어요</b>많아서: ${EL_MANY[many]}. 채우면 좋은 것: ${EL_FEW[few]}.</dd>
+      <dt><span aria-hidden="true">🍀</span>나를 돕는 것</dt><dd><b>${r.helpEls.length ? r.helpEls.map(e => `${EL_INFO[e][1]}(${e})`).join(" · ") : "특정 기운보다 균형"}</b>${r.helpEls.length ? `행운의 색: ${r.helpEls.map(e => LUCK_COLOR[e]).join(", ")}` : "계절·상황에 맞춰 부족한 쪽을 그때그때 채우세요."}</dd>
+      <dt><span aria-hidden="true">📅</span>${r.ry}년 운</dt><dd><b><span class="lv-${yl.lv}">${yl.mark} ${yl.word}</span> — ${yg}(${TEN_INFO[yg][0]})의 해</b>${esc(YEAR_GOD[yg])}</dd>
+      ${r.curDaeun ? `<dt><span aria-hidden="true">🧭</span>지금의 10년</dt><dd><b>${r.curDaeun.age}세부터 ${gzKo(r.curDaeun.s, r.curDaeun.b)} 대운</b>${esc(TEN_INFO[tenGod(r.ds, r.curDaeun.s)][1])} 쪽 기운이 흐르는 시기입니다.</dd>` : ""}
+    </dl></section>`;
   const warn = r.warn.length ? r.warn.map(w => `<li>${esc(w)}</li>`).join("") : '<li class="ok">경계 조건 없음 — 네 기둥 모두 확정</li>';
   const title = name ? `${esc(name)}의 사주` : "사주 결과";
   out.innerHTML = `
@@ -612,11 +687,16 @@ function render(r, name, aiReading) {
     <p style="margin:0;font-family:var(--serif);font-size:1.15rem;font-weight:700">${r.pillars.map(([, s, b]) => gzKo(s, b)).join("  ")}</p>
     ${r.altDay ? `<p class="muted">다른 자시 학파를 적용하면 일주가 ${gzKo(r.altDay[0], r.altDay[1])}가 됩니다.</p>` : ""}
   </section>
+  ${easy}
   <section class="block">
     <h2>사주 명식(命式) <small>테두리 칸이 ‘나’(일간)</small></h2>
     <div class="scroll-x"><div class="chart">${blank}${cols}</div></div>
     <p class="muted" style="margin-top:8px">위 칸 = 천간(天干·하늘 기운), 아래 칸 = 지지(地支·땅 기운). 글자 위아래 작은 글씨는 ‘나’와의 관계인 십성(十星)입니다.</p>
   </section>
+  ${sampleApi || aiReading ? `<section class="block" id="ai-box">${aiReading ? aiHtml(aiReading) : aiPrompt()}</section>` : ""}
+  <section class="block"><h2>해마다의 운 · 세운(歲運) <small>${r.ry}년 강조</small></h2>
+    <table class="yrs easy-y"><thead><tr><th>연도</th><th>운</th><th>그해 나에게 오는 기운</th></tr></thead><tbody>${seunRows}</tbody></table><p class="muted fsmall">◎ 좋음 · ○ 보통 · △ 조심 — 간이 판정입니다.</p></section>
+  ${du}
   <div class="two">
     <section class="block"><h2>오행(五行) 균형 <small>숨은 기운 포함</small></h2>${bars}
       <p style="margin:8px 0 0;font-size:.88rem"><b>가장 많은 ${many}(${EL_INFO[many][1]})</b>: ${EL_MANY[many]}.<br><b>가장 적은 ${few}(${EL_INFO[few][1]})</b>: ${EL_FEW[few]}이(가) 보충 과제입니다.</p></section>
@@ -626,21 +706,19 @@ function render(r, name, aiReading) {
       <div><b>도움 되는 기운 · 용신(用神) 참고</b><span class="v">${r.helpEls.length ? r.helpEls.map(e => `${e}(${EL_INFO[e][1]})`).join(" · ") : "균형형 — 조후(계절 균형)로 판단"}</span><p>억부(抑扶·강약 조절) 기준의 간이 판정입니다.</p></div>
     </section>
   </div>
+  <details class="more block"><summary>전문 풀이 더 보기 <small>십성 · 합충 · 신살 · 계산 근거</small></summary>
   <section class="block"><h2>십성(十星) 구조 <small>나를 둘러싼 관계</small></h2>
     <ul class="tags">${Object.entries(r.groups).map(([g, n]) => `<li>${g}(${GROUP_INFO[g][0]}) ${n}개 · ${GROUP_INFO[g][1]}</li>`).join("")}</ul>
     <p style="margin:10px 0 0;font-size:.9rem">${groupsTop.map(([g]) => `<b>${g}</b>이(가) 두드러져 ${GROUP_INFO[g][1]} 쪽 성향이 강합니다.`).join(" ")} ${groupsZero.length ? `${groupsZero.map(([g]) => g).join("·")}이(가) 원국에 없어 그 부분(${groupsZero.map(([g]) => GROUP_INFO[g][1]).join(" / ")})은 운이나 노력으로 채워야 합니다.` : ""}</p>
   </section>
-  <section class="block" id="ai-box">${aiReading ? aiHtml(aiReading) : aiPrompt()}</section>
   <div class="two">
     <section class="block"><h2>합·충(合沖) <small>글자끼리의 관계</small></h2><ul class="rels">${relHtml}</ul></section>
-    <section class="block"><h2>신살(神殺) <small>참고만 — 근거 약함</small></h2><ul class="rels" style="grid-template-columns:1fr">${sinsal}</ul></section>
+    <section class="block"><h2>신살(神殺) <small>참고만 — 근거 약함</small></h2><ul class="sinsal">${sinsal}</ul></section>
   </div>
-  ${du}
-  <section class="block"><h2>해마다의 운 · 세운(歲運) <small>${r.ry}년 강조</small></h2>
-    <div class="scroll-x"><table class="yrs"><thead><tr><th>연도</th><th>간지</th><th>나에게 오는 기운</th><th>내 사주와의 작용</th></tr></thead><tbody>${seunRows}</tbody></table></div></section>
   <section class="block"><h2>계산 근거</h2>
     <ul class="warn">${warn}</ul>
     <p class="muted" style="margin-top:8px">표준시 UTC+${(r.std / 60).toFixed(1)}h${r.dst ? " · 서머타임 +1시간" : ""} · 경도 ${r.lon}° → 평균태양시 ${fmt(r.lmt)} / 진태양시 ${fmt(r.tst)} (균시차 ${r.e.toFixed(1)}분) · 직전 절입 ${esc(r.pj[0])} ${fmt(r.pj[1])}, 다음 절입 ${esc(r.nj[0])} ${fmt(r.nj[1])} (북경시 기준 계산)</p></section>
+  </details>
   <p class="foot">사주는 전통 해석 체계에 따른 참고용입니다. 건강·투자·진로 같은 실제 결정은 전문가와 상의하세요.</p>`;
   const btn = $("ai-btn"); if (btn) btn.addEventListener("click", () => askClaude(r, name));
 }
@@ -733,8 +811,11 @@ function pairOf(a, b) {
 }
 const meItem = () => histItems.find(h => h.circle === "me") || null;
 function relLabel(h) { if (!isOwner) return ""; return h.circle === "me" ? "나(본인)" : (CIRC_NAME[h.circle] || "관계 미지정") + (h.rel ? ` · ${h.rel}` : ""); }
+let mapFilter = "all";
+const isPhone = () => matchMedia("(max-width: 640px)").matches;
 function renderMap() {
   const box = $("map-box"); if (!box) return;
+  const ph = isPhone(), ts = ph ? 1.45 : 1;
   const me = meItem(), meR = me ? calc(me) : null;
   const groups = {}; CIRCLES.forEach(([k]) => groups[k] = []); const loose = [];
   for (const h of histItems) { if (h.circle === "me") continue; (groups[h.circle] || loose).push(h); }
@@ -742,30 +823,32 @@ function renderMap() {
   const half0 = RADIUS[rings[rings.length - 1][0]] + 74;
   const sc = Math.min(2, Math.max(1, (half0 * 2) / Math.max(320, Math.min(box.clientWidth - 32, 620)) * 0.62));
   const rad = key => RADIUS[key] * (1 + (sc - 1) * 0.45);
-  const half = rad(rings[rings.length - 1][0]) + 74 * sc;
+  const half = rad(rings[rings.length - 1][0]) + (ph ? 128 : 74) * sc;
   const pairs = new Map();
   if (meR) for (const h of histItems) if (h.circle !== "me") { const r = calc(h); if (r) pairs.set(h.id, pairOf(meR, r)); }
   let rs = "", links = "", nodes = "";
   [...rings].reverse().forEach(([k, nm]) => { rs += `<circle class="ring" r="${rad(k)}"/>`; });
   rings.forEach(([k, nm], ri) => {
     const list = groups[k], R = rad(k);
-    rs += `<text class="ring-l" x="0" y="${-R + 6 * sc}" style="font-size:${18 * sc}px">${nm}</text>`;
+    rs += `<text class="ring-l" x="0" y="${-R + 6 * sc}" style="font-size:${18 * sc * ts}px">${nm}</text>`;
     list.forEach((h, i) => {
-      const ang = (-90 + 28 + ri * 23 + i * 360 / list.length) * Math.PI / 180, x = R * Math.cos(ang), y = R * Math.sin(ang);
+      const ang = (-68 + (ri * 37 + (i + 0.5) * 316 / list.length) % 316) * Math.PI / 180, x = R * Math.cos(ang), y = R * Math.sin(ang);
       const r = calc(h), p = pairs.get(h.id);
       if (!r) return;
-      links += `<line class="link ${p ? p.tone : "none"}" x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+      links += `<line class="link ${p ? p.tone : "none"}${mapFilter !== "all" && mapFilter !== k ? " dim" : ""}" x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
       const sub = (h.rel && h.rel !== h.name ? h.rel : nm) + (p ? ` ★${p.stars}` : "");
-      nodes += `<g class="node el-${elCls(STEM_EL[r.ds])}${current && current.id === h.id ? " on" : ""}" data-id="${esc(h.id)}" tabindex="0" role="button" aria-label="${esc((h.name || "이름 없음") + ", " + sub)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-        <circle r="${27 * sc}"/><text class="h" style="font-size:${26 * sc}px">${r.ds}</text><text class="n" y="${(y < -R * 0.3 ? -58 : 49) * sc}" style="font-size:${21 * sc}px">${esc((h.name || "이름 없음").slice(0, 9))}</text><text class="s" y="${(y < -R * 0.3 ? -37 : 70) * sc}" style="font-size:${17 * sc}px">${esc(sub)}</text></g>`;
+      const dim = mapFilter !== "all" && mapFilter !== k ? " dim" : "";
+      nodes += `<g class="node el-${elCls(STEM_EL[r.ds])}${current && current.id === h.id ? " on" : ""}${dim}" data-id="${esc(h.id)}" tabindex="0" role="button" aria-label="${esc((h.name || "이름 없음") + ", " + sub)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+        <circle class="hit" r="${44 * sc * ts}"/><circle r="${27 * sc * ts}"/><text class="h" style="font-size:${26 * sc * ts}px">${r.ds}</text><text class="n" ${ph && Math.abs(x) > R * 0.35 ? `x="${(x > 0 ? 1 : -1) * 35 * sc * ts}" y="0" style="font-size:${21 * sc * ts}px;dominant-baseline:central;text-anchor:${x > 0 ? "start" : "end"}"` : `y="${(y < -R * 0.3 ? -34 - 24 * ts : 25 + 24 * ts) * sc}" style="font-size:${21 * sc * ts}px"`}>${esc((h.name || "이름 없음").slice(0, 9))}</text>${ph ? "" : `<text class="s" y="${(y < -R * 0.3 ? -37 : 70) * sc}" style="font-size:${17 * sc}px">${esc(sub)}</text>`}</g>`;
     });
   });
-  const center = meR ? `<circle class="me-c" r="${42 * sc}"/><text class="me-t" y="${-9 * sc}" style="font-size:${27 * sc}px">나</text><text class="me-t" y="${17 * sc}" style="font-size:${19 * sc}px">${meR.ds}${ko(meR.ds)}</text>`
+  const center = meR ? `<circle class="me-c" r="${42 * sc * (ph ? 1.2 : 1)}"/><text class="me-t" y="${-10 * sc * (ph ? 1.3 : 1)}" style="font-size:${27 * sc * (ph ? 1.35 : 1)}px">나</text><text class="me-t" y="${18 * sc * (ph ? 1.3 : 1)}" style="font-size:${19 * sc * (ph ? 1.35 : 1)}px">${meR.ds}${ko(meR.ds)}</text>`
     : `<circle class="me-c none" r="${42 * sc}"/><text class="me-t none" style="font-size:${18 * sc}px">나?</text>`;
   const svg = `<svg class="rings" viewBox="${-half} ${-half} ${half * 2} ${half * 2}" role="img" aria-label="나를 가운데 둔 가족·친척·회사 동심원 관계도">${rs}${links}${center}${nodes}</svg>`;
   let side = "";
   for (const [k, nm] of [...CIRCLES, ["loose", "관계 미지정"]]) {
     const list = k === "loose" ? loose : groups[k]; if (!list.length) continue;
+    if (mapFilter !== "all" && mapFilter !== k) continue;
     const sorted = [...list].sort((x, y) => (pairs.get(y.id)?.stars || 0) - (pairs.get(x.id)?.stars || 0));
     side += `<p class="rgroup">${nm} ${list.length}명</p>` + sorted.map(h => { const r = calc(h), p = pairs.get(h.id); if (!r) return "";
       return `<li><button type="button" class="${current && current.id === h.id ? "on" : ""}" data-id="${esc(h.id)}"><span class="dot el-${elCls(STEM_EL[r.ds])}"><span>${r.ds}</span></span>
@@ -774,15 +857,32 @@ function renderMap() {
   }
   const note = !histItems.length ? "아직 조회 기록이 없습니다. 왼쪽에서 먼저 <b>나(본인)</b> 사주를 넣고, 이어서 가족·친척·회사 사람을 넣으면 여기에 자리 잡습니다."
     : !me ? "가운데가 비어 있습니다. 기록 중 본인 사주를 열어 <b>나(본인)</b>로 지정하면 모두와의 궁합이 선과 별점으로 표시됩니다."
-    : "선 색: <b style=\"color:var(--good)\">초록</b> 잘 맞음(★4~5) · <b style=\"color:var(--mid)\">노랑</b> 보통(★3) · <b style=\"color:var(--bad)\">빨강 점선</b> 부딪힘 많음(★1~2). 사람을 누르면 사주와 나와의 관계가 아래에 열립니다.";
-  box.innerHTML = `<h2>나와의 관계도 <small>가운데가 나 · 안쪽부터 가족 · 친척 · 회사</small></h2>
-    <div class="map-wrap"><div>${svg}<p class="map-note">${note}</p></div>${side ? `<ul class="rlist">${side}</ul>` : ""}</div>`;
+    : `<span class="legend"><span><i class="lg good"></i>잘 맞음 ★4~5</span><span><i class="lg mid"></i>보통 ★3</span><span><i class="lg bad"></i>부딪힘 ★1~2</span></span><span class="muted">👆 사람을 누르면 나와의 궁합이 열립니다.</span>`;
+  const cnt = k => k === "all" ? histItems.filter(h => h.circle !== "me").length : (groups[k] || []).length;
+  const chips = histItems.length > 1 ? `<div class="mchips" role="group" aria-label="관계 묶음 보기">${[["all", "전체"], ...CIRCLES.filter(([k]) => groups[k].length)].map(([k, nm]) => `<button type="button" data-f="${k}" aria-pressed="${mapFilter === k}">${nm} <small>${cnt(k)}</small></button>`).join("")}</div>` : "";
+  box.innerHTML = `<h2>나와의 관계도 <small>가운데가 나 · 안쪽부터 가족 · 친척 · 회사</small></h2>${chips}
+    <div class="map-wrap"><div class="svgbox">${svg}<p class="map-note">${note}</p></div>${side ? `<ul class="rlist">${side}</ul>` : ""}</div>`;
+  box.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { mapFilter = b.dataset.f; renderMap(); }));
   if (isOwner) renderFam();
   box.querySelectorAll("[data-id]").forEach(el => {
-    const go = () => { const h = histItems.find(x => x.id === el.dataset.id); if (h) openHist(h); };
+    const go = () => { const h = histItems.find(x => x.id === el.dataset.id); if (!h) return;
+      if (isPhone() && meR && h.circle !== "me" && calc(h)) { openHist(h, true); renderMap(); pairSheet(h, meR); } else openHist(h); };
     el.addEventListener("click", go);
     el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   });
+}
+function pairSheet(h, meR) {
+  const r = calc(h), p = pairOf(meR, r), g = GROUP[p.theyToMe];
+  openSheet(`나 × ${h.name || "상대"}`, `
+    <div class="pair-top"><span class="muted">${esc(CIRC_NAME[h.circle] || "관계 미지정")}${h.rel ? " · " + esc(h.rel) : ""} · 일간 ${r.ds}(${ko(r.ds)})</span>${stars(p.stars)}</div>
+    <div class="pair-g">
+      <div><b>상대는 나에게</b><span class="v">${p.theyToMe}(${TEN_INFO[p.theyToMe][0]})</span><p>${esc(TEN_INFO[p.theyToMe][1])}</p></div>
+      <div><b>나는 상대에게</b><span class="v">${p.meToThem}(${TEN_INFO[p.meToThem][0]})</span><p>${esc(TEN_INFO[p.meToThem][1])}</p></div></div>
+    <p class="tip2"><b>관계 요령</b> ${PAIR_TIP[g]}</p>
+    <ul class="why">${p.why.map(([s, tx]) => `<li class="${s > 0 ? "plus" : s < 0 ? "minus" : "zero"}">${esc(tx)}</li>`).join("")}</ul>
+    <div class="sh-btns"><button type="button" class="ghost" data-go="pair">합·충 자세히 · 관계 수정</button><button type="button" class="primary" data-go="read">사주 전체 보기 →</button></div>`);
+  $("sheet").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { closeSheet();
+    if (b.dataset.go === "read") { showTab("read"); $("out").scrollIntoView?.({ block: "start" }); } else $("pair").scrollIntoView?.({ block: "start", behavior: "smooth" }); }));
 }
 function renderPair(h) {
   const box = $("pair"); if (!box) return;
