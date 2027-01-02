@@ -69,7 +69,7 @@ body:not(.owner) .own { display: none !important; }
 .tabs button { border: 0; background: none; padding: 10px 16px; font: inherit; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .tabs .lock { font-size: .72rem; font-weight: 500; margin-left: 4px; }
-.tabpane[hidden] { display: none !important; }
+.tabpane[hidden], label.check[hidden] { display: none !important; }
 .tabs { flex-wrap: wrap; }
 .fmx { border-collapse: collapse; width: 100%; font-size: .85rem; margin: 10px 0 4px; }
 .fmx th, .fmx td { border: 1px solid var(--line); padding: 8px 6px; text-align: center; vertical-align: middle; }
@@ -457,9 +457,9 @@ h2 .term { text-decoration-thickness: 2px; }
 
     <nav class="topnav" aria-label="메뉴"><div class="tabs top" role="tablist">
       <button type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="pane-read"><span class="ic" aria-hidden="true">☯</span><span class="tl">1. 사주풀이</span></button>
-      <button type="button" role="tab" id="tab-ny" aria-selected="false" aria-controls="pane-ny"><span class="ic" aria-hidden="true">📅</span><span class="tl">2. 신년운세</span></button>
-      <button type="button" role="tab" class="own" id="tab-fam" aria-selected="false" aria-controls="pane-fam"><span class="ic" aria-hidden="true">👪</span><span class="tl">3. 가족</span><span class="lock">🔒</span></button>
-      <button type="button" role="tab" class="own" id="tab-map" aria-selected="false" aria-controls="pane-map"><span class="ic" aria-hidden="true">◎</span><span class="tl">4. 관계도</span><span class="lock">🔒</span></button>
+      <button type="button" role="tab" id="tab-ny" aria-selected="false" aria-controls="pane-ny"><span class="ic" aria-hidden="true">📅</span><span class="tl">1-1. 신년운세</span></button>
+      <button type="button" role="tab" class="own" id="tab-fam" aria-selected="false" aria-controls="pane-fam"><span class="ic" aria-hidden="true">👪</span><span class="tl">2. 가족</span><span class="lock">🔒</span></button>
+      <button type="button" role="tab" class="own" id="tab-map" aria-selected="false" aria-controls="pane-map"><span class="ic" aria-hidden="true">◎</span><span class="tl">3. 관계도</span><span class="lock">🔒</span></button>
     </div></nav>
 <div class="app">
   <aside class="side">
@@ -976,22 +976,19 @@ function nyFull(r, Y, whoName, pfx) {
     <p class="muted fsmall">◎ 좋음 · ○ 보통 · △ 조심 — 그달 글자가 필요한 기운인지, 날 기둥과 ${tm("합")}(끌어당김)·${tm("충")}(부딪힘)인지로 매긴 간이 판정입니다. 확정 예언이 아니라 한 달을 준비하는 참고로 읽어 주세요.</p>`; }
 function bindJump(box) { box.querySelectorAll("[data-jump]").forEach(bt => bt.addEventListener("click", () => { const el = document.getElementById(bt.dataset.jump); if (el) { el.scrollIntoView?.({ block: "start", behavior: "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); } })); }
 // ---------------------------------------------------------------- 2. 신년운세 탭
-let nyY = new Date().getFullYear(), nyWho = null, lastRead = null;
+let nyY = new Date().getFullYear(), lastRead = null;
 function renderNy() {
   const box = $("ny-box"); if (!box) return;
-  const fam = isOwner ? famList() : [], cur = nyWho || lastRead;
-  const chips = fam.length ? `<div class="ypick" role="group" aria-label="사람 선택">${lastRead && !fam.some(h => calc(h) && gzOf(calc(h)) === gzOf(lastRead.r) && who(h) === lastRead.name) ? `<button type="button" data-ny="" aria-pressed="${!nyWho}">${esc(lastRead.name)}<small> 지금 조회</small></button>` : ""}${fam.map(h => { const r = calc(h); const on = cur && r && gzOf(r) === gzOf(cur.r) && who(h) === cur.name; return r ? `<button type="button" data-ny="${esc(h.id)}" aria-pressed="${!!on}"><span class="pk-h el-${elCls(STEM_EL[r.ds])}">${r.ds}</span>${esc(who(h))}</button>` : ""; }).join("")}</div>` : "";
+  const cur = lastRead, chips = "";
   if (!cur) { box.innerHTML = `<section class="block"><h2>신년운세</h2>${chips}<p class="muted">먼저 ‘1. 사주풀이’에서 생년월일시를 넣고 <b>사주 보기</b>를 누르면, 그 사람의 해마다 운세와 달마다 풀이가 여기에 나옵니다.</p><button type="button" class="primary" id="ny-to-read">1. 사주풀이로 가기</button></section>`;
-    $("ny-to-read").addEventListener("click", () => showTab("read")); bindNyChips(box); return; }
+    $("ny-to-read").addEventListener("click", () => showTab("read")); return; }
   const { r, name } = cur;
-  box.innerHTML = `<section class="block" id="ny-main"><h2>${esc(name)}의 신년운세 <small>일간 ${r.ds}(${ko(r.ds)}·${esc(STEM_INFO[r.ds])}) 기준</small></h2>${chips}
+  box.innerHTML = `<section class="block" id="ny-main"><h2>${esc(name)}의 신년운세 <small>1. 사주풀이에서 본 사람 · 일간 ${r.ds}(${ko(r.ds)}·${esc(STEM_INFO[r.ds])}) 기준</small></h2>${chips}
     <div class="ny-ctl">${yearCombo(nyY, y => { const [s, b] = yearGz(y), l = luckOf(r, s, b); return `${y}년 ${s}${b}(${ko(s)}${ko(b)}) · ${l.mark} ${l.word}`; })}</div>
     ${nyFull(r, nyY, name, "ny")}</section>`;
   bindCombo(box.querySelector(".ny-ctl"), () => nyY, y => { nyY = y; renderNy(); });
-  bindJump(box); bindNyChips(box);
+  bindJump(box);
 }
-function bindNyChips(box) { box.querySelectorAll("[data-ny]").forEach(b => b.addEventListener("click", () => { const id = b.dataset.ny;
-  if (!id) nyWho = null; else { const h = histItems.find(x => x.id === id), r = h && calc(h); if (r) nyWho = { r, name: who(h) }; } renderNy(); })); }
 function render(r, name, aiReading) {
   const cols = [...r.pillars].reverse().map(([l, s, b]) => `
     <div class="pillar${l === "일주" ? " me" : ""}" data-pl="${l}" tabindex="0" role="button" aria-label="${l} ${s}${b} 자세히">
@@ -1041,7 +1038,7 @@ function render(r, name, aiReading) {
   </section>
   <nav class="rjump" aria-label="결과 바로가기">${[["r-easy", "한눈에"], ["r-chart", "명식"], r.daeun ? ["r-du", "대운"] : null, ["r-el", "오행"], ["r-more", "전문"], ["r-gloss", "용어"]].filter(Boolean).map(([id, nm]) => `<a href="#${id}" data-j="${id}">${nm}</a>`).join("")}</nav>
   ${easy}
-  <section class="block ny-go"><button type="button" class="primary" id="go-ny">📅 ${new Date().getFullYear()}년 신년운세 · 달마다 자세한 풀이 보기 →</button><p class="muted fsmall" style="margin:6px 0 0">위쪽(휴대폰은 아래쪽) ‘2. 신년운세’ 메뉴에서 해를 골라 볼 수 있습니다.</p></section>
+  <section class="block ny-go"><button type="button" class="primary" id="go-ny">📅 ${new Date().getFullYear()}년 신년운세 · 달마다 자세한 풀이 보기 →</button><p class="muted fsmall" style="margin:6px 0 0">위쪽(휴대폰은 아래쪽) ‘1-1. 신년운세’ 메뉴에서 해를 골라 볼 수 있습니다.</p></section>
   <section class="block" id="r-chart">
     <h2>사주 ${tm("명식", "명식(命式)")} <small>테두리 칸이 ‘나’(일간)</small></h2>
     <div class="scroll-x"><div class="chart">${blank}${cols}</div></div>
@@ -1077,7 +1074,7 @@ function render(r, name, aiReading) {
   ${glossaryHtml()}
   <p class="foot">사주는 전통 해석 체계에 따른 참고용입니다. 건강·투자·진로 같은 실제 결정은 전문가와 상의하세요.</p>`;
   const btn = $("ai-btn"); if (btn) btn.addEventListener("click", () => askClaude(r, name));
-  lastRead = { r, name: name || "나" }; nyWho = null;
+  lastRead = { r, name: name || "나" };
   $("go-ny").addEventListener("click", () => showTab("ny"));
   out.querySelectorAll(".pillar[data-pl]").forEach(el => { const go = () => pillarSheet(r, el.dataset.pl);
     el.addEventListener("click", go); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
@@ -1087,6 +1084,8 @@ function render(r, name, aiReading) {
   const fb = $("form-bar");
   if (fb) { fb.innerHTML = `<span class="fb-t"><b>${name ? esc(name) : "입력한 사주"}</b><small>${r.inp.cal === "lunar" ? "음" : "양"} ${esc(r.inp.date)}${r.unknown ? "" : " " + esc(r.inp.time)} · ${esc(r.place)} · ${r.inp.gender === "M" ? "남" : "여"}</small></span><span class="fb-b">✎ 바꾸기</span>`; foldForm(true); }
 }
+function freshForm() { const f = $("f"); if (!f) return; f.reset(); $("nm").value = ""; $("rel").value = ""; circTouched = false; $("circ").value = histItems.some(h => h.circle === "me") ? "family" : "me";
+  $("leap-wrap").hidden = !$("cal-l").checked; foldForm(false); $("form-bar").innerHTML = ""; }
 function foldForm(fold) { const side = document.querySelector(".side"), fb = $("form-bar"); if (!side || !fb) return;
   side.classList.toggle("folded", fold); fb.setAttribute("aria-expanded", String(!fold)); fb.querySelector(".fb-b") && (fb.querySelector(".fb-b").textContent = fold ? "✎ 바꾸기" : "▴ 접기"); }
 function pillarSheet(r, l) {
@@ -1462,7 +1461,7 @@ async function sheetPull() {
     }
     if (histItems.filter(x => x.circle === "me").length > 1) { const mes = histItems.filter(x => x.circle === "me").sort((a, b) => a.at - b.at); mes.slice(1).forEach(x => x.circle = null); }
     histItems.sort((a, b) => b.at - a.at); renderHist();
-    if (!current && meItem()) openHist(meItem(), true);
+    if (!current && meItem()) { openHist(meItem(), true); freshForm(); }
     sheetKnownRows = vals.length;
     sheetReady = true;
     sheetNote(`${vals.length}건 확인${added ? ` · ${added}건 불러옴` : ""}${changed ? ` · ${changed}건 관계 반영` : ""}. 새 조회와 관계 변경은 자동 저장됩니다.`, false);
