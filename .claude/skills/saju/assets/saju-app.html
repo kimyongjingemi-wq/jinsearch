@@ -338,7 +338,7 @@ details.ymore > summary::before { content: "▾ "; } details.ymore[open] > summa
 details.ymore > summary small { color: var(--muted); font-weight: 500; }
 details.ymore[open] > summary small { display: none; }
 @media (max-width: 640px) {
-  .tabs.sub { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+  .tabs.sub { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
   .tabs.sub button { padding: 8px 2px; font-size: .84rem; text-align: center; }
   .tabs.sub .lg { display: none; }
   #pane-fam h2 small { display: block; margin-top: 2px; }
@@ -460,6 +460,20 @@ h2 .term { text-decoration-thickness: 2px; }
 .dp-du { list-style: none; margin: 0; padding: 0; } .dp-du li { padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .9rem; } .dp-du li:last-child { border-bottom: 0; }
 .dp-du li b { display: inline-block; width: 1.3em; } .dp-du li span { font-variant-numeric: tabular-nums; font-weight: 600; } .dp-du li.now { background: var(--accent-soft); border-radius: 6px; padding-left: 4px; } .dp-du em { font-style: normal; background: var(--accent); color: #fff; border-radius: 99px; padding: 0 6px; font-size: .72rem; }
 @media (max-width: 640px) { .dps { grid-template-columns: 1fr; } }
+.dp-mini { list-style: none; margin: 8px 0; padding: 0; font-size: .88rem; } .dp-mini li { padding: 3px 0; line-height: 1.55; } .dp-mini li b { margin-right: 4px; }
+.hm-ps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hm-p { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper); }
+.hm-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .hm-h b { font-size: 1.05rem; } .hm-h small { color: var(--muted); font-size: .8rem; } .hm-y { margin-left: auto; font-weight: 700; font-size: .85rem; }
+.hm-h .pk-h { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font-family: var(--serif); }
+.hm-rel { margin: 4px 0 0; display: grid; gap: 3px; font-size: .88rem; line-height: 1.5; } .hm-fill { margin: 6px 0 0; font-size: .86rem; background: var(--accent-soft); border-radius: 8px; padding: 6px 8px; line-height: 1.5; }
+.hm-t { font-size: .95rem; margin: 6px 0; } .hm-pairs { list-style: none; margin: 0 0 8px; padding: 0; } .hm-pairs li { padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 1.5; } .hm-pairs li small { display: block; color: var(--muted); }
+.hm-year, .hm-tips { margin: 0; padding-left: 20px; line-height: 1.7; } .hm-year li, .hm-tips li { margin: 4px 0; }
+.ffill { margin: 6px 0; font-size: .88rem; background: #e7f6ee; border-radius: 8px; padding: 6px 8px; line-height: 1.5; }
+details.nym.fold > summary { list-style: none; cursor: pointer; } details.nym.fold > summary::-webkit-details-marker { display: none; }
+details.nym.fold > summary .nym-flow { margin-bottom: 0; } details.nym.fold:not([open]) > summary .nym-flow { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: .88rem; }
+details.nym.fold > summary header::after { content: "▾"; margin-left: 6px; color: var(--accent); } details.nym.fold[open] > summary header::after { content: "▴"; }
+.nym-rt { margin: 6px 0 2px; font-size: .82rem; font-weight: 700; color: var(--accent); }
+@media (max-width: 640px) { .hm-ps { grid-template-columns: 1fr; } }
 </style>
 
     <nav class="topnav" aria-label="메뉴"><div class="tabs top" role="tablist">
@@ -515,18 +529,21 @@ h2 .term { text-decoration-thickness: 2px; }
   <main class="main">
     <div class="tabpane main own" id="pane-fam" role="tabpanel" hidden>
       <div class="tabs sub" role="tablist">
-        <button type="button" role="tab" id="sub-year" data-sub="year" aria-selected="true">가. 신년운세</button>
-        <button type="button" role="tab" id="sub-month" data-sub="month" aria-selected="false">나. 월별<span class="lg"> 운세</span></button>
-        <button type="button" role="tab" id="sub-day" data-sub="day" aria-selected="false">다. 일별<span class="lg"> 운세</span></button>
-        <button type="button" role="tab" id="sub-chart" data-sub="chart" aria-selected="false">라. 개별<span class="lg"> 사주</span></button>
+        <button type="button" role="tab" id="sub-home" data-sub="home" aria-selected="true">가. 한눈에</button>
+        <button type="button" role="tab" id="sub-year" data-sub="year" aria-selected="false">나. 신년운세</button>
+        <button type="button" role="tab" id="sub-month" data-sub="month" aria-selected="false">다. 월별<span class="lg"> 운세</span></button>
+        <button type="button" role="tab" id="sub-day" data-sub="day" aria-selected="false">라. 일별<span class="lg"> 운세</span></button>
+        <button type="button" role="tab" id="sub-compat" data-sub="compat" aria-selected="false">마. 궁합</button>
+        <button type="button" role="tab" id="sub-chart" data-sub="chart" aria-selected="false">바. 개별<span class="lg"> 사주</span></button>
       </div>
-      <div class="main" id="fam-year"><div class="main" id="year-box"></div></div>
+      <div class="main" id="fam-home"></div>
+      <div class="main" id="fam-year" hidden><div class="main" id="year-box"></div></div>
       <div class="main" id="fam-month" hidden></div>
       <div class="main" id="fam-day" hidden></div>
       <div class="main" id="fam-chart" hidden>
-        <section class="block"><h2>개별 사주 <small>가족 각자의 원국</small></h2><div id="fam-chart-list"></div></section>
-        <section class="block" id="fam-box"></section>
+        <section class="block"><h2>개별 사주 <small>가족 각자의 원국과 핵심 풀이</small></h2><div id="fam-chart-list"></div></section>
       </div>
+      <div class="main" id="fam-compat" hidden><section class="block" id="fam-box"></section></div>
       <p class="map-note">🔒 ‘가족’ 탭은 이 페이지의 주인(나)에게만 보입니다. 나(본인)와 관계를 ‘가족’으로 지정한 사람이 들어옵니다.</p>
     </div>
     <div class="tabpane main own" id="pane-map" role="tabpanel" hidden>
@@ -958,7 +975,7 @@ const MONTH_FLOW = { "비견": "내 힘이 커지는 달입니다. 주관이 뚜
   "정관": "질서와 책임의 달입니다. 공식 일정·평가·면담에 좋고, 약속을 지키면 신뢰가 올라갑니다.",
   "편인": "생각이 깊어지는 달입니다. 공부·연구·기획에 좋지만 걱정과 의심이 늘 수 있으니 할 일을 정해 실행하세요.",
   "정인": "도움과 배움의 달입니다. 문서·계약·자격 공부가 잘 풀리고 윗사람의 지원을 받기 좋습니다." };
-function monthCards(r, Y, pfx) {
+function monthCards(r, Y, pfx, fold) {
   const base = new Set(relations(r.pillars).map(x => x.join("|"))), now = new Date(), curM = now.getFullYear() === Y ? now.getMonth() + 1 : 0, out = [];
   for (let m = 1; m <= 12; m++) {
     const [s, b, jie] = monthGz(Y, m), l = luckOf(r, s, b);
@@ -967,21 +984,22 @@ function monthCards(r, Y, pfx) {
     if (rel.some(x => /충/.test(x[0]) && /일주/.test(x[2]))) watch.unshift("날 기둥과 부딪힘 — 이동·계약·건강에 변동이 생기기 쉬우니 서두르지 않기");
     else if (rel.some(x => /충/.test(x[0]))) watch.push("자리 하나가 흔들리는 달 — 일정·약속을 한 번 더 확인");
     const dos = [YEAR_DO[l.g1]]; if (l.why.includes("필요한 기운")) dos.push("나에게 필요한 기운이 들어오는 달 — 미뤄 둔 일을 시작하기 좋음");
-    out.push(`<article class="nym lv-${l.lv}${m === curM ? " now" : ""}" id="${pfx}-m${m}">
-      <header><b class="nym-m">${m}월</b><span class="nym-gz">${gzKo(s, b)}</span><span class="nym-lv lv-${l.lv}">${l.mark} ${l.word}</span>${m === curM ? `<span class="nym-now">이번 달</span>` : ""}${jie ? `<small>${esc(jie)}부터</small>` : ""}</header>
-      <p class="nym-flow">${esc(MONTH_FLOW[l.g1])}</p>
+    const tag = fold ? "details" : "article", open = fold && (m === curM || (!curM && m === 1)) ? " open" : "";
+    out.push(`<${tag} class="nym lv-${l.lv}${m === curM ? " now" : ""}${fold ? " fold" : ""}" id="${pfx}-m${m}"${open}>
+      ${fold ? "<summary>" : ""}<header><b class="nym-m">${m}월</b><span class="nym-gz">${gzKo(s, b)}</span><span class="nym-lv lv-${l.lv}">${l.mark} ${l.word}</span>${m === curM ? `<span class="nym-now">이번 달</span>` : ""}${jie ? `<small>${esc(jie)}부터</small>` : ""}</header>
+      <p class="nym-flow">${esc(MONTH_FLOW[l.g1])}</p>${fold ? "</summary>" : ""}
       <p class="nym-gods">하늘 ${s}(${ko(s)}) → ${tm(l.g1)} <span class="muted">${esc(TEN_SHORT[l.g1])}</span> · 땅 ${b}(${ko(b)}) → ${tm(l.g2)} <span class="muted">${esc(TEN_SHORT[l.g2])}</span></p>
       <ul class="nym-dw">${dos.map(x => `<li class="do">👍 ${esc(x)}</li>`).join("")}${watch.map(x => `<li class="wt">⚠️ ${esc(x)}</li>`).join("")}</ul>
-      ${rel.length ? `<details class="nym-rel"><summary>내 사주와의 관계 ${rel.length}가지</summary><ul class="rels">${rel.map(relLine).join("")}</ul></details>` : ""}
-    </article>`); }
+      ${rel.length ? `${fold ? `<p class="nym-rt">내 사주와의 관계</p>` : `<details class="nym-rel"><summary>내 사주와의 관계 ${rel.length}가지</summary>`}<ul class="rels">${rel.map(relLine).join("")}</ul>${fold ? "" : "</details>"}` : ""}
+    </${tag}>`); }
   return `<div class="nyms">${out.join("")}</div>`; }
 function nyNote(r, Y) { const note = isOwner ? YEAR_NOTES[Y]?.[gzOf(r)] : null; if (!note) return "";
   return `<div class="ny-note"><p class="ykey">“${esc(note.key)}”</p>${rowsHtml(note.rows, 3)}</div>`; }
-function nyFull(r, Y, whoName, pfx) {
+function nyFull(r, Y, whoName, pfx, fold) {
   return `${nyHtml(r, Y, whoName, pfx)}${nyNote(r, Y)}</section>
-    <section class="block"><h2>${Y}년 달마다 자세한 풀이 <small>절기(節氣) 기준 · 사주의 달은 절기 날짜에 바뀝니다</small></h2>${monthCards(r, Y, pfx)}
+    <section class="block"><h2>${Y}년 달마다 자세한 풀이 <small>절기(節氣) 기준 · 사주의 달은 절기 날짜에 바뀝니다</small></h2>${fold ? `<p class="muted fsmall" style="margin:0 0 8px">달을 누르면 할 것·조심할 것이 펼쳐집니다.</p>` : ""}${monthCards(r, Y, pfx, fold)}
     <p class="muted fsmall">◎ 좋음 · ○ 보통 · △ 조심 — 그달 글자가 필요한 기운인지, 날 기둥과 ${tm("합")}(끌어당김)·${tm("충")}(부딪힘)인지로 매긴 간이 판정입니다. 확정 예언이 아니라 한 달을 준비하는 참고로 읽어 주세요.</p>`; }
-function bindJump(box) { box.querySelectorAll("[data-jump]").forEach(bt => bt.addEventListener("click", () => { const el = document.getElementById(bt.dataset.jump); if (el) { el.scrollIntoView?.({ block: "start", behavior: "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); } })); }
+function bindJump(box) { box.querySelectorAll("[data-jump]").forEach(bt => bt.addEventListener("click", () => { const el = document.getElementById(bt.dataset.jump); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView?.({ block: "start", behavior: "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); } })); }
 // ---------------------------------------------------------------- 2. 신년운세 탭
 let nyY = new Date().getFullYear(), lastRead = null;
 function renderNy() {
@@ -1018,7 +1036,7 @@ const SEAT = { "비겁": "배우자와 친구처럼 대등한 관계입니다. �
 const jo = (w, a, b) => { const c = [...String(w).replace(/<[^>]*>/g, "").replace(/\([^)]*\)$/, "").trim()].pop() || ""; const k = c.charCodeAt(0);
   return k >= 0xac00 && k <= 0xd7a3 ? ((k - 0xac00) % 28 ? a : b) : `${a}(${b})`; };
 const elJ = (e, a, b) => { const n = `${EL_INFO[e][1]}(${e})`; return n + jo(EL_INFO[e][1], a, b); };
-function deepHtml(r) {
+function deepHtml(r, compact) {
   const male = r.inp.gender === "M", P = Object.fromEntries(r.pillars.map(([l, s, b]) => [l, { s, b, gs: l === "일주" ? null : tenGod(r.ds, s), gb: tenGod(r.ds, MAIN_QI[b]) }]));
   const all = r.pillars.flatMap(([l]) => [P[l].gs, P[l].gb]).filter(Boolean), has = g => all.filter(x => x === g).length;
   const G = r.groups, top = Object.entries(G).sort((a, b) => b[1] - a[1]), zero = top.filter(g => g[1] === 0).map(g => g[0]);
@@ -1027,7 +1045,7 @@ function deepHtml(r) {
   const help = r.helpEls.length ? r.helpEls : sorted.slice(3).reverse();
   const mb = P["월주"].b, season = "寅卯辰".includes(mb) ? "봄" : "巳午未".includes(mb) ? "여름" : "申酉戌".includes(mb) ? "가을" : "겨울";
   const mg = GROUP[P["월주"].gb], seasonTxt = mg === "인성" ? "태어난 계절이 나를 낳고 길러 주는 기운이라 뿌리가 튼튼합니다." : mg === "비겁" ? "제철에 태어나 나다운 색깔이 뚜렷합니다." : "태어난 계절이 내 힘을 쓰게 하는 쪽이라, 힘을 아껴 쓰고 도움을 잘 받는 것이 중요합니다.";
-  const card = (ic, h, sum, body, why) => `<article class="dp"><h3><span aria-hidden="true">${ic}</span> ${h}</h3><p class="dp-sum">${sum}</p>${body.filter(Boolean).map(x => `<p>${x}</p>`).join("")}${why ? `<p class="dp-why">근거 · ${why}</p>` : ""}</article>`;
+  const mini = [], card = (ic, h, sum, body, why) => (mini.push(`<li><b>${ic} ${h.replace(/ \(.*\)$/, "")}</b> ${sum}</li>`), `<article class="dp"><h3><span aria-hidden="true">${ic}</span> ${h}</h3><p class="dp-sum">${sum}</p>${body.filter(Boolean).map(x => `<p>${x}</p>`).join("")}${why ? `<p class="dp-why">근거 · ${why}</p>` : ""}</article>`);
   const gl = g => `${tm(g)}(${GROUP_INFO[g][1].split("·")[0]})`;
   // 1 성격
   const c1 = card("🙂", "성격과 기질", (() => { const w = GROUP_INFO[top[0][0]][1].split("·").slice(0, 2).join("·"); return `${esc(STEM_INFO[r.ds])}처럼 ${esc(w)}${jo(w, "이", "가")} 두드러진 사람`; })(),
@@ -1088,6 +1106,7 @@ function deepHtml(r) {
     [`<b>강점</b> ${esc(GROUP_INFO[top[0][0]][1])} · ${esc(EL_MANY[many])}.`,
      `<b>약점</b> ${zero.length ? `${zero.map(g => GROUP_INFO[g][1].split("·")[0]).join("·")} 쪽 글자가 없어 그 부분을 의식해서 채워야 하고, ` : ""}${esc(EL_FEW[few])}${jo(EL_FEW[few], "이", "가")} 부족하기 쉽습니다.`,
      `<b>생활 조언</b> ${help.map(e => EL_ACT[e]).join(" / ")}. 행운의 방향은 ${help.map(e => EL_DIR[e]).join("·")}입니다.`]);
+  if (compact) return `<ul class="dp-mini">${mini.join("")}</ul>`;
   return `<section class="block" id="r-deep"><h2>자세한 풀이 <small>평생 · 쉬운 말로</small></h2>
     <p class="muted" style="margin:0 0 10px">여덟 글자의 짜임을 주제별로 풀었습니다. 각 칸 맨 아래 ‘근거’는 어떤 글자를 보고 판단했는지입니다.</p>
     <div class="dps">${c1}${c2}${c3}${c4}${c5}${c6}${c7}${c8}</div></section>`;
@@ -1152,7 +1171,7 @@ function render(r, name, aiReading) {
   ${du}
   <div class="two">
     <section class="block" id="r-el"><h2>${tm("오행", "오행(五行)")} 균형 <small>${tm("지장간", "숨은 기운")} 포함</small></h2><p class="muted" style="margin:0 0 8px">여덟 글자에 나무·불·흙·쇠·물이 얼마나 있는지 센 것입니다. 고를수록 안정적입니다.</p>${bars}
-      <p style="margin:8px 0 0;font-size:.88rem"><b>가장 많은 ${many}(${EL_INFO[many][1]})</b>: ${EL_MANY[many]}.<br><b>가장 적은 ${few}(${EL_INFO[few][1]})</b>: ${EL_FEW[few]}이(가) 보충 과제입니다.</p></section>
+      <p style="margin:8px 0 0;font-size:.88rem"><b>가장 많은 ${many}(${EL_INFO[many][1]})</b>: ${EL_MANY[many]}.<br><b>가장 적은 ${few}(${EL_INFO[few][1]})</b>: ${EL_FEW[few]}${jo(EL_FEW[few], "이", "가")} 보충 과제입니다.</p></section>
     <section class="block kv"><h2>핵심 판정</h2>
       <div><b>타고난 나 · ${tm("일간", "일간(日干)")}</b><span class="v">${gzKo(r.ds, "").replace("()", "")} ${ko(r.ds)}${EL_INFO[STEM_EL[r.ds]][0]} — ${STEM_INFO[r.ds]}</span><p>${DAYMASTER[r.ds]}</p></div>
       <div><b>힘의 세기 · ${tm("신강·신약", "신강신약(身强身弱)")}</b><span class="v">${r.strength}</span><p>나를 돕는 힘 ${r.sS} 대 힘을 빼는 힘 ${r.sD} — ${r.sS - r.sD > 1 ? "돕는 쪽이 더 많습니다" : r.sD - r.sS > 1 ? "힘을 빼는 쪽이 더 많습니다" : "두 힘이 비슷합니다"}. 태어난 달 글자에 가중치를 둔 참고용 계산이며, 학파마다 판정이 다를 수 있습니다.</p></div>
@@ -1163,7 +1182,7 @@ function render(r, name, aiReading) {
   <section class="block"><h2>${tm("십성", "십성(十星)")} 구조 <small>나를 둘러싼 관계</small></h2>
     <p class="muted" style="margin:0 0 8px">‘나’를 기준으로 다른 글자들이 어떤 역할인지 다섯 묶음으로 센 것입니다. 이름을 누르면 한자 뜻이 나옵니다.</p>
     <ul class="tags">${Object.entries(r.groups).map(([g, n]) => `<li>${tm(g)}(${GROUP_INFO[g][0]}) ${n}개 · ${GROUP_INFO[g][1]}</li>`).join("")}</ul>
-    <p style="margin:10px 0 0;font-size:.9rem">${groupsTop.map(([g]) => `<b>${g}</b>이(가) 두드러져 ${GROUP_INFO[g][1]} 쪽 성향이 강합니다.`).join(" ")} ${groupsZero.length ? `${groupsZero.map(([g]) => g).join("·")}이(가) 원국에 없어 그 부분(${groupsZero.map(([g]) => GROUP_INFO[g][1]).join(" / ")})은 운이나 노력으로 채워야 합니다.` : ""}</p>
+    <p style="margin:10px 0 0;font-size:.9rem">${groupsTop.map(([g]) => `<b>${g}</b>${jo(g, "이", "가")} 두드러져 ${GROUP_INFO[g][1]} 쪽 성향이 강합니다.`).join(" ")} ${groupsZero.length ? `${groupsZero.map(([g]) => g).join("·")}${jo(groupsZero[groupsZero.length - 1][0], "이", "가")} 원국에 없어 그 부분(${groupsZero.map(([g]) => GROUP_INFO[g][1]).join(" / ")})은 운이나 노력으로 채워야 합니다.` : ""}</p>
   </section>
   <div class="two">
     <section class="block"><h2>${tm("합")}·${tm("충")}(合沖) <small>글자끼리 끌어당김·부딪힘</small></h2><ul class="rels">${relHtml}</ul></section>
@@ -1375,7 +1394,7 @@ function renderPair(h) {
   if (!h) { box.innerHTML = ""; return; }
   const me = meItem(), meR = me ? calc(me) : null, r = calc(h);
   const opts = Object.entries(CIRC_NAME).map(([k, v]) => `<option value="${k}"${h.circle === k ? " selected" : ""}>${v}</option>`).join("");
-  const assign = `<div class="assign"><label for="circ2">${esc(h.name || "이 사람")}은(는) 나의<select id="circ2"><option value=""${h.circle ? "" : " selected"}>관계 미지정</option>${opts}</select></label>
+  const assign = `<div class="assign"><label for="circ2">${esc(h.name || "이 사람")}${jo(h.name || "이 사람", "은", "는")} 나의<select id="circ2"><option value=""${h.circle ? "" : " selected"}>관계 미지정</option>${opts}</select></label>
     <label for="rel2">세부 관계<input id="rel2" maxlength="12" value="${esc(h.rel || "")}" placeholder="예: 아들, 사촌, 팀장"></label><button type="button" id="save2">관계 저장</button></div>`;
   let body = "";
   if (h.circle === "me") body = `<p class="muted" style="margin:0">이 사주가 관계도 가운데의 ‘나’입니다. 다른 사람을 열면 나와의 궁합이 여기에 나옵니다.</p>`;
@@ -1634,9 +1653,9 @@ function compatOf(A, B) {
   const rA = calc(A), rB = calc(B); if (!rA || !rB) return null;
   const p = pairOf(rA, rB), a = who(A), b = who(B);
   const ea = STEM_EL[rA.ds], eb = STEM_EL[rB.ds], d = (ELS.indexOf(eb) - ELS.indexOf(ea) + 5) % 5;
-  const el = x => `${x}(${EL_INFO[x][0]})`;
-  const flow = [`둘 다 ${el(ea)} — 같은 기운(比和·비화)`, `${a} ${el(ea)}이 ${b} ${el(eb)}을 살려 줌 (상생 ${ea}生${eb})`, `${a} ${el(ea)}이 ${b} ${el(eb)}을 누름 (상극 ${ea}剋${eb})`,
-    `${b} ${el(eb)}이 ${a} ${el(ea)}을 누름 (상극 ${eb}剋${ea})`, `${b} ${el(eb)}이 ${a} ${el(ea)}을 살려 줌 (상생 ${eb}生${ea})`][d];
+  const el = x => `${x}(${EL_INFO[x][0]})`, J = (w, x, y) => w + jo(w, x, y), eJ = (x, y, z) => el(x) + jo(EL_INFO[x][0], y, z);
+  const flow = [`둘 다 ${el(ea)} — 같은 기운(比和·비화)`, `${a} ${eJ(ea, "이", "가")} ${b} ${eJ(eb, "을", "를")} 살려 줌 (상생 ${ea}生${eb})`, `${a} ${eJ(ea, "이", "가")} ${b} ${eJ(eb, "을", "를")} 누름 (상극 ${ea}剋${eb})`,
+    `${b} ${eJ(eb, "이", "가")} ${a} ${eJ(ea, "을", "를")} 누름 (상극 ${eb}剋${ea})`, `${b} ${eJ(eb, "이", "가")} ${a} ${eJ(ea, "을", "를")} 살려 줌 (상생 ${eb}生${ea})`][d];
   const has = k => p.dd.some(r => r[0] === k);
   let type, tone;
   if (has("천간합")) [type, tone] = ["끌어당기는 인연 궁합", "날 기둥 하늘 글자가 합(合)으로 묶여 서로 끌리고 챙기는 마음이 큽니다."];
@@ -1645,10 +1664,10 @@ function compatOf(A, B) {
   else if (has("육합")) [type, tone] = ["마음이 잘 붙는 궁합", "날 기둥 땅 글자가 육합(六合)으로 짝을 이뤄 함께 있으면 편안합니다."];
   else [type, tone] = [["어깨를 나란히 하는 동료 궁합", "한쪽이 키워 주는 상생 궁합", "한쪽이 다잡아 주는 긴장 궁합", "한쪽이 다잡아 주는 긴장 궁합", "한쪽이 키워 주는 상생 궁합"][d], ""];
   const tip = [`같은 기운이라 서로를 잘 알지만 고집도 닮았습니다. 역할을 나누면 든든한 한 팀이 됩니다.`,
-    `${a}이(가) ${b}에게 힘을 주는 관계입니다. ${a}은(는) 지치지 않게 선을 정하고, ${b}은(는) 고마움을 말로 표현하면 오래 갑니다.`,
-    `${a}이(가) ${b}을(를) 이끌고 바로잡는 관계입니다. ${a}이(가) 통제보다 믿고 맡기면 ${b}이(가) 잘 자랍니다.`,
-    `${b}이(가) ${a}을(를) 이끌고 바로잡는 관계입니다. ${b}이(가) 통제보다 믿고 맡기면 ${a}이(가) 잘 자랍니다.`,
-    `${b}이(가) ${a}에게 힘을 주는 관계입니다. ${b}은(는) 지치지 않게 선을 정하고, ${a}은(는) 고마움을 말로 표현하면 오래 갑니다.`][d];
+    `${J(a, "이", "가")} ${b}에게 힘을 주는 관계입니다. ${J(a, "은", "는")} 지치지 않게 선을 정하고, ${J(b, "은", "는")} 고마움을 말로 표현하면 오래 갑니다.`,
+    `${J(a, "이", "가")} ${J(b, "을", "를")} 이끌고 바로잡는 관계입니다. ${J(a, "이", "가")} 통제보다 믿고 맡기면 ${J(b, "이", "가")} 잘 자랍니다.`,
+    `${J(b, "이", "가")} ${J(a, "을", "를")} 이끌고 바로잡는 관계입니다. ${J(b, "이", "가")} 통제보다 믿고 맡기면 ${J(a, "이", "가")} 잘 자랍니다.`,
+    `${J(b, "이", "가")} ${a}에게 힘을 주는 관계입니다. ${J(b, "은", "는")} 지치지 않게 선을 정하고, ${J(a, "은", "는")} 고마움을 말로 표현하면 오래 갑니다.`][d];
   return { A, B, rA, rB, p, a, b, flow, type, tone, tip };
 }
 function renderFamily() {
@@ -1667,9 +1686,10 @@ function renderFamily() {
       <div class="pair-top"><h3>${esc(c.a)} × ${esc(c.b)}</h3>${stars(c.p.stars)}</div>
       <p class="ftype">${esc(c.type)}</p>
       <p class="fflow">상성 · ${esc(c.flow)}</p>
-      <ul class="fgods"><li><b>${esc(c.b)}</b>은(는) ${esc(c.a)}에게 <b>${tm(g1)}(${TEN_INFO[g1][0]})</b> — ${esc(TEN_INFO[g1][1])}</li>
-        <li><b>${esc(c.a)}</b>은(는) ${esc(c.b)}에게 <b>${tm(g2)}(${TEN_INFO[g2][0]})</b> — ${esc(TEN_INFO[g2][1])}</li></ul>
+      <ul class="fgods"><li><b>${esc(c.b)}</b>${jo(c.b, "은", "는")} ${esc(c.a)}에게 <b>${tm(g1)}(${TEN_INFO[g1][0]})</b> — ${esc(TEN_INFO[g1][1])}</li>
+        <li><b>${esc(c.a)}</b>${jo(c.a, "은", "는")} ${esc(c.b)}에게 <b>${tm(g2)}(${TEN_INFO[g2][0]})</b> — ${esc(TEN_INFO[g2][1])}</li></ul>
       ${c.tone ? `<p class="fnote">${esc(c.tone)}</p>` : ""}
+      ${fillLine(c)}
       <p class="tip2"><b>요령</b> ${esc(c.tip)}</p>
       <p class="muted fsmall">날 기둥 관계: ${esc(rel || "크게 당기거나 부딪히는 글자 없음")} · 두 사주 전체 합·충 ${c.p.rels.length}곳</p>
     </article>`; }).join("");
@@ -1722,7 +1742,7 @@ function renderYear() {
   box.innerHTML = `<section class="block"><h2>${Y} 가족 신년운세 <small>${ys}${yb}(${ko(ys)}${ko(yb)})년 · 함께 보고 한 사람씩</small></h2>${yearNav()}</section>
     ${together}
     <div class="ypick" role="group" aria-label="가족 선택">${members.map((m, i) => `<button type="button" data-ci="${i}" aria-pressed="${i === famPick}"><span class="pk-h el-${elCls(STEM_EL[m.r.ds])}">${m.r.ds}</span>${esc(who(m.h))}</button>`).join("")}</div>
-    <div id="fam-ny"><section class="block"><h2>${esc(who(pm.h))}의 ${Y}년 <small>${esc(pm.h.circle === "me" ? "나" : pm.h.rel || "가족")} · ${pm.r.ds}(${ko(pm.r.ds)}) ${esc(STEM_INFO[pm.r.ds])}</small></h2>${nyFull(pm.r, Y, who(pm.h), "fy")}</section></div>`;
+    <div id="fam-ny"><section class="block"><h2>${esc(who(pm.h))}의 ${Y}년 <small>${esc(pm.h.circle === "me" ? "나" : pm.h.rel || "가족")} · ${pm.r.ds}(${ko(pm.r.ds)}) ${esc(STEM_INFO[pm.r.ds])}</small></h2>${nyFull(pm.r, Y, who(pm.h), "fy", true)}</section></div>`;
   bindYearNav(box, renderYear); bindJump(box);
   box.querySelectorAll(".ypick button").forEach(b => b.addEventListener("click", () => { famPick = +b.dataset.ci; renderYear(); }));
   { let x0 = null; const yc = $("fam-ny");
@@ -1746,7 +1766,7 @@ ${members.map(({ h, r, sy }) => `${who(h)}(${h.circle === "me" ? "본인" : h.re
 }
 
 // ---------------------------------------------------------------- 2. 가족: 연도별·월별·일별·개별사주 (주인 전용)
-let famY = new Date().getFullYear(), famSub = "year", famDay = null;
+let famY = new Date().getFullYear(), famSub = "home", famDay = null;
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const yearGz = Y => { const i = ((Y - 4) % 60 + 60) % 60; return [STEMS[i % 10], BRANCHES[i % 12]]; };
 // 그 달(양력 m월 15일 기준, 절기 월)의 간지
@@ -1779,6 +1799,68 @@ function bindYearNav(box, fn) { bindCombo(box, () => famY, y => { famY = y; fn()
 const famMembers = Y => famList().map(h => { const r = yearOf(h, Y); return r ? { h, r } : null; }).filter(Boolean);
 function needFam(box, t) { box.innerHTML = `<section class="block"><h2>${t}</h2><p class="muted">왼쪽에서 본인 사주를 <b>나(본인)</b>로, 가족을 <b>가족</b>으로 지정해 넣으면 여기에 나옵니다.</p></section>`; }
 
+
+// ---------------------------------------------------------------- 2. 가족 › 가. 한눈에
+const EL_GEN = { "木": "火", "火": "土", "土": "金", "金": "水", "水": "木" }, EL_CTRL = { "木": "土", "土": "水", "水": "火", "火": "金", "金": "木" };
+function fillLine(c) { const hA = c.rA.helpEls.length ? c.rA.helpEls : [], hB = c.rB.helpEls.length ? c.rB.helpEls : [];
+  const topA = [...ELS].sort((x, y) => c.rA.wt[y] - c.rA.wt[x])[0], topB = [...ELS].sort((x, y) => c.rB.wt[y] - c.rB.wt[x])[0], out = [];
+  if (hA.includes(topB)) out.push(`${esc(c.b)}${jo(c.b, "이", "가")} ${esc(c.a)}에게 필요한 ${EL_INFO[topB][1]}(${topB}) 기운을 많이 가지고 있어, 곁에 있으면 ${esc(c.a)}에게 힘이 됩니다.`);
+  if (hB.includes(topA)) out.push(`${esc(c.a)}${jo(c.a, "이", "가")} ${esc(c.b)}에게 필요한 ${EL_INFO[topA][1]}(${topA}) 기운을 많이 가지고 있어, 곁에 있으면 ${esc(c.b)}에게 힘이 됩니다.`);
+  return out.length ? `<p class="ffill">🤝 ${out.join(" ")}</p>` : ""; }
+function renderHome() {
+  const box = $("fam-home"); if (!box || !isOwner) return;
+  const fam = famList().map(h => ({ h, r: calc(h) })).filter(x => x.r); if (!fam.length) return needFam(box, "가족 한눈에");
+  const Y = new Date().getFullYear(), [ys, yb] = yearGz(Y), n = x => esc(who(x.h));
+  // 가족 오행 합계
+  const sum = Object.fromEntries([...ELS].map(e => [e, fam.reduce((a, x) => a + x.r.wt[e], 0)])), tot = Object.values(sum).reduce((a, b) => a + b, 0);
+  const srt = [...ELS].sort((a, b) => sum[b] - sum[a]), many = srt[0], few = srt[4];
+  const bars = [...ELS].map(e => `<div class="bar-row"><span class="bar-name el-${elCls(e)}">${e}<small>${EL_INFO[e][0]}·${EL_INFO[e][1]}</small></span><span class="bar-track el-${elCls(e)}"><span class="bar-fill" style="width:${(sum[e] / tot * 100).toFixed(0)}%"></span></span><span class="bar-val">${(sum[e] / tot * 100).toFixed(0)}%</span></div>`).join("");
+  const dayEls = fam.map(x => STEM_EL[x.r.ds]);
+  // 각자의 자리
+  const roles = fam.map(x => { const e = STEM_EL[x.r.ds];
+    const gives = fam.filter(y => y !== x && EL_GEN[e] === STEM_EL[y.r.ds]).map(n), gets = fam.filter(y => y !== x && EL_GEN[STEM_EL[y.r.ds]] === e).map(n);
+    const same = fam.filter(y => y !== x && STEM_EL[y.r.ds] === e).map(n), ctrl = fam.filter(y => y !== x && EL_CTRL[e] === STEM_EL[y.r.ds]).map(n);
+    const l = luckOf(x.r, ys, yb), help = x.r.helpEls.length ? x.r.helpEls : [...ELS].sort((a, b) => x.r.wt[a] - x.r.wt[b]).slice(0, 2);
+    const giver = fam.filter(y => y !== x && help.includes([...ELS].sort((a, b) => y.r.wt[b] - y.r.wt[a])[0])).map(n);
+    return `<article class="hm-p"><div class="hm-h"><span class="pk-h el-${elCls(e)}">${x.r.ds}</span><b>${n(x)}</b><small>${esc(x.h.circle === "me" ? "나" : x.h.rel || "가족")} · ${EL_INFO[e][1]}(${e}) · ${esc(STEM_INFO[x.r.ds])}</small><span class="lv-${l.lv} hm-y">${Y} ${l.mark}</span></div>
+      <ul class="dp-mini">${deepHtml(x.r, true).replace(/^<ul class="dp-mini">|<\/ul>$/g, "").split("</li>").slice(0, 2).join("</li>")}</li></ul>
+      <p class="hm-rel">${[gives.length ? `🌱 ${gives.join("·")}에게 기운을 <b>주는</b> 사람 (${EL_INFO[e][1]}→${EL_INFO[EL_GEN[e]][1]})` : "", gets.length ? `🫶 ${gets.join("·")}에게 기운을 <b>받는</b> 사람` : "", same.length ? `🤜🤛 ${same.join("·")}${jo(same[same.length - 1], "과", "와")} 같은 기운 — 든든하지만 고집도 닮음` : "", ctrl.length ? `🧭 ${ctrl.join("·")}${jo(ctrl[ctrl.length - 1], "을", "를")} 다잡아 주는 쪽 — 잔소리보다 믿음으로` : ""].filter(Boolean).map(s => `<span>${s}</span>`).join("")}</p>
+      ${giver.length ? `<p class="hm-fill">💡 ${n(x)}에게 필요한 ${help.map(e2 => EL_INFO[e2][1]).join("·")} 기운은 <b>${giver.join("·")}</b>에게 많습니다. 함께 있는 시간이 힘이 됩니다.</p>` : ""}
+    </article>`; }).join("");
+  // 궁합 베스트/주의
+  const cs = []; for (let i = 0; i < fam.length; i++) for (let j = i + 1; j < fam.length; j++) { const c = compatOf(fam[i].h, fam[j].h); if (c) cs.push(c); }
+  cs.sort((a, b) => b.p.stars - a.p.stars);
+  const best = cs.slice(0, Math.min(2, cs.length)), low = cs.length > 2 ? cs.slice(-2).filter(c => c.p.stars <= 2) : [];
+  const pairLi = c => `<li><b>${esc(c.a)} × ${esc(c.b)}</b> ${"★".repeat(c.p.stars)}<span class="muted">${"★".repeat(5 - c.p.stars)}</span> — ${esc(c.type)}<small>${esc(c.tip)}</small></li>`;
+  // 올해
+  const fn = FAMILY_NOTES[Y]?.[fam.map(x => gzOf(yearOf(x.h, Y) || x.r)).join("|")];
+  const goods = fam.filter(x => luckOf(x.r, ys, yb).lv === "good").map(n), bads = fam.filter(x => luckOf(x.r, ys, yb).lv === "bad").map(n);
+  const caution = []; for (let m = 1; m <= 12; m++) { const [s, b] = monthGz(Y, m); if (fam.filter(x => luckOf(x.r, s, b).lv === "bad").length >= 2) caution.push(m); }
+  const lackAll = fam.every(x => x.r.wt[few] < 1.2);
+  box.innerHTML = `<section class="block"><h2>우리 가족 한눈에 <small>${fam.length}명 · 타고난 기운으로 본 가족의 모양</small></h2>
+      <p class="muted" style="margin:0">가족 한 사람 한 사람의 ‘타고난 나’(${tm("일간")})가 서로 기운을 주고받는 모양과, 가족 전체의 기운 균형을 쉬운 말로 정리했습니다.</p></section>
+    <section class="block"><h2>가족 전체의 기운 <small>네 사람 ${tm("오행")}을 합친 비율</small></h2>${bars}
+      <p style="margin:10px 0 0;line-height:1.7">우리 집은 <b>${EL_INFO[many][1]}(${many})</b> 기운이 가장 많아 ${esc(EL_MANY[many])} 분위기가 있고, <b>${EL_INFO[few][1]}(${few})</b> 기운이 가장 적어 ${esc(EL_FEW[few])}${jo(EL_FEW[few], "이", "가")} 집안 전체의 숙제입니다.${lackAll ? " 가족 모두 이 기운이 적어 더 의식해서 채울 필요가 있습니다." : ""}</p>
+      <p class="tip2"><b>집에서 채우는 법</b> ${esc(EL_ACT[few])} · 행운의 색 ${({ "木": "초록", "火": "빨강", "土": "노랑·베이지", "金": "흰색·은색", "水": "검정·남색" })[few]} · 방향 ${EL_DIR[few]} · 가족 건강은 ${EL_BODY[few]} 쪽을 함께 챙기기</p>
+      <p class="muted fsmall">가족의 타고난 나: ${fam.map(x => `${n(x)} ${x.r.ds}(${EL_INFO[STEM_EL[x.r.ds]][1]})`).join(" · ")}${new Set(dayEls).size < dayEls.length ? " — 같은 기운을 가진 사람이 있어 닮은 점이 많습니다." : ""}</p></section>
+    <section class="block"><h2>가족 안에서 각자의 자리 <small>누가 누구에게 힘을 주나</small></h2>
+      <p class="muted" style="margin:0 0 10px">나무→불→흙→쇠→물→나무 순서로 앞 기운이 뒤 기운을 살립니다(${tm("상생")}). 살리는 쪽은 ‘주는 사람’, 받는 쪽은 ‘받는 사람’입니다.</p>
+      <div class="hm-ps">${roles}</div></section>
+    ${cs.length ? `<section class="block"><h2>가족 궁합 요약 <small>자세한 건 ‘마. 궁합’</small></h2>
+      <h3 class="hm-t">😊 잘 맞는 사이</h3><ul class="hm-pairs">${best.map(pairLi).join("")}</ul>
+      ${low.length ? `<h3 class="hm-t">🗣️ 대화가 더 필요한 사이</h3><ul class="hm-pairs">${low.map(pairLi).join("")}</ul>` : ""}</section>` : ""}
+    <section class="block"><h2>${Y}년 우리 가족 <small>${gzKo(ys, yb)}년 · 자세한 건 ‘나. 신년운세’</small></h2>
+      ${fn ? `<p class="ykey">“${esc(fn.key)}”</p>` : ""}
+      <ul class="hm-year"><li><b>기운이 좋은 사람</b> ${goods.join(", ") || "특별히 두드러진 사람 없음 — 고르게 무난한 해"}</li>
+        ${bads.length ? `<li><b>조심할 사람</b> ${bads.join(", ")} — 큰 결정은 가족과 상의하고 천천히</li>` : ""}
+        <li><b>가족이 함께 조심할 달</b> ${caution.length ? caution.map(m => m + "월").join(", ") + " (두 사람 이상 △)" : "없음"}</li></ul></section>
+    <section class="block"><h2>우리 가족을 위한 조언</h2><ol class="hm-tips">
+      <li><b>부족한 ${EL_INFO[few][1]} 기운 채우기</b> — ${esc(EL_ACT[few])}. 주말 가족 활동을 이쪽으로 잡으면 좋습니다.</li>
+      ${best[0] ? `<li><b>${esc(best[0].a)}·${esc(best[0].b)}의 호흡 살리기</b> — 집안일이나 큰 결정에서 두 사람이 함께 움직이면 잘 풀립니다.</li>` : ""}
+      ${low[0] ? `<li><b>${esc(low[0].a)}·${esc(low[0].b)}는 대화 규칙 정하기</b> — ${esc(low[0].tip)}</li>` : ""}
+      <li><b>서로의 힘 빌리기</b> — 위 ‘각자의 자리’의 💡 표시처럼, 필요한 기운을 가진 가족과 시간을 보내면 서로 보완됩니다.</li></ol>
+      <p class="muted fsmall">전통 명리의 일간·오행 관계로 본 참고용 풀이입니다. 가족 관계의 좋고 나쁨을 정하는 것이 아니라, 서로를 이해하는 실마리로 읽어 주세요.</p></section>`;
+}
 function renderMonth() {
   const box = $("fam-month"); if (!box || !isOwner) return;
   const ms = famMembers(famY); if (!ms.length) return needFam(box, "월별 운세");
@@ -1830,6 +1912,7 @@ function renderCharts() {
       <p style="margin:6px 0 0"><b>${r.ds}(${ko(r.ds)}) ${esc(STEM_INFO[r.ds])}</b> — ${esc(DAYMASTER[r.ds])}</p>
       <div class="mini-el">${[...ELS].map(e => `<span class="el-${elCls(e)}" style="flex:${Math.max(.2, r.wt[e])}" title="${e} ${r.wt[e].toFixed(1)}">${e}</span>`).join("")}</div>
       <p class="muted fsmall">${esc(r.strength)}${r.helpEls.length ? " · 도움 되는 기운 " + r.helpEls.map(e => e + "(" + EL_INFO[e][1] + ")").join("·") : ""}${r.curDaeun ? " · 지금 대운 " + gzKo(r.curDaeun.s, r.curDaeun.b) : ""}</p>
+      ${deepHtml(r, true)}
       <button type="button" class="ghost" data-open="${esc(h.id)}">1. 사주풀이에서 전체 보기 →</button>
     </article>`; }).join("")}</div>`;
   box.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { const h = histItems.find(x => x.id === b.dataset.open); if (h) { showTab("read"); openHist(h); } }));
@@ -1837,8 +1920,8 @@ function renderCharts() {
 
 function renderFam() {
   if (!isOwner || $("pane-fam").hidden) return;
-  for (const k of ["year", "month", "day", "chart"]) { $("sub-" + k).setAttribute("aria-selected", famSub === k); $("fam-" + k).hidden = famSub !== k; }
-  if (famSub === "year") renderYear(); else if (famSub === "month") renderMonth(); else if (famSub === "day") renderDay(); else { renderCharts(); renderFamily(); }
+  for (const k of ["home", "year", "month", "day", "compat", "chart"]) { $("sub-" + k).setAttribute("aria-selected", famSub === k); $("fam-" + k).hidden = famSub !== k; }
+  if (famSub === "home") renderHome(); else if (famSub === "year") renderYear(); else if (famSub === "month") renderMonth(); else if (famSub === "day") renderDay(); else if (famSub === "compat") renderFamily(); else renderCharts();
 }
 document.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click", () => { famSub = b.dataset.sub; renderFam(); }));
 
@@ -1863,7 +1946,7 @@ function cellDetail(td) {
 }
 $("pane-fam").addEventListener("click", e => { const td = e.target.closest("td.tap"); if (td) cellDetail(td); });
 $("pane-fam").addEventListener("keydown", e => { const td = e.target.closest("td.tap"); if (td && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); cellDetail(td); } });
-{ const SUBS = ["year", "month", "day", "chart"]; let x0 = null, y0 = 0;
+{ const SUBS = ["home", "year", "month", "day", "compat", "chart"]; let x0 = null, y0 = 0;
   $("pane-fam").addEventListener("touchstart", e => { if (e.target.closest(".scroll-x, input, select")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   $("pane-fam").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 70 && Math.abs(dy) < 45) { const i = SUBS.indexOf(famSub) + (dx < 0 ? 1 : -1); if (i >= 0 && i < SUBS.length) { famSub = SUBS[i]; renderFam(); $("sub-" + famSub).scrollIntoView?.({ inline: "center", block: "nearest" }); } } }, { passive: true }); }
